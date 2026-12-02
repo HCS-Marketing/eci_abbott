@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { classifySearch } from "@/lib/search-classification"
+import { fabricanteBaseSql, sosFabricanteSql } from "@/lib/abbott-seller-split"
 
 export const dynamic = 'force-dynamic'
 
@@ -17,39 +18,39 @@ function retailColor(name: string, fallbackIdx: number): string {
   return RETAIL_COLORS[name?.toUpperCase()] || PALETTE[fallbackIdx % PALETTE.length]
 }
 
-const FABRICANTE_UNIFIED = `CASE WHEN UPPER(fabricante) LIKE '%ABBOT%' THEN 'ABBOTT' ELSE COALESCE(fabricante, 'MARCA LOCAL') END`
-const ABBOTT_LIKE = `UPPER(fabricante) LIKE '%ABBOT%'`
+// Fuentes diarias de Share of Search. fabSql etiqueta el fabricante: Abbott México
+// se separa en "ABBOTT" (tiendas oficiales, 1P) y "ABBOTT 3P" según el seller.
 
-const SEARCH_DAILY_FAB_SOURCE = `(
+const searchDailyFabSource = (fabSql: string) => `(
   SELECT
     fecha::date AS fecha,
     pais,
     retail,
     search,
-    ${FABRICANTE_UNIFIED} AS fabricante,
+    ${fabSql} AS fabricante,
     COUNT(*) FILTER (WHERE pagina = 1) AS count_p1,
     COUNT(*) AS count_total
   FROM eci.search
   WHERE search IS NOT NULL AND TRIM(search) <> ''
     AND fabricante IS NOT NULL
-  GROUP BY fecha::date, pais, retail, search, ${FABRICANTE_UNIFIED}
+  GROUP BY fecha::date, pais, retail, search, ${fabSql}
 )`
 
-const SEARCH_DAILY_MARCA_SOURCE = `(
+const searchDailyMarcaSource = (fabSql: string) => `(
   SELECT
     fecha::date AS fecha,
     pais,
     retail,
     search,
     marca,
-    ${FABRICANTE_UNIFIED} AS fabricante,
+    ${fabSql} AS fabricante,
     COUNT(*) FILTER (WHERE pagina = 1) AS count_p1,
     COUNT(*) AS count_total
   FROM eci.search
   WHERE search IS NOT NULL AND TRIM(search) <> ''
     AND fabricante IS NOT NULL
     AND marca IS NOT NULL
-  GROUP BY fecha::date, pais, retail, search, marca, ${FABRICANTE_UNIFIED}
+  GROUP BY fecha::date, pais, retail, search, marca, ${fabSql}
 )`
 
 function fabricanteNotMarcaLocalSql(columnSql = "fabricante"): string {
@@ -118,6 +119,11 @@ export async function GET(req: Request) {
   const sosPageFilter = pageMode === "p1" ? " AND count_p1 > 0" : ""
 
   try {
+    // Abbott México: "ABBOTT" = sellers 1P (tiendas oficiales), "ABBOTT 3P" = el resto o seller vacío.
+    const FABRICANTE_UNIFIED = await sosFabricanteSql("search")
+    const SEARCH_DAILY_FAB_SOURCE = searchDailyFabSource(FABRICANTE_UNIFIED)
+    const SEARCH_DAILY_MARCA_SOURCE = searchDailyMarcaSource(FABRICANTE_UNIFIED)
+
     // ── helper: date params (parsed early for all actions) ──
     const startDate = searchParams.get("startDate") || ""
     const endDate   = searchParams.get("endDate") || ""
@@ -183,7 +189,7 @@ export async function GET(req: Request) {
     function marcaFilter(params: unknown[]): string {
       if (!segmento && !mercado) return ""
       // eci.search.marca contains product codes, not brand names — filter via fabricante instead
-      let sub = ` AND fabricante IN (SELECT DISTINCT mf2.fabricante FROM eci.marca_fabricante mf2 WHERE 1=1`
+      let sub = ` AND ${fabricanteBaseSql("fabricante")} IN (SELECT DISTINCT mf2.fabricante FROM eci.marca_fabricante mf2 WHERE 1=1`
       if (segmento) { params.push(segmento); sub += ` AND mf2.segmento = $${params.length}` }
       if (mercado)  { params.push(mercado);  sub += ` AND mf2.mercado = $${params.length}` }
       sub += ")"
@@ -277,7 +283,7 @@ export async function GET(req: Request) {
       if (mercado) { p.push(mercado); sql += ` AND mercado = $${p.length}` }
       // Si hay channel/country, usar EXISTS en lugar de IN con subquery
       if (channel || country) {
-        let subquery = `EXISTS (SELECT 1 FROM ${SEARCH_DAILY_FAB_SOURCE} mf WHERE mf.fabricante = eci.marca_fabricante.fabricante`
+        let subquery = `EXISTS (SELECT 1 FROM ${SEARCH_DAILY_FAB_SOURCE} mf WHERE ${fabricanteBaseSql("mf.fabricante")} = eci.marca_fabricante.fabricante`
         if (channel) {
           const vals = RETAIL_ALIASES[channel] || [channel]
           if (vals.length === 1) { p.push(vals[0]); subquery += ` AND mf.retail = $${p.length}` }
@@ -298,7 +304,7 @@ export async function GET(req: Request) {
       if (segmento) { p.push(segmento); sql += ` AND segmento = $${p.length}` }
       // Si hay channel/country, usar EXISTS en lugar de IN con subquery
       if (channel || country) {
-        let subquery = `EXISTS (SELECT 1 FROM ${SEARCH_DAILY_FAB_SOURCE} mf WHERE mf.fabricante = eci.marca_fabricante.fabricante`
+        let subquery = `EXISTS (SELECT 1 FROM ${SEARCH_DAILY_FAB_SOURCE} mf WHERE ${fabricanteBaseSql("mf.fabricante")} = eci.marca_fabricante.fabricante`
         if (channel) {
           const vals = RETAIL_ALIASES[channel] || [channel]
           if (vals.length === 1) { p.push(vals[0]); subquery += ` AND mf.retail = $${p.length}` }

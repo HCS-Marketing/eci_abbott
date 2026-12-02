@@ -542,6 +542,8 @@ export default function ShareOfShelfPage() {
   }
 
   const ownEntry  = sellerData.find((e) => e.seller === selectedSeller) as Record<string, unknown> | undefined
+  // Fabricantes con datos en la vista actual primero (incluye "ABBOTT 3P"), luego el resto de la lista global.
+  const sellerOptions = Array.from(new Set([...sellerData.map(e => String(e.seller)), ...SELLERS]))
   const ownColor  = COLORS[selectedSeller] || "#a427ff"
 
   // Top 15 sellers by current page SOS; the rest collapsed into "Otros"
@@ -711,7 +713,7 @@ export default function ShareOfShelfPage() {
                   />
                 </div>
                 <div className="max-h-64 overflow-y-auto">
-                  {SELLERS.filter(s => s.toLowerCase().includes(sellerSearch.toLowerCase())).map(s => (
+                  {sellerOptions.filter(s => s.toLowerCase().includes(sellerSearch.toLowerCase())).map(s => (
                     <button
                       key={s}
                       onClick={() => { setSelectedSeller(s); setSellerDropdownOpen(false); setSellerSearch("") }}
@@ -723,7 +725,7 @@ export default function ShareOfShelfPage() {
                       {s}
                     </button>
                   ))}
-                  {SELLERS.filter(s => s.toLowerCase().includes(sellerSearch.toLowerCase())).length === 0 && (
+                  {sellerOptions.filter(s => s.toLowerCase().includes(sellerSearch.toLowerCase())).length === 0 && (
                     <div className="px-3 py-3 text-xs text-gray-400 text-center">Sin resultados</div>
                   )}
                 </div>

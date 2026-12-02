@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { loadMxProviderRows, maxMxProviderDate, minMxProviderDate, toProviderSkuid } from "@/lib/mx-provider-data"
+import { fabricanteBaseSql, sosFabricanteSql } from "@/lib/abbott-seller-split"
 
 export const dynamic = 'force-dynamic'
 
@@ -38,42 +39,44 @@ const FABRICANTE_UNIFIED = `CASE WHEN UPPER(fabricante) LIKE '%ABBOT%' THEN 'ABB
 // Abbott fabricante identifiers
 const ABBOTT_LIKE = `UPPER(fabricante) LIKE '%ABBOT%'`
 
-const SOS_DAILY_FAB_SOURCE = `(
+// Fuentes diarias del módulo SOS. fabSql define cómo se etiqueta el fabricante:
+// unificado (ABBOTT) o separado en ABBOTT / ABBOTT 3P según el seller (México).
+const sosDailyFabSource = (fabSql: string) => `(
   SELECT
     fecha::date AS fecha,
     retail,
     pais,
     categoria,
-    ${FABRICANTE_UNIFIED} AS fabricante,
+    ${fabSql} AS fabricante,
     COUNT(*) FILTER (WHERE pagina = 1) AS count_p1,
     COUNT(*) AS count_total
   FROM eci.sos
   WHERE fabricante IS NOT NULL
-  GROUP BY fecha::date, retail, pais, categoria, ${FABRICANTE_UNIFIED}
+  GROUP BY fecha::date, retail, pais, categoria, ${fabSql}
 )`
 
-const SOS_DAILY_MARCA_SOURCE = `(
+const sosDailyMarcaSource = (fabSql: string) => `(
   SELECT
     fecha::date AS fecha,
     retail,
     pais,
     categoria,
-    ${FABRICANTE_UNIFIED} AS fabricante,
+    ${fabSql} AS fabricante,
     marca,
     COUNT(*) FILTER (WHERE pagina = 1) AS count_p1,
     COUNT(*) AS count_total
   FROM eci.sos
   WHERE fabricante IS NOT NULL AND marca IS NOT NULL
-  GROUP BY fecha::date, retail, pais, categoria, ${FABRICANTE_UNIFIED}, marca
+  GROUP BY fecha::date, retail, pais, categoria, ${fabSql}, marca
 )`
 
-const SOS_DAILY_TITULO_SOURCE = `(
+const sosDailyTituloSource = (fabSql: string) => `(
   SELECT
     fecha::date AS fecha,
     retail,
     pais,
     categoria,
-    ${FABRICANTE_UNIFIED} AS fabricante,
+    ${fabSql} AS fabricante,
     id AS producto_id,
     MAX(titulo) AS titulo,
     MAX(marca) AS marca,
@@ -83,7 +86,7 @@ const SOS_DAILY_TITULO_SOURCE = `(
     COUNT(*) AS count_total
   FROM eci.sos
   WHERE fabricante IS NOT NULL AND titulo IS NOT NULL AND id IS NOT NULL
-  GROUP BY fecha::date, retail, pais, categoria, ${FABRICANTE_UNIFIED}, id
+  GROUP BY fecha::date, retail, pais, categoria, ${fabSql}, id
 )`
 
 const RANKING_DAILY_FAB_SOURCE = `(
@@ -506,11 +509,23 @@ export async function GET(req: Request) {
 
     const useColombiaCategoryBase = isColombiaCountry(country)
 
+    // Módulo SOS: Abbott México se separa en "ABBOTT" (tiendas oficiales, 1P) y
+    // "ABBOTT 3P" (cualquier otro seller o seller vacío). Ver lib/abbott-seller-split.
+    const SOS_ACTIONS = new Set(["sellers", "brands", "titulos", "trend", "by_channel", "segmentos", "mercados"])
+    const splitAbbott = SOS_ACTIONS.has(action)
+    const sosFabSql = splitAbbott ? await sosFabricanteSql("sos") : FABRICANTE_UNIFIED
+    const sosFabSqlS = splitAbbott ? await sosFabricanteSql("sos", "s") : FABRICANTE_UNIFIED.replace(/fabricante/g, "s.fabricante")
+    const SOS_DAILY_FAB_SOURCE = sosDailyFabSource(sosFabSql)
+    const SOS_DAILY_MARCA_SOURCE = sosDailyMarcaSource(sosFabSql)
+    const SOS_DAILY_TITULO_SOURCE = sosDailyTituloSource(sosFabSql)
+    // Lista global de fabricantes (la usan también Ranking, Pricing, Bestsellers): sin separar 1P/3P.
+    const SOS_DAILY_FAB_SOURCE_UNIFIED = sosDailyFabSource(FABRICANTE_UNIFIED)
+
     // ── sellers list (fabricantes unified) — from MV ──────
     if (action === "sellers_list") {
       const p: unknown[] = []
       const w = buildWhere(p)
-      const sql = `SELECT DISTINCT fabricante AS n FROM ${SOS_DAILY_FAB_SOURCE} d WHERE ${w} ORDER BY 1`
+      const sql = `SELECT DISTINCT fabricante AS n FROM ${SOS_DAILY_FAB_SOURCE_UNIFIED} d WHERE ${w} ORDER BY 1`
       const rows = await prisma.$queryRawUnsafe<{ n: string }[]>(sql, ...p)
       const sellers = uniqueNonEmpty(rows.map(r => r.n))
 
@@ -632,7 +647,7 @@ export async function GET(req: Request) {
         if (channel) { p.push(channel); sub.push(`retail = $${p.length}`) }
         const countrySub = countrySqlCondition(p, country).trim()
         if (countrySub) sub.push(countrySub.replace(/^AND\s+/i, ""))
-        sql += ` AND fabricante IN (SELECT DISTINCT fabricante FROM ${SOS_DAILY_FAB_SOURCE} d WHERE ${sub.join(" AND ")})`
+        sql += ` AND fabricante IN (SELECT DISTINCT ${fabricanteBaseSql("d.fabricante")} FROM ${SOS_DAILY_FAB_SOURCE} d WHERE ${sub.join(" AND ")})`
       }
       sql += " ORDER BY 1"
       const rows = await prisma.$queryRawUnsafe<{ n: string }[]>(sql, ...p)
@@ -650,7 +665,7 @@ export async function GET(req: Request) {
         if (channel) { p.push(channel); sub.push(`retail = $${p.length}`) }
         const countrySub = countrySqlCondition(p, country).trim()
         if (countrySub) sub.push(countrySub.replace(/^AND\s+/i, ""))
-        sql += ` AND fabricante IN (SELECT DISTINCT fabricante FROM ${SOS_DAILY_FAB_SOURCE} d WHERE ${sub.join(" AND ")})`
+        sql += ` AND fabricante IN (SELECT DISTINCT ${fabricanteBaseSql("d.fabricante")} FROM ${SOS_DAILY_FAB_SOURCE} d WHERE ${sub.join(" AND ")})`
       }
       sql += " ORDER BY 1"
       const rows = await prisma.$queryRawUnsafe<{ n: string }[]>(sql, ...p)
@@ -663,7 +678,7 @@ export async function GET(req: Request) {
     // is the brand family (e.g. "ENFAMIL"), so a marca-IN match drops most rows.
     function marcaFilterSQL(params: unknown[], tableAlias: string): string {
       if (!segmento && !mercado) return ""
-      let sub = ` AND ${tableAlias}.fabricante IN (SELECT DISTINCT mf2.fabricante FROM eci.marca_fabricante mf2 WHERE 1=1`
+      let sub = ` AND ${fabricanteBaseSql(`${tableAlias}.fabricante`)} IN (SELECT DISTINCT mf2.fabricante FROM eci.marca_fabricante mf2 WHERE 1=1`
       if (segmento) { params.push(segmento); sub += ` AND mf2.segmento = $${params.length}` }
       if (mercado)  { params.push(mercado);  sub += ` AND mf2.mercado = $${params.length}` }
       sub += ")"
@@ -673,7 +688,7 @@ export async function GET(req: Request) {
     // For titulo MVs (no marca column) — filter by fabricante instead
     function fabricanteFilterSQL(params: unknown[], tableAlias: string): string {
       if (!segmento && !mercado) return ""
-      let sub = ` AND ${tableAlias}.fabricante IN (SELECT DISTINCT mf2.fabricante FROM eci.marca_fabricante mf2 WHERE 1=1`
+      let sub = ` AND ${fabricanteBaseSql(`${tableAlias}.fabricante`)} IN (SELECT DISTINCT mf2.fabricante FROM eci.marca_fabricante mf2 WHERE 1=1`
       if (segmento) { params.push(segmento); sub += ` AND mf2.segmento = $${params.length}` }
       if (mercado)  { params.push(mercado);  sub += ` AND mf2.mercado = $${params.length}` }
       sub += ")"
@@ -738,7 +753,7 @@ export async function GET(req: Request) {
         if (category) { w2 += categorySqlCondition(categoryFilterColumnByCountry(country, "s"), p2, category) }
         if (subcategory) { w2 += categorySqlCondition(subcategoryFilterColumnByCountry(country, "s"), p2, subcategory) }
         if (segmento || mercado) {
-          let sub = ` AND ${FABRICANTE_UNIFIED.replace(/fabricante/g, "s.fabricante")} IN (
+          let sub = ` AND ${fabricanteBaseSql(`(${sosFabSqlS})`)} IN (
             SELECT DISTINCT mf2.fabricante FROM eci.marca_fabricante mf2 WHERE 1=1`
           if (segmento) { p2.push(segmento); sub += ` AND mf2.segmento = $${p2.length}` }
           if (mercado)  { p2.push(mercado);  sub += ` AND mf2.mercado = $${p2.length}` }
@@ -748,7 +763,7 @@ export async function GET(req: Request) {
         const sql2 = `
           WITH agg AS (
             SELECT
-              ${FABRICANTE_UNIFIED.replace(/fabricante/g, "s.fabricante")} AS fab,
+              ${sosFabSqlS} AS fab,
               SUM(CASE WHEN s.pagina = 1 THEN 1 ELSE 0 END) AS products_p1,
               COUNT(*) AS products_total
             FROM eci.sos s
@@ -974,7 +989,7 @@ export async function GET(req: Request) {
         ),
         totals AS (
           SELECT SUM(products_p1) AS t_p1, SUM(products_total) AS t_all FROM agg
-        ),
+        )
         SELECT a.titulo_id, a.titulo, a.brand, a.seller,
           a.products_p1::int, a.products_total::int,
           a.best_ranking::int,

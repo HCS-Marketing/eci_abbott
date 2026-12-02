@@ -1,0 +1,102 @@
+import { prisma } from "@/lib/prisma"
+
+// ── Abbott 1P vs 3P (solo México) ────────────────────────────
+// El cliente quiere ver por separado el SOS de Abbott vendido por sus tiendas
+// oficiales (1P) y el vendido por terceros (3P).
+//   · fabricante Abbott + seller en ABBOTT_1P_SELLERS → "ABBOTT"
+//   · fabricante Abbott + cualquier otro seller, o seller vacío → "ABBOTT 3P"
+// Fuera de México Abbott sigue unificado como "ABBOTT".
+
+export const ABBOTT_1P_LABEL = "ABBOTT"
+export const ABBOTT_3P_LABEL = "ABBOTT 3P"
+
+export const ABBOTT_1P_SELLERS = [
+  "Tienda oficial Similac Arroz-advance",
+  "Tienda oficial Similac Total Comfort",
+  "Tienda oficial Similac Isomil",
+  "Tienda oficial Nepro",
+  "Tienda oficial Ensure",
+  "Tienda oficial Alitraq",
+  "Tienda oficial Neosure",
+  "Tienda oficial Similac",
+  "Tienda oficial Glucerna",
+  "Tienda oficial Prosure",
+  "Tienda oficial Similac Ar",
+  "Tienda oficial Similac Sensitive",
+  "Tienda oficial Similac Total Comfort 2",
+  "Tienda oficial Pediasure",
+]
+
+const SELLERS_1P_SQL = ABBOTT_1P_SELLERS
+  .map(s => `'${s.trim().toLowerCase().replace(/'/g, "''")}'`)
+  .join(", ")
+
+const MX_PAIS_SQL = `'MX', 'MEX', 'MEXICO', 'MÉXICO'`
+
+function prefix(alias?: string): string {
+  return alias ? `${alias}.` : ""
+}
+
+/** Abbott unificado, sin distinguir 1P/3P (comportamiento anterior). */
+export function fabricanteUnifiedSql(alias?: string): string {
+  const p = prefix(alias)
+  return `CASE WHEN UPPER(${p}fabricante) LIKE '%ABBOT%' THEN '${ABBOTT_1P_LABEL}' ELSE COALESCE(${p}fabricante, 'MARCA LOCAL') END`
+}
+
+/**
+ * Fabricante con Abbott México separado en "ABBOTT" (1P) y "ABBOTT 3P".
+ * Requiere que la tabla tenga las columnas fabricante, pais y seller.
+ */
+export function fabricanteAbbottSplitSql(alias?: string): string {
+  const p = prefix(alias)
+  return `CASE
+    WHEN UPPER(${p}fabricante) LIKE '%ABBOT%' THEN
+      CASE
+        WHEN UPPER(TRIM(${p}pais)) IN (${MX_PAIS_SQL})
+          AND COALESCE(LOWER(TRIM(${p}seller::text)), '') NOT IN (${SELLERS_1P_SQL})
+        THEN '${ABBOTT_3P_LABEL}'
+        ELSE '${ABBOTT_1P_LABEL}'
+      END
+    ELSE COALESCE(${p}fabricante, 'MARCA LOCAL')
+  END`
+}
+
+/**
+ * Lleva "ABBOTT 3P" de vuelta a "ABBOTT" para cruzar contra tablas que solo
+ * conocen el fabricante real (ej. eci.marca_fabricante → segmento/mercado).
+ */
+export function fabricanteBaseSql(columnSql: string): string {
+  return `CASE WHEN ${columnSql} = '${ABBOTT_3P_LABEL}' THEN '${ABBOTT_1P_LABEL}' ELSE ${columnSql} END`
+}
+
+const sellerColumnCache = new Map<string, Promise<boolean>>()
+
+/** ¿La tabla eci.<table> tiene columna seller? (cacheado por proceso) */
+export function tableHasSellerColumn(table: "sos" | "search"): Promise<boolean> {
+  let cached = sellerColumnCache.get(table)
+  if (!cached) {
+    cached = prisma
+      .$queryRawUnsafe<{ ok: number }[]>(
+        `SELECT 1 AS ok FROM information_schema.columns
+         WHERE table_schema = 'eci' AND table_name = $1 AND column_name = 'seller' LIMIT 1`,
+        table
+      )
+      .then(rows => rows.length > 0)
+    cached.catch(() => sellerColumnCache.delete(table))
+    sellerColumnCache.set(table, cached)
+  }
+  return cached
+}
+
+/**
+ * Expresión de fabricante para los módulos SOS / Share of Search: separa
+ * Abbott 1P/3P si la tabla tiene seller; si no, cae al Abbott unificado.
+ */
+export async function sosFabricanteSql(table: "sos" | "search", alias?: string): Promise<string> {
+  const hasSeller = await tableHasSellerColumn(table)
+  if (!hasSeller) {
+    console.warn(`[abbott-seller-split] eci.${table} no tiene columna seller: Abbott queda sin separar 1P/3P`)
+    return fabricanteUnifiedSql(alias)
+  }
+  return fabricanteAbbottSplitSql(alias)
+}
