@@ -2,15 +2,15 @@ import { prisma } from "@/lib/prisma"
 
 // ── Abbott 1P vs 3P (solo México, solo Mercado Libre) ────────
 // El cliente quiere ver por separado el SOS de Abbott 1P y 3P.
-//   · fabricante Abbott + seller en ABBOTT_3P_SELLERS (tiendas oficiales del
-//     marketplace) → "ABBOTT 3P"
-//   · fabricante Abbott + cualquier otro seller, o seller vacío → "ABBOTT" (1P)
-// Fuera de México Abbott sigue unificado como "ABBOTT".
+// En Mercado Libre México:
+//   · seller es una tienda oficial (ABBOTT_1P_SELLERS o "Tienda oficial …") → "ABBOTT" (1P)
+//   · cualquier otro seller, o seller vacío → "ABBOTT 3P"
+// En los demás retails y fuera de México Abbott es siempre "ABBOTT".
 
 export const ABBOTT_1P_LABEL = "ABBOTT"
 export const ABBOTT_3P_LABEL = "ABBOTT 3P"
 
-export const ABBOTT_3P_SELLERS = [
+export const ABBOTT_1P_SELLERS = [
   "Tienda oficial Similac Arroz-advance",
   "Tienda oficial Similac Total Comfort",
   "Tienda oficial Similac Isomil",
@@ -27,7 +27,7 @@ export const ABBOTT_3P_SELLERS = [
   "Tienda oficial Pediasure",
 ]
 
-const SELLERS_3P_SQL = ABBOTT_3P_SELLERS
+const SELLERS_1P_SQL = ABBOTT_1P_SELLERS
   .map(s => `'${s.trim().toLowerCase().replace(/'/g, "''")}'`)
   .join(", ")
 
@@ -57,7 +57,8 @@ export function fabricanteAbbottSplitSql(alias?: string): string {
       CASE
         WHEN UPPER(TRIM(${p}pais)) IN (${MX_PAIS_SQL})
           AND UPPER(TRIM(${p}retail)) IN (${ML_RETAIL_SQL})
-          AND LOWER(TRIM(${p}seller::text)) IN (${SELLERS_3P_SQL})
+          AND COALESCE(LOWER(TRIM(${p}seller::text)), '') NOT IN (${SELLERS_1P_SQL})
+          AND COALESCE(LOWER(TRIM(${p}seller::text)), '') NOT LIKE 'tienda oficial%'
         THEN '${ABBOTT_3P_LABEL}'
         ELSE '${ABBOTT_1P_LABEL}'
       END
