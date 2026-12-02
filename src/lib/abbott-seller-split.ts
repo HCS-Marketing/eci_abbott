@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma"
 
-// ── Abbott 1P vs 3P (solo México) ────────────────────────────
+// ── Abbott 1P vs 3P (solo México, solo Mercado Libre) ────────
 // El cliente quiere ver por separado el SOS de Abbott 1P y 3P.
 //   · fabricante Abbott + seller en ABBOTT_3P_SELLERS (tiendas oficiales del
 //     marketplace) → "ABBOTT 3P"
@@ -33,6 +33,9 @@ const SELLERS_3P_SQL = ABBOTT_3P_SELLERS
 
 const MX_PAIS_SQL = `'MX', 'MEX', 'MEXICO', 'MÉXICO'`
 
+// La separación 1P/3P solo aplica a Mercado Libre; en el resto de los retails Abbott es siempre 1P.
+const ML_RETAIL_SQL = `'MERCADO LIBRE', 'MERCADOLIBRE', 'ML'`
+
 function prefix(alias?: string): string {
   return alias ? `${alias}.` : ""
 }
@@ -45,7 +48,7 @@ export function fabricanteUnifiedSql(alias?: string): string {
 
 /**
  * Fabricante con Abbott México separado en "ABBOTT" (1P) y "ABBOTT 3P".
- * Requiere que la tabla tenga las columnas fabricante, pais y seller.
+ * Requiere que la tabla tenga las columnas fabricante, pais, retail y seller.
  */
 export function fabricanteAbbottSplitSql(alias?: string): string {
   const p = prefix(alias)
@@ -53,6 +56,7 @@ export function fabricanteAbbottSplitSql(alias?: string): string {
     WHEN UPPER(${p}fabricante) LIKE '%ABBOT%' THEN
       CASE
         WHEN UPPER(TRIM(${p}pais)) IN (${MX_PAIS_SQL})
+          AND UPPER(TRIM(${p}retail)) IN (${ML_RETAIL_SQL})
           AND LOWER(TRIM(${p}seller::text)) IN (${SELLERS_3P_SQL})
         THEN '${ABBOTT_3P_LABEL}'
         ELSE '${ABBOTT_1P_LABEL}'
