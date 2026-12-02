@@ -923,7 +923,11 @@ export default function ShareOfShelfPage() {
                 </tr>
               </thead>
               <tbody>
-                {sellerData.slice(0, visibleCount).map((e, i) => {
+                {sellerData
+                  .map((e, i) => ({ e, i }))
+                  // "ABBOTT 3P" queda siempre a la vista (con su posición real) aunque esté fuera de las filas visibles.
+                  .filter(({ e, i }) => i < visibleCount || e.seller === "ABBOTT 3P")
+                  .map(({ e, i }) => {
                   const isOwn = e.seller === selectedSeller
                   return (
                     <tr

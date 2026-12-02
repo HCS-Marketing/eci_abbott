@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { loadMxProviderRows, maxMxProviderDate, minMxProviderDate, toProviderSkuid } from "@/lib/mx-provider-data"
-import { fabricanteBaseSql, sosFabricanteSql } from "@/lib/abbott-seller-split"
+import { ABBOTT_3P_LABEL, fabricanteBaseSql, sosFabricanteSql } from "@/lib/abbott-seller-split"
 
 export const dynamic = 'force-dynamic'
 
@@ -719,24 +719,51 @@ export async function GET(req: Request) {
       const mf = marcaFilterSQL(p, "d")
       // When segmento/mercado is active, use mv_sos_daily_marca (has marca column)
       const table = (segmento || mercado) ? SOS_DAILY_MARCA_SOURCE : SOS_DAILY_FAB_SOURCE
+      // "ABBOTT 3P" se muestra siempre para diferenciarlo de "ABBOTT": se conserva aunque no
+      // tenga apariciones en página 1 y aunque quede fuera del top 50.
+      const sellersPageFilter = pageMode === "p1" ? ` AND (count_p1 > 0 OR fabricante = '${ABBOTT_3P_LABEL}')` : ""
+      const mexicoMlContext = isMexicoCountry(country) && (!channel || ["MERCADO LIBRE", "MERCADOLIBRE", "ML"].includes(channel.trim().toUpperCase()))
+      type SellerRow = { seller: string; products_p1: number; products_total: number; sos_p1: number; sos_total: number }
+      const toSellersResponse = (list: SellerRow[]) => {
+        const out = list.map((r, i) => ({
+          seller:           r.seller,
+          sos_p1:           Number(r.sos_p1 ?? 0),
+          sos_total:        Number(r.sos_total ?? 0),
+          products_p1:      Number(r.products_p1),
+          products_total:   Number(r.products_total),
+          color:            retailColor(r.seller, i),
+          rank:             i + 1,
+        }))
+        // Sin filas 3P en el rango: igual se lista en 0 para que la diferencia 1P/3P quede a la vista.
+        if (mexicoMlContext && out.length > 0 && !out.some(r => r.seller === ABBOTT_3P_LABEL)) {
+          out.push({
+            seller: ABBOTT_3P_LABEL, sos_p1: 0, sos_total: 0, products_p1: 0, products_total: 0,
+            color: retailColor(ABBOTT_3P_LABEL, out.length), rank: out.length + 1,
+          })
+        }
+        return out
+      }
       const sql = `
         WITH agg AS (
           SELECT fabricante AS fab,
             SUM(count_p1) AS products_p1,
             SUM(count_total) AS products_total
-          FROM ${table} d WHERE ${w}${mf}${sosPageFilter}
+          FROM ${table} d WHERE ${w}${mf}${sellersPageFilter}
           GROUP BY fabricante
         ),
         totals AS (
           SELECT SUM(products_p1) AS t_p1, SUM(products_total) AS t_all FROM agg
+        ),
+        ranked AS (
+          SELECT agg.*, ROW_NUMBER() OVER (ORDER BY products_p1 DESC, products_total DESC) AS rn FROM agg
         )
         SELECT a.fab AS seller,
           a.products_p1::int, a.products_total::int,
           ROUND(a.products_p1 * 100.0 / NULLIF(t.t_p1, 0), 2) AS sos_p1,
           ROUND(a.products_total * 100.0 / NULLIF(t.t_all, 0), 2) AS sos_total
-        FROM agg a, totals t
-        ORDER BY sos_p1 DESC
-        LIMIT 50
+        FROM ranked a, totals t
+        WHERE a.rn <= 50 OR a.fab = '${ABBOTT_3P_LABEL}'
+        ORDER BY a.rn
       `
       const rows = await prisma.$queryRawUnsafe<{
         seller: string; products_p1: number; products_total: number
@@ -772,6 +799,9 @@ export async function GET(req: Request) {
           ),
           totals AS (
             SELECT SUM(products_p1) AS t_p1, SUM(products_total) AS t_all FROM agg
+          ),
+          ranked AS (
+            SELECT agg.*, ROW_NUMBER() OVER (ORDER BY products_p1 DESC, products_total DESC) AS rn FROM agg
           )
           SELECT
             a.fab AS seller,
@@ -779,34 +809,18 @@ export async function GET(req: Request) {
             a.products_total::int,
             ROUND(a.products_p1 * 100.0 / NULLIF(t.t_p1, 0), 2) AS sos_p1,
             ROUND(a.products_total * 100.0 / NULLIF(t.t_all, 0), 2) AS sos_total
-          FROM agg a, totals t
-          ORDER BY sos_p1 DESC
-          LIMIT 50
+          FROM ranked a, totals t
+          WHERE a.rn <= 50 OR a.fab = '${ABBOTT_3P_LABEL}'
+          ORDER BY a.rn
         `
         const rows2 = await prisma.$queryRawUnsafe<{
           seller: string; products_p1: number; products_total: number
           sos_p1: number; sos_total: number
         }[]>(sql2, ...p2)
-        return NextResponse.json(rows2.map((r, i) => ({
-          seller:           r.seller,
-          sos_p1:           Number(r.sos_p1),
-          sos_total:        Number(r.sos_total),
-          products_p1:      Number(r.products_p1),
-          products_total:   Number(r.products_total),
-          color:            retailColor(r.seller, i),
-          rank:             i + 1,
-        })))
+        return NextResponse.json(toSellersResponse(rows2))
       }
 
-      return NextResponse.json(rows.map((r, i) => ({
-        seller:           r.seller,
-        sos_p1:           Number(r.sos_p1),
-        sos_total:        Number(r.sos_total),
-        products_p1:      Number(r.products_p1),
-        products_total:   Number(r.products_total),
-        color:            retailColor(r.seller, i),
-        rank:             i + 1,
-      })))
+      return NextResponse.json(toSellersResponse(rows))
     }
 
     // ── brand-level breakdown — from mv_sos_daily_marca ────
