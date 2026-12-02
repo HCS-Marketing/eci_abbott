@@ -349,6 +349,16 @@ export function loadMxProviderRows(country?: string | null): MxProviderRow[] {
   return base
 }
 
+/**
+ * Filas de un solo retail de proveedores de México (ej. "amz" → AMAZON), sin leer
+ * las demás carpetas. Usa los Excel de base_prov/<dir> o, si no están, el JSON de respaldo.
+ */
+export function loadMxProviderDirRows(dir: string, retail: string): MxProviderRow[] {
+  const rows = readExcelFilesFromDir(path.join(resolveProviderBaseDir("MX"), dir))
+  if (rows.length > 0) return rows
+  return ((fallbackRowsJson as unknown as MxProviderRow[]) || []).filter(r => r.retail === retail)
+}
+
 export function maxMxProviderDate(rows: MxProviderRow[]): string {
   return rows.reduce((max, r) => (r.fecha > max ? r.fecha : max), "")
 }

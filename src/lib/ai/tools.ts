@@ -68,7 +68,7 @@ export const AI_TOOLS: Anthropic.Beta.BetaTool[] = [
       "- search: igual que sos pero sin seller/valoracion/ventas, con la columna search (término buscado).\n" +
       "- marca_fabricante: marca, fabricante, segmento, mercado.\n" +
       "Notas: 'MARCA LOCAL' en fabricante es ruido, excluilo. Abbott puede aparecer como 'ABBOTT' o variantes: usá UPPER(fabricante) LIKE '%ABBOT%'. " +
-      "En Mercado Libre México, las acciones de share (sellers/brands) separan Abbott en 'ABBOTT' (1P: seller en la lista de tiendas oficiales de Abbott) y 'ABBOTT 3P' (cualquier otro seller o seller vacío); en los demás retails Abbott es siempre 'ABBOTT'. " +
+      "En Mercado Libre México, las acciones de share (sellers/brands) separan Abbott en 'ABBOTT' (1P: seller en la lista de tiendas oficiales de Abbott) y 'ABBOTT 3P' (cualquier otro seller o seller vacío). En Amazon México también se separa: 'ABBOTT 3P' si el seller del Excel de proveedores (cruce por día + id) no es Abbott o el producto no está en el Excel de ese día. En los demás retails Abbott es siempre 'ABBOTT'. " +
       "Filtrá siempre por fecha (ej. fecha::date = 'YYYY-MM-DD') porque las tablas son grandes. Devuelve máx 200 filas: resumí con GROUP BY. " +
       "Una sola sentencia, sin ';' ni comentarios.",
     input_schema: {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { loadMxProviderRows, maxMxProviderDate, minMxProviderDate, toProviderSkuid } from "@/lib/mx-provider-data"
-import { ABBOTT_3P_LABEL, fabricanteBaseSql, sosFabricanteSql } from "@/lib/abbott-seller-split"
+import { ABBOTT_3P_LABEL, amazonIdsForSellers, amazonSellerFor, fabricanteBaseSql, sosFabricanteSql } from "@/lib/abbott-seller-split"
 
 export const dynamic = 'force-dynamic'
 
@@ -513,8 +513,10 @@ export async function GET(req: Request) {
     // "ABBOTT 3P" (cualquier otro seller o seller vacío). Ver lib/abbott-seller-split.
     const SOS_ACTIONS = new Set(["sellers", "brands", "titulos", "trend", "by_channel", "segmentos", "mercados"])
     const splitAbbott = SOS_ACTIONS.has(action)
-    const sosFabSql = splitAbbott ? await sosFabricanteSql("sos") : FABRICANTE_UNIFIED
-    const sosFabSqlS = splitAbbott ? await sosFabricanteSql("sos", "s") : FABRICANTE_UNIFIED.replace(/fabricante/g, "s.fabricante")
+    // En Amazon México el seller sale de los Excel de base_prov/amz (cruce por día + id).
+    const amazonRange = { from: startDate || undefined, to: endDate || undefined }
+    const sosFabSql = splitAbbott ? await sosFabricanteSql("sos", undefined, amazonRange) : FABRICANTE_UNIFIED
+    const sosFabSqlS = splitAbbott ? await sosFabricanteSql("sos", "s", amazonRange) : FABRICANTE_UNIFIED.replace(/fabricante/g, "s.fabricante")
     const SOS_DAILY_FAB_SOURCE = sosDailyFabSource(sosFabSql)
     const SOS_DAILY_MARCA_SOURCE = sosDailyMarcaSource(sosFabSql)
     const SOS_DAILY_TITULO_SOURCE = sosDailyTituloSource(sosFabSql)
@@ -722,7 +724,7 @@ export async function GET(req: Request) {
       // "ABBOTT 3P" se muestra siempre para diferenciarlo de "ABBOTT": se conserva aunque no
       // tenga apariciones en página 1 y aunque quede fuera del top 50.
       const sellersPageFilter = pageMode === "p1" ? ` AND (count_p1 > 0 OR fabricante = '${ABBOTT_3P_LABEL}')` : ""
-      const mexicoMlContext = isMexicoCountry(country) && (!channel || ["MERCADO LIBRE", "MERCADOLIBRE", "ML"].includes(channel.trim().toUpperCase()))
+      const mexicoMlContext = isMexicoCountry(country) && (!channel || ["MERCADO LIBRE", "MERCADOLIBRE", "ML", "AMAZON"].includes(channel.trim().toUpperCase()))
       type SellerRow = { seller: string; products_p1: number; products_total: number; sos_p1: number; sos_total: number }
       const toSellersResponse = (list: SellerRow[]) => {
         const out = list.map((r, i) => ({
@@ -734,7 +736,7 @@ export async function GET(req: Request) {
           color:            retailColor(r.seller, i),
           rank:             i + 1,
         }))
-        // Sin filas 3P en el rango: igual se lista en 0 para que la diferencia 1P/3P quede a la vista.
+        // Sin filas 3P en el rango (Mercado Libre, Amazon o todos los retails): igual se lista en 0 para que la diferencia 1P/3P quede a la vista.
         if (mexicoMlContext && out.length > 0 && !out.some(r => r.seller === ABBOTT_3P_LABEL)) {
           out.push({
             seller: ABBOTT_3P_LABEL, sos_p1: 0, sos_total: 0, products_p1: 0, products_total: 0,
@@ -2149,6 +2151,18 @@ export async function GET(req: Request) {
       return NextResponse.json(info)
     }
 
+    // Amazon México trae seller vacío en eci.sos: se completa con el Excel de
+    // base_prov/amz de ese día (cruce por fecha + id), igual que la regla 1P/3P de SOS.
+    const amazonExcelSeller = (date: string, retail: unknown, pais: unknown, id: unknown): string | null => {
+      if (String(retail ?? "").trim().toUpperCase() !== "AMAZON" || !isMexicoCountry(String(pais ?? ""))) return null
+      try {
+        return amazonSellerFor(date, id)
+      } catch (e) {
+        console.warn("[api/sos] no se pudo leer base_prov/amz para el seller de Amazon", e)
+        return null
+      }
+    }
+
     // ── pricing filter options (fabricantes + sellers) for the selected day ──
     if (action === "pricing_filters") {
       const dateParam = searchParams.get("date") || endDate || new Date().toISOString().split("T")[0]
@@ -2159,20 +2173,27 @@ export async function GET(req: Request) {
       if (category) { w += categorySqlCondition(categoryFilterColumnForSource(country, "base"), p, category) }
       w += countrySqlCondition(p, country)
       w += marcaFilter(p)
-      const rows = await prisma.$queryRawUnsafe<{ fabricante: string | null; seller: string | null }[]>(`
+      const rawRows = await prisma.$queryRawUnsafe<{ fabricante: string | null; seller: string | null; amz_id: string | null; pais: string | null }[]>(`
         SELECT DISTINCT
           CASE WHEN UPPER(fabricante) LIKE '%ABBOT%' THEN 'ABBOTT'
                ELSE COALESCE(fabricante,'DESCONOCIDO') END AS fabricante,
-          NULLIF(NULLIF(TRIM(seller),''),'false') AS seller
+          NULLIF(NULLIF(TRIM(seller),''),'false') AS seller,
+          CASE WHEN UPPER(TRIM(retail)) = 'AMAZON' AND NULLIF(NULLIF(TRIM(seller),''),'false') IS NULL THEN id::text END AS amz_id,
+          CASE WHEN UPPER(TRIM(retail)) = 'AMAZON' AND NULLIF(NULLIF(TRIM(seller),''),'false') IS NULL THEN pais END AS pais
         FROM eci.sos
         WHERE ${w}
       `, ...p)
+      const rows = rawRows.map(r => ({
+        fabricante: r.fabricante,
+        seller: r.seller ?? (r.amz_id ? amazonExcelSeller(dateParam, "AMAZON", r.pais, r.amz_id) : null),
+      }))
       return NextResponse.json({
         fabricantes: uniqueNonEmpty(rows.map(r => r.fabricante || "")),
         sellers:     uniqueNonEmpty(rows.map(r => r.seller || "")),
-        pairs:       rows
+        pairs:       Array.from(new Map(rows
           .filter(r => r.fabricante)
-          .map(r => ({ fabricante: r.fabricante as string, seller: r.seller ? r.seller.trim() : null })),
+          .map(r => ({ fabricante: r.fabricante as string, seller: r.seller ? r.seller.trim() : null }))
+          .map(r => [`${r.fabricante}|||${r.seller ?? ""}`, r] as const)).values()),
       })
     }
 
@@ -2198,7 +2219,7 @@ export async function GET(req: Request) {
           producto:                 r.producto ?? r.titulo,
           marca:                    r.marca,
           country:                  r.pais,
-          seller:                   r.seller ?? null,
+          seller:                   r.seller ?? amazonExcelSeller(dateParam, r.plataforma ?? r.retail, r.pais, r.id),
           plataforma:               r.plataforma ?? r.retail,
           subcategoria:             r.subcategoria ?? r.categoria,
           fabricante:               r.fabricante,
@@ -2232,7 +2253,16 @@ export async function GET(req: Request) {
       }
       if (vendors.length) {
         p2.push(vendors)
-        sellerCond2 += ` AND TRIM(seller) = ANY($${p2.length}::text[])`
+        const vendorIdx = p2.length
+        // Los sellers de Amazon vienen del Excel: se filtran por los ids que ese día tienen ese seller.
+        let amazonIds: string[] = []
+        try { amazonIds = amazonIdsForSellers(dateParam, vendors) } catch { amazonIds = [] }
+        if (amazonIds.length) {
+          p2.push(amazonIds)
+          sellerCond2 += ` AND (TRIM(seller) = ANY($${vendorIdx}::text[]) OR (UPPER(TRIM(retail)) = 'AMAZON' AND NULLIF(NULLIF(TRIM(seller),''),'false') IS NULL AND UPPER(TRIM(id::text)) = ANY($${p2.length}::text[])))`
+        } else {
+          sellerCond2 += ` AND TRIM(seller) = ANY($${vendorIdx}::text[])`
+        }
       }
       const mfCond2 = marcaFilter(p2)
       const sqlDirect = `
