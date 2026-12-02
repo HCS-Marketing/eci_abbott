@@ -19,7 +19,7 @@ function retailColor(name: string, fallbackIdx: number): string {
 }
 
 // Fuentes diarias de Share of Search. fabSql etiqueta el fabricante: Abbott México
-// se separa en "ABBOTT" (tiendas oficiales, 1P) y "ABBOTT 3P" según el seller.
+// se separa en "ABBOTT" (1P) y "ABBOTT 3P" (tiendas oficiales) según el seller.
 
 const searchDailyFabSource = (fabSql: string) => `(
   SELECT
@@ -119,7 +119,7 @@ export async function GET(req: Request) {
   const sosPageFilter = pageMode === "p1" ? " AND count_p1 > 0" : ""
 
   try {
-    // Abbott México: "ABBOTT" = sellers 1P (tiendas oficiales), "ABBOTT 3P" = el resto o seller vacío.
+    // Abbott México: "ABBOTT 3P" = sellers de tiendas oficiales, "ABBOTT" (1P) = el resto o seller vacío.
     const FABRICANTE_UNIFIED = await sosFabricanteSql("search")
     const SEARCH_DAILY_FAB_SOURCE = searchDailyFabSource(FABRICANTE_UNIFIED)
     const SEARCH_DAILY_MARCA_SOURCE = searchDailyMarcaSource(FABRICANTE_UNIFIED)

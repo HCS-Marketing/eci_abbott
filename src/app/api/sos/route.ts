@@ -509,8 +509,8 @@ export async function GET(req: Request) {
 
     const useColombiaCategoryBase = isColombiaCountry(country)
 
-    // Módulo SOS: Abbott México se separa en "ABBOTT" (tiendas oficiales, 1P) y
-    // "ABBOTT 3P" (cualquier otro seller o seller vacío). Ver lib/abbott-seller-split.
+    // Módulo SOS: Abbott México se separa en "ABBOTT 3P" (sellers de tiendas oficiales) y
+    // "ABBOTT" (1P: cualquier otro seller o seller vacío). Ver lib/abbott-seller-split.
     const SOS_ACTIONS = new Set(["sellers", "brands", "titulos", "trend", "by_channel", "segmentos", "mercados"])
     const splitAbbott = SOS_ACTIONS.has(action)
     const sosFabSql = splitAbbott ? await sosFabricanteSql("sos") : FABRICANTE_UNIFIED
