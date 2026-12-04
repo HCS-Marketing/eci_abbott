@@ -38,6 +38,7 @@ interface CatalogRow {
 }
 
 const IMAGE_SCORE_CAP = 8
+const CLASSIFICATIONS: PerfectStoreClassification[] = ["Perfect Store", "PDP completa", "PDP por optimizar", "PDP incompleta"]
 
 function productUrlHost(value: string): string {
   try {
@@ -185,6 +186,7 @@ export default function CatalogContentPage() {
   const [minDate, setMinDate] = useState("")
   const [maxDate, setMaxDate] = useState("")
   const [search, setSearch] = useState("")
+  const [classification, setClassification] = useState<PerfectStoreClassification | "">("")
 
   const [availableProducts, setAvailableProducts] = useState<string[]>([])
   const [availableCategories, setAvailableCategories] = useState<string[]>([])
@@ -210,6 +212,7 @@ export default function CatalogContentPage() {
     setChannel("")
     setCategory("")
     setBrand("")
+    setClassification("")
     setDate("")
     setMinDate("")
     setMaxDate("")
@@ -414,7 +417,9 @@ export default function CatalogContentPage() {
     )
   , [data, search, selectedProducts, category, showCategoryFilter])
 
-  const sorted = useMemo(() => scoreCatalogRows(filtered, isColombia), [filtered, isColombia])
+  // La clasificacion se filtra despues de puntuar: el puntaje (y el ranking) se calculan sobre el universo completo.
+  const scored = useMemo(() => scoreCatalogRows(filtered, isColombia), [filtered, isColombia])
+  const sorted = useMemo(() => classification ? scored.filter(row => row.classification === classification) : scored, [scored, classification])
   const retailAverages = useMemo(() => {
     const groups = new Map<string, { total: number; count: number }>()
     for (const row of scoreCatalogRows(retailAverageData, true)) {
@@ -425,8 +430,8 @@ export default function CatalogContentPage() {
       .sort((a, b) => b.average - a.average)
   }, [retailAverageData])
 
-  const avgRating = filtered.length ? (filtered.reduce((s, e) => s + e.valoracion, 0) / filtered.length) : 0
-  const totalReviews = filtered.reduce((s, e) => s + e.reviews, 0)
+  const avgRating = sorted.length ? (sorted.reduce((s, e) => s + e.valoracion, 0) / sorted.length) : 0
+  const totalReviews = sorted.reduce((s, e) => s + e.reviews, 0)
   const preview = (previewProduct ? sorted.find(row => row.skuid === previewProduct.skuid && row.canal === previewProduct.canal) || previewProduct : sorted[0]) || null
 
   function downloadPreviewPDF(product: CatalogRow) {
@@ -530,10 +535,18 @@ export default function CatalogContentPage() {
           </div>
         )}
 
+        <div className="flex items-center gap-2">
+          <span className="text-xs text-gray-400">Clasificacion</span>
+          <select value={classification} onChange={e => setClassification(e.target.value as PerfectStoreClassification | "")} className="border border-gray-200 text-gray-700 text-xs px-3 py-1.5 rounded-lg outline-none bg-white">
+            <option value="">Todas</option>
+            {CLASSIFICATIONS.map(item => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </div>
+
         <ProductMultiSelect options={availableProducts} selected={selectedProducts} onChange={setSelectedProducts} label="Producto" />
 
         <div className="ml-auto flex items-center gap-2">
-          <button onClick={() => downloadCSV(filtered as unknown as Record<string, unknown>[], "catalog-content")} className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-gray-600 hover:bg-gray-50 transition-colors" title="Descargar CSV">
+          <button onClick={() => downloadCSV(sorted as unknown as Record<string, unknown>[], "catalog-content")} className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-gray-600 hover:bg-gray-50 transition-colors" title="Descargar CSV">
             <Download size={12} /><span>CSV</span>
           </button>
           <button onClick={exportPDF} className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-gray-200 bg-white text-xs text-gray-600 hover:bg-gray-50 transition-colors" title="Exportar PDF">
@@ -544,12 +557,12 @@ export default function CatalogContentPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {(isColombia ? [
-          { label: "Productos", value: String(filtered.length), color: "#7c3aed", sub: "universo filtrado" },
+          { label: "Productos", value: String(sorted.length), color: "#7c3aed", sub: "universo filtrado" },
           { label: "Puntaje promedio", value: sorted.length ? (sorted.reduce((sum, row) => sum + row.score, 0) / sorted.length).toFixed(2) : "0", color: "#d97706", sub: "modelo 25 / 40 / 35" },
           { label: "Perfect Store", value: String(sorted.filter(row => row.classification === "Perfect Store").length), color: "#16a34a", sub: "productos con 90 o mas" },
           { label: "Top score", value: sorted[0] ? sorted[0].score.toFixed(2) : "0", color: "#2563eb", sub: "mejor producto" },
         ] : [
-          { label: "Productos", value: String(filtered.length), color: "#7c3aed", sub: "universo filtrado" },
+          { label: "Productos", value: String(sorted.length), color: "#7c3aed", sub: "universo filtrado" },
           { label: "Valoracion promedio", value: avgRating.toFixed(2), color: "#d97706", sub: "escala 0-5" },
           { label: "Reviews acumuladas", value: totalReviews.toLocaleString("es-MX"), color: "#16a34a", sub: "personas que puntuaron" },
           { label: "Top score", value: sorted[0] ? `${sorted[0].score.toFixed(2)}` : "0", color: "#2563eb", sub: "mejor producto" },
