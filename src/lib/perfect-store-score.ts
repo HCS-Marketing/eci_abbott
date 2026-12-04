@@ -5,6 +5,7 @@ export interface PerfectStoreScoreInput {
   titulo: string
   description: string
   img_count: number
+  canal?: string
 }
 
 export interface PerfectStoreScore {
@@ -48,9 +49,13 @@ function includesAny(text: string, values: string[]): boolean {
   return values.some(value => text.includes(value))
 }
 
-function imageScore(marca: string, imageCount: number): number {
+const CRUZ_VERDE_IMAGE_SCORES = [0, 10, 20, 25]
+
+function imageScore(marca: string, imageCount: number, canal?: string): number {
   const count = Math.max(0, Math.floor(Number(imageCount) || 0))
   if (normalizePerfectStoreText(marca) === "pedialyte" && count >= 1) return 25
+  // Cruz Verde admite como máximo 3 imágenes por PDP: 3 = 25, 2 = 20, 1 = 10, 0 = 0.
+  if (normalizePerfectStoreText(canal || "") === "cruz verde") return CRUZ_VERDE_IMAGE_SCORES[Math.min(count, 3)]
   return Math.min(count, 5) * 5
 }
 
@@ -90,7 +95,7 @@ export function classifyPerfectStoreScore(total: number): PerfectStoreClassifica
 }
 
 export function calculatePerfectStoreScore(input: PerfectStoreScoreInput): PerfectStoreScore {
-  const images = imageScore(input.marca, input.img_count)
+  const images = imageScore(input.marca, input.img_count, input.canal)
   const title = titleScore(input.marca, input.titulo)
   const description = descriptionScore(input.marca, input.description)
   const total = images + title + description
