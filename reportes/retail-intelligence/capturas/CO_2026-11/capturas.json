@@ -1,0 +1,144 @@
+{
+ "pais": "CO",
+ "mes": "2026-11",
+ "base": "http://localhost:3111",
+ "generado": "2026-12-04T21:03:29.915Z",
+ "vistas": {
+  "sos_p1": {
+   "kpis": [
+    [
+     "SOS PÁG 1 · ABBOTT",
+     "33.62%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "7077"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "SOS POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "FARMATODO",
+    "42.77%",
+    "REBAJA VIRTUAL",
+    "41.1%",
+    "DROGUERIA VIRTUAL",
+    "40.77%",
+    "CRUZ VERDE",
+    "27.64%",
+    "RAPPI",
+    "22.21%"
+   ]
+  },
+  "sos_total": {
+   "kpis": [
+    [
+     "SOS TOTAL · ABBOTT",
+     "25.14%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "7077"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "SOS POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "REBAJA VIRTUAL",
+    "39.75%",
+    "DROGUERIA VIRTUAL",
+    "30.05%",
+    "CRUZ VERDE",
+    "26.87%",
+    "FARMATODO",
+    "26.08%",
+    "RAPPI",
+    "15.4%"
+   ]
+  },
+  "search_p1": {
+   "kpis": [
+    [
+     "POS. PÁG 1 · ABBOTT",
+     "27.17%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "21171"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "POS. POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "DROGUERIA VIRTUAL",
+    "41.91%",
+    "CRUZ VERDE",
+    "33.17%",
+    "FARMATODO",
+    "29.4%",
+    "REBAJA VIRTUAL",
+    "24.8%",
+    "RAPPI",
+    "12.61%"
+   ]
+  },
+  "search_total": {
+   "kpis": [
+    [
+     "POS. TOTAL · ABBOTT",
+     "7.19%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "21171"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "POS. POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "DROGUERIA VIRTUAL",
+    "23.54%",
+    "FARMATODO",
+    "18.51%",
+    "CRUZ VERDE",
+    "16.6%",
+    "REBAJA VIRTUAL",
+    "7.41%",
+    "RAPPI",
+    "2.46%"
+   ]
+  }
+ }
+}

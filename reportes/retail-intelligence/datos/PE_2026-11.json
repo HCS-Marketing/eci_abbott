@@ -1,0 +1,6618 @@
+{
+ "pais": "PE",
+ "pais_nombre": "Perú",
+ "generado": "2026-12-04T21:43:08.936Z",
+ "periodo": {
+  "actual": {
+   "clave": "2026-11",
+   "anio": 2026,
+   "nombre": "noviembre",
+   "abrev": "nov",
+   "archivo": "Nov2026",
+   "desde": "2026-11-01",
+   "hasta": "2026-11-30",
+   "finExclusivo": "2026-12-01"
+  },
+  "anterior": {
+   "clave": "2026-10",
+   "anio": 2026,
+   "nombre": "octubre",
+   "abrev": "oct",
+   "archivo": "Oct2026",
+   "desde": "2026-10-01",
+   "hasta": "2026-10-31",
+   "finExclusivo": "2026-11-01"
+  },
+  "siguiente": {
+   "clave": "2026-12",
+   "anio": 2026,
+   "nombre": "diciembre",
+   "abrev": "dic",
+   "archivo": "Dic2026",
+   "desde": "2026-12-01",
+   "hasta": "2026-12-31",
+   "finExclusivo": "2027-01-01"
+  }
+ },
+ "cobertura": {
+  "actual": [
+   {
+    "tabla": "search",
+    "retail": "INKAFARMA",
+    "dias": 30,
+    "filas": 150893
+   },
+   {
+    "tabla": "search",
+    "retail": "MIFARMA",
+    "dias": 30,
+    "filas": 84237
+   },
+   {
+    "tabla": "sos",
+    "retail": "INKAFARMA",
+    "dias": 30,
+    "filas": 88220
+   },
+   {
+    "tabla": "sos",
+    "retail": "MIFARMA",
+    "dias": 30,
+    "filas": 26263
+   },
+   {
+    "tabla": "sos",
+    "retail": "TOTTUS",
+    "dias": 30,
+    "filas": 4413
+   }
+  ],
+  "anterior": [
+   {
+    "tabla": "search",
+    "retail": "INKAFARMA",
+    "dias": 31,
+    "filas": 168126
+   },
+   {
+    "tabla": "search",
+    "retail": "MIFARMA",
+    "dias": 31,
+    "filas": 86069
+   },
+   {
+    "tabla": "sos",
+    "retail": "INKAFARMA",
+    "dias": 31,
+    "filas": 85513
+   },
+   {
+    "tabla": "sos",
+    "retail": "MIFARMA",
+    "dias": 31,
+    "filas": 24306
+   },
+   {
+    "tabla": "sos",
+    "retail": "TOTTUS",
+    "dias": 31,
+    "filas": 5614
+   }
+  ]
+ },
+ "plataforma_sql": {
+  "actual": {
+   "sos": {
+    "listados": 103281,
+    "listados_p1": 23069,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 9008,
+     "p1": 5221,
+     "share_total": 8.72,
+     "share_p1": 22.63,
+     "puesto_p1": 1,
+     "puesto_total": 2
+    },
+    "top_p1": [
+     {
+      "nombre": "Abbott",
+      "n": 9008,
+      "p1": 5221,
+      "share_total": 8.72,
+      "share_p1": 22.63,
+      "puesto_p1": 1,
+      "puesto_total": 2
+     },
+     {
+      "nombre": "InRetail",
+      "n": 5567,
+      "p1": 3110,
+      "share_total": 5.39,
+      "share_p1": 13.48,
+      "puesto_p1": 2,
+      "puesto_total": 3
+     },
+     {
+      "nombre": "Mead Johnson",
+      "n": 4321,
+      "p1": 2607,
+      "share_total": 4.18,
+      "share_p1": 11.3,
+      "puesto_p1": 3,
+      "puesto_total": 5
+     },
+     {
+      "nombre": "Nestlé",
+      "n": 3594,
+      "p1": 1262,
+      "share_total": 3.48,
+      "share_p1": 5.47,
+      "puesto_p1": 4,
+      "puesto_total": 6
+     },
+     {
+      "nombre": "Applied Nutrition",
+      "n": 1345,
+      "p1": 723,
+      "share_total": 1.3,
+      "share_p1": 3.13,
+      "puesto_p1": 5,
+      "puesto_total": 12
+     },
+     {
+      "nombre": "Electrolife",
+      "n": 1377,
+      "p1": 567,
+      "share_total": 1.33,
+      "share_p1": 2.46,
+      "puesto_p1": 6,
+      "puesto_total": 11
+     },
+     {
+      "nombre": "Ordesa",
+      "n": 1136,
+      "p1": 567,
+      "share_total": 1.1,
+      "share_p1": 2.46,
+      "puesto_p1": 7,
+      "puesto_total": 15
+     },
+     {
+      "nombre": "Electrolight",
+      "n": 1790,
+      "p1": 547,
+      "share_total": 1.73,
+      "share_p1": 2.37,
+      "puesto_p1": 8,
+      "puesto_total": 9
+     },
+     {
+      "nombre": "Sunvit",
+      "n": 3513,
+      "p1": 522,
+      "share_total": 3.4,
+      "share_p1": 2.26,
+      "puesto_p1": 9,
+      "puesto_total": 7
+     },
+     {
+      "nombre": "Elite Nutrition",
+      "n": 5304,
+      "p1": 448,
+      "share_total": 5.14,
+      "share_p1": 1.94,
+      "puesto_p1": 10,
+      "puesto_total": 4
+     }
+    ],
+    "top_total": [
+     {
+      "nombre": "Sottcor Labs",
+      "n": 22108,
+      "p1": 30,
+      "share_total": 21.41,
+      "share_p1": 0.13,
+      "puesto_p1": 82,
+      "puesto_total": 1
+     },
+     {
+      "nombre": "Abbott",
+      "n": 9008,
+      "p1": 5221,
+      "share_total": 8.72,
+      "share_p1": 22.63,
+      "puesto_p1": 1,
+      "puesto_total": 2
+     },
+     {
+      "nombre": "InRetail",
+      "n": 5567,
+      "p1": 3110,
+      "share_total": 5.39,
+      "share_p1": 13.48,
+      "puesto_p1": 2,
+      "puesto_total": 3
+     },
+     {
+      "nombre": "Elite Nutrition",
+      "n": 5304,
+      "p1": 448,
+      "share_total": 5.14,
+      "share_p1": 1.94,
+      "puesto_p1": 10,
+      "puesto_total": 4
+     },
+     {
+      "nombre": "Mead Johnson",
+      "n": 4321,
+      "p1": 2607,
+      "share_total": 4.18,
+      "share_p1": 11.3,
+      "puesto_p1": 3,
+      "puesto_total": 5
+     },
+     {
+      "nombre": "Nestlé",
+      "n": 3594,
+      "p1": 1262,
+      "share_total": 3.48,
+      "share_p1": 5.47,
+      "puesto_p1": 4,
+      "puesto_total": 6
+     },
+     {
+      "nombre": "Sunvit",
+      "n": 3513,
+      "p1": 522,
+      "share_total": 3.4,
+      "share_p1": 2.26,
+      "puesto_p1": 9,
+      "puesto_total": 7
+     },
+     {
+      "nombre": "Sanulac",
+      "n": 1800,
+      "p1": 443,
+      "share_total": 1.74,
+      "share_p1": 1.92,
+      "puesto_p1": 11,
+      "puesto_total": 8
+     },
+     {
+      "nombre": "Electrolight",
+      "n": 1790,
+      "p1": 547,
+      "share_total": 1.73,
+      "share_p1": 2.37,
+      "puesto_p1": 8,
+      "puesto_total": 9
+     },
+     {
+      "nombre": "Universe Nutrition",
+      "n": 1691,
+      "p1": 180,
+      "share_total": 1.64,
+      "share_p1": 0.78,
+      "puesto_p1": 21,
+      "puesto_total": 10
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 3659,
+      "listados_p1": 3478,
+      "abbott_share_total": 39.33,
+      "abbott_share_p1": 40.28
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 23486,
+      "listados_p1": 8946,
+      "abbott_share_total": 14.68,
+      "abbott_share_p1": 20.15
+     },
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 76136,
+      "listados_p1": 10645,
+      "abbott_share_total": 5.41,
+      "abbott_share_p1": 18.95
+     }
+    ]
+   },
+   "search": {
+    "listados": 212589,
+    "listados_p1": 20275,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 16849,
+     "p1": 7005,
+     "share_total": 7.93,
+     "share_p1": 34.55,
+     "puesto_p1": 1,
+     "puesto_total": 1
+    },
+    "top_p1": [
+     {
+      "nombre": "Abbott",
+      "n": 16849,
+      "p1": 7005,
+      "share_total": 7.93,
+      "share_p1": 34.55,
+      "puesto_p1": 1,
+      "puesto_total": 1
+     },
+     {
+      "nombre": "Mead Johnson",
+      "n": 4651,
+      "p1": 1272,
+      "share_total": 2.19,
+      "share_p1": 6.27,
+      "puesto_p1": 2,
+      "puesto_total": 5
+     },
+     {
+      "nombre": "InRetail",
+      "n": 9122,
+      "p1": 806,
+      "share_total": 4.29,
+      "share_p1": 3.98,
+      "puesto_p1": 3,
+      "puesto_total": 3
+     },
+     {
+      "nombre": "Applied Nutrition",
+      "n": 4569,
+      "p1": 723,
+      "share_total": 2.15,
+      "share_p1": 3.57,
+      "puesto_p1": 4,
+      "puesto_total": 7
+     },
+     {
+      "nombre": "Electrolife",
+      "n": 707,
+      "p1": 557,
+      "share_total": 0.33,
+      "share_p1": 2.75,
+      "puesto_p1": 5,
+      "puesto_total": 63
+     },
+     {
+      "nombre": "Electrolight",
+      "n": 1250,
+      "p1": 397,
+      "share_total": 0.59,
+      "share_p1": 1.96,
+      "puesto_p1": 6,
+      "puesto_total": 40
+     },
+     {
+      "nombre": "Drasanvi",
+      "n": 2205,
+      "p1": 335,
+      "share_total": 1.04,
+      "share_p1": 1.65,
+      "puesto_p1": 7,
+      "puesto_total": 15
+     },
+     {
+      "nombre": "Mason Natural",
+      "n": 2087,
+      "p1": 330,
+      "share_total": 0.98,
+      "share_p1": 1.63,
+      "puesto_p1": 8,
+      "puesto_total": 17
+     },
+     {
+      "nombre": "Sanulac",
+      "n": 3487,
+      "p1": 316,
+      "share_total": 1.64,
+      "share_p1": 1.56,
+      "puesto_p1": 9,
+      "puesto_total": 8
+     },
+     {
+      "nombre": "Proteina Sostenible",
+      "n": 1526,
+      "p1": 304,
+      "share_total": 0.72,
+      "share_p1": 1.5,
+      "puesto_p1": 10,
+      "puesto_total": 30
+     }
+    ],
+    "top_total": [
+     {
+      "nombre": "Abbott",
+      "n": 16849,
+      "p1": 7005,
+      "share_total": 7.93,
+      "share_p1": 34.55,
+      "puesto_p1": 1,
+      "puesto_total": 1
+     },
+     {
+      "nombre": "Universe Nutrition",
+      "n": 10927,
+      "p1": 80,
+      "share_total": 5.14,
+      "share_p1": 0.39,
+      "puesto_p1": 45,
+      "puesto_total": 2
+     },
+     {
+      "nombre": "InRetail",
+      "n": 9122,
+      "p1": 806,
+      "share_total": 4.29,
+      "share_p1": 3.98,
+      "puesto_p1": 3,
+      "puesto_total": 3
+     },
+     {
+      "nombre": "L’Oréal",
+      "n": 5478,
+      "p1": 150,
+      "share_total": 2.58,
+      "share_p1": 0.74,
+      "puesto_p1": 25,
+      "puesto_total": 4
+     },
+     {
+      "nombre": "Mead Johnson",
+      "n": 4651,
+      "p1": 1272,
+      "share_total": 2.19,
+      "share_p1": 6.27,
+      "puesto_p1": 2,
+      "puesto_total": 5
+     },
+     {
+      "nombre": "Sunvit",
+      "n": 4636,
+      "p1": 240,
+      "share_total": 2.18,
+      "share_p1": 1.18,
+      "puesto_p1": 18,
+      "puesto_total": 6
+     },
+     {
+      "nombre": "Applied Nutrition",
+      "n": 4569,
+      "p1": 723,
+      "share_total": 2.15,
+      "share_p1": 3.57,
+      "puesto_p1": 4,
+      "puesto_total": 7
+     },
+     {
+      "nombre": "Sanulac",
+      "n": 3487,
+      "p1": 316,
+      "share_total": 1.64,
+      "share_p1": 1.56,
+      "puesto_p1": 9,
+      "puesto_total": 8
+     },
+     {
+      "nombre": "Beiersdorf",
+      "n": 3225,
+      "p1": 0,
+      "share_total": 1.52,
+      "share_p1": 0,
+      "puesto_p1": 263,
+      "puesto_total": 9
+     },
+     {
+      "nombre": "Sottcor Labs",
+      "n": 3175,
+      "p1": 0,
+      "share_total": 1.49,
+      "share_p1": 0,
+      "puesto_p1": 427,
+      "puesto_total": 10
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 79356,
+      "listados_p1": 9876,
+      "abbott_share_total": 10.03,
+      "abbott_share_p1": 35.73
+     },
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 133233,
+      "listados_p1": 10399,
+      "abbott_share_total": 6.67,
+      "abbott_share_p1": 33.43
+     }
+    ]
+   }
+  },
+  "anterior": {
+   "sos": {
+    "listados": 98126,
+    "listados_p1": 21234,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 9176,
+     "p1": 5532,
+     "share_total": 9.35,
+     "share_p1": 26.05,
+     "puesto_p1": 1,
+     "puesto_total": 2
+    },
+    "top_p1": [
+     {
+      "nombre": "Abbott",
+      "n": 9176,
+      "p1": 5532,
+      "share_total": 9.35,
+      "share_p1": 26.05,
+      "puesto_p1": 1,
+      "puesto_total": 2
+     },
+     {
+      "nombre": "InRetail",
+      "n": 5221,
+      "p1": 2659,
+      "share_total": 5.32,
+      "share_p1": 12.52,
+      "puesto_p1": 2,
+      "puesto_total": 3
+     },
+     {
+      "nombre": "Mead Johnson",
+      "n": 3933,
+      "p1": 2539,
+      "share_total": 4.01,
+      "share_p1": 11.96,
+      "puesto_p1": 3,
+      "puesto_total": 5
+     },
+     {
+      "nombre": "Nestlé",
+      "n": 2179,
+      "p1": 539,
+      "share_total": 2.22,
+      "share_p1": 2.54,
+      "puesto_p1": 4,
+      "puesto_total": 7
+     },
+     {
+      "nombre": "Sunvit",
+      "n": 3310,
+      "p1": 533,
+      "share_total": 3.37,
+      "share_p1": 2.51,
+      "puesto_p1": 5,
+      "puesto_total": 6
+     },
+     {
+      "nombre": "Electrolife",
+      "n": 1288,
+      "p1": 518,
+      "share_total": 1.31,
+      "share_p1": 2.44,
+      "puesto_p1": 6,
+      "puesto_total": 11
+     },
+     {
+      "nombre": "Ordesa",
+      "n": 959,
+      "p1": 481,
+      "share_total": 0.98,
+      "share_p1": 2.27,
+      "puesto_p1": 7,
+      "puesto_total": 16
+     },
+     {
+      "nombre": "Electrolight",
+      "n": 1387,
+      "p1": 456,
+      "share_total": 1.41,
+      "share_p1": 2.15,
+      "puesto_p1": 8,
+      "puesto_total": 10
+     },
+     {
+      "nombre": "Applied Nutrition",
+      "n": 860,
+      "p1": 427,
+      "share_total": 0.88,
+      "share_p1": 2.01,
+      "puesto_p1": 9,
+      "puesto_total": 18
+     },
+     {
+      "nombre": "Sanulac",
+      "n": 1705,
+      "p1": 360,
+      "share_total": 1.74,
+      "share_p1": 1.7,
+      "puesto_p1": 10,
+      "puesto_total": 8
+     }
+    ],
+    "top_total": [
+     {
+      "nombre": "Sottcor Labs",
+      "n": 20037,
+      "p1": 17,
+      "share_total": 20.42,
+      "share_p1": 0.08,
+      "puesto_p1": 89,
+      "puesto_total": 1
+     },
+     {
+      "nombre": "Abbott",
+      "n": 9176,
+      "p1": 5532,
+      "share_total": 9.35,
+      "share_p1": 26.05,
+      "puesto_p1": 1,
+      "puesto_total": 2
+     },
+     {
+      "nombre": "InRetail",
+      "n": 5221,
+      "p1": 2659,
+      "share_total": 5.32,
+      "share_p1": 12.52,
+      "puesto_p1": 2,
+      "puesto_total": 3
+     },
+     {
+      "nombre": "Elite Nutrition",
+      "n": 4488,
+      "p1": 311,
+      "share_total": 4.57,
+      "share_p1": 1.46,
+      "puesto_p1": 11,
+      "puesto_total": 4
+     },
+     {
+      "nombre": "Mead Johnson",
+      "n": 3933,
+      "p1": 2539,
+      "share_total": 4.01,
+      "share_p1": 11.96,
+      "puesto_p1": 3,
+      "puesto_total": 5
+     },
+     {
+      "nombre": "Sunvit",
+      "n": 3310,
+      "p1": 533,
+      "share_total": 3.37,
+      "share_p1": 2.51,
+      "puesto_p1": 5,
+      "puesto_total": 6
+     },
+     {
+      "nombre": "Nestlé",
+      "n": 2179,
+      "p1": 539,
+      "share_total": 2.22,
+      "share_p1": 2.54,
+      "puesto_p1": 4,
+      "puesto_total": 7
+     },
+     {
+      "nombre": "Sanulac",
+      "n": 1705,
+      "p1": 360,
+      "share_total": 1.74,
+      "share_p1": 1.7,
+      "puesto_p1": 10,
+      "puesto_total": 8
+     },
+     {
+      "nombre": "Universe Nutrition",
+      "n": 1568,
+      "p1": 180,
+      "share_total": 1.6,
+      "share_p1": 0.85,
+      "puesto_p1": 23,
+      "puesto_total": 9
+     },
+     {
+      "nombre": "Electrolight",
+      "n": 1387,
+      "p1": 456,
+      "share_total": 1.41,
+      "share_p1": 2.15,
+      "puesto_p1": 8,
+      "puesto_total": 10
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 4638,
+      "listados_p1": 4447,
+      "abbott_share_total": 40.38,
+      "abbott_share_p1": 40.79
+     },
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 71885,
+      "listados_p1": 9212,
+      "abbott_share_total": 5.56,
+      "abbott_share_p1": 22.2
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 21603,
+      "listados_p1": 7575,
+      "abbott_share_total": 15.29,
+      "abbott_share_p1": 22.09
+     }
+    ]
+   },
+   "search": {
+    "listados": 214685,
+    "listados_p1": 21464,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 18473,
+     "p1": 8055,
+     "share_total": 8.6,
+     "share_p1": 37.53,
+     "puesto_p1": 1,
+     "puesto_total": 1
+    },
+    "top_p1": [
+     {
+      "nombre": "Abbott",
+      "n": 18473,
+      "p1": 8055,
+      "share_total": 8.6,
+      "share_p1": 37.53,
+      "puesto_p1": 1,
+      "puesto_total": 1
+     },
+     {
+      "nombre": "Mead Johnson",
+      "n": 4850,
+      "p1": 1342,
+      "share_total": 2.26,
+      "share_p1": 6.25,
+      "puesto_p1": 2,
+      "puesto_total": 5
+     },
+     {
+      "nombre": "InRetail",
+      "n": 10154,
+      "p1": 876,
+      "share_total": 4.73,
+      "share_p1": 4.08,
+      "puesto_p1": 3,
+      "puesto_total": 3
+     },
+     {
+      "nombre": "Electrolife",
+      "n": 771,
+      "p1": 585,
+      "share_total": 0.36,
+      "share_p1": 2.73,
+      "puesto_p1": 4,
+      "puesto_total": 58
+     },
+     {
+      "nombre": "Newlab",
+      "n": 1848,
+      "p1": 503,
+      "share_total": 0.86,
+      "share_p1": 2.34,
+      "puesto_p1": 5,
+      "puesto_total": 23
+     },
+     {
+      "nombre": "Drasanvi",
+      "n": 2023,
+      "p1": 391,
+      "share_total": 0.94,
+      "share_p1": 1.82,
+      "puesto_p1": 6,
+      "puesto_total": 20
+     },
+     {
+      "nombre": "Sprout Living",
+      "n": 1248,
+      "p1": 371,
+      "share_total": 0.58,
+      "share_p1": 1.73,
+      "puesto_p1": 7,
+      "puesto_total": 38
+     },
+     {
+      "nombre": "Applied Nutrition",
+      "n": 3494,
+      "p1": 355,
+      "share_total": 1.63,
+      "share_p1": 1.65,
+      "puesto_p1": 8,
+      "puesto_total": 10
+     },
+     {
+      "nombre": "Electrolight",
+      "n": 1038,
+      "p1": 351,
+      "share_total": 0.48,
+      "share_p1": 1.64,
+      "puesto_p1": 9,
+      "puesto_total": 48
+     },
+     {
+      "nombre": "Mason Natural",
+      "n": 2255,
+      "p1": 331,
+      "share_total": 1.05,
+      "share_p1": 1.54,
+      "puesto_p1": 10,
+      "puesto_total": 17
+     }
+    ],
+    "top_total": [
+     {
+      "nombre": "Abbott",
+      "n": 18473,
+      "p1": 8055,
+      "share_total": 8.6,
+      "share_p1": 37.53,
+      "puesto_p1": 1,
+      "puesto_total": 1
+     },
+     {
+      "nombre": "Universe Nutrition",
+      "n": 12624,
+      "p1": 0,
+      "share_total": 5.88,
+      "share_p1": 0,
+      "puesto_p1": 202,
+      "puesto_total": 2
+     },
+     {
+      "nombre": "InRetail",
+      "n": 10154,
+      "p1": 876,
+      "share_total": 4.73,
+      "share_p1": 4.08,
+      "puesto_p1": 3,
+      "puesto_total": 3
+     },
+     {
+      "nombre": "L’Oréal",
+      "n": 5479,
+      "p1": 157,
+      "share_total": 2.55,
+      "share_p1": 0.73,
+      "puesto_p1": 23,
+      "puesto_total": 4
+     },
+     {
+      "nombre": "Mead Johnson",
+      "n": 4850,
+      "p1": 1342,
+      "share_total": 2.26,
+      "share_p1": 6.25,
+      "puesto_p1": 2,
+      "puesto_total": 5
+     },
+     {
+      "nombre": "Sunvit",
+      "n": 4434,
+      "p1": 240,
+      "share_total": 2.07,
+      "share_p1": 1.12,
+      "puesto_p1": 18,
+      "puesto_total": 6
+     },
+     {
+      "nombre": "Sanulac",
+      "n": 3629,
+      "p1": 324,
+      "share_total": 1.69,
+      "share_p1": 1.51,
+      "puesto_p1": 11,
+      "puesto_total": 7
+     },
+     {
+      "nombre": "Beiersdorf",
+      "n": 3591,
+      "p1": 23,
+      "share_total": 1.67,
+      "share_p1": 0.11,
+      "puesto_p1": 106,
+      "puesto_total": 8
+     },
+     {
+      "nombre": "Bardot",
+      "n": 3522,
+      "p1": 0,
+      "share_total": 1.64,
+      "share_p1": 0,
+      "puesto_p1": 139,
+      "puesto_total": 9
+     },
+     {
+      "nombre": "Applied Nutrition",
+      "n": 3494,
+      "p1": 355,
+      "share_total": 1.63,
+      "share_p1": 1.65,
+      "puesto_p1": 8,
+      "puesto_total": 10
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 75405,
+      "listados_p1": 9951,
+      "abbott_share_total": 11.73,
+      "abbott_share_p1": 40.77
+     },
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 139280,
+      "listados_p1": 11513,
+      "abbott_share_total": 6.91,
+      "abbott_share_p1": 34.73
+     }
+    ]
+   }
+  }
+ },
+ "herramienta": {
+  "actual": {
+   "sos": {
+    "p1": {
+     "abbott": {
+      "share": 22.63,
+      "puesto": 1,
+      "apariciones_p1": 5221
+     },
+     "fabricantes_analizados": 50,
+     "top": [
+      {
+       "nombre": "Abbott",
+       "share": 22.63,
+       "apariciones_p1": 5221
+      },
+      {
+       "nombre": "InRetail",
+       "share": 13.48,
+       "apariciones_p1": 3110
+      },
+      {
+       "nombre": "Mead Johnson",
+       "share": 11.3,
+       "apariciones_p1": 2607
+      },
+      {
+       "nombre": "Nestlé",
+       "share": 5.47,
+       "apariciones_p1": 1262
+      },
+      {
+       "nombre": "Applied Nutrition",
+       "share": 3.13,
+       "apariciones_p1": 723
+      },
+      {
+       "nombre": "Ordesa",
+       "share": 2.46,
+       "apariciones_p1": 567
+      },
+      {
+       "nombre": "Electrolife",
+       "share": 2.46,
+       "apariciones_p1": 567
+      },
+      {
+       "nombre": "Electrolight",
+       "share": 2.37,
+       "apariciones_p1": 547
+      }
+     ],
+     "abbott_3p": null,
+     "por_retail": [
+      {
+       "retail": "TOTTUS",
+       "nombre": "Tottus",
+       "share": 40.28
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share": 20.15
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share": 18.95
+      }
+     ]
+    },
+    "total": {
+     "abbott": {
+      "share": 8.72,
+      "puesto": 1,
+      "apariciones_p1": 5221
+     },
+     "fabricantes_analizados": 50,
+     "top": [
+      {
+       "nombre": "Abbott",
+       "share": 8.72,
+       "apariciones_p1": 5221
+      },
+      {
+       "nombre": "InRetail",
+       "share": 5.39,
+       "apariciones_p1": 3110
+      },
+      {
+       "nombre": "Elite Nutrition",
+       "share": 5.14,
+       "apariciones_p1": 448
+      },
+      {
+       "nombre": "Mead Johnson",
+       "share": 4.18,
+       "apariciones_p1": 2607
+      },
+      {
+       "nombre": "Nestlé",
+       "share": 3.48,
+       "apariciones_p1": 1262
+      },
+      {
+       "nombre": "Sunvit",
+       "share": 3.4,
+       "apariciones_p1": 522
+      },
+      {
+       "nombre": "Sanulac",
+       "share": 1.74,
+       "apariciones_p1": 443
+      },
+      {
+       "nombre": "Electrolight",
+       "share": 1.73,
+       "apariciones_p1": 547
+      }
+     ],
+     "abbott_3p": null,
+     "por_retail": [
+      {
+       "retail": "TOTTUS",
+       "nombre": "Tottus",
+       "share": 39.33
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share": 14.68
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share": 5.41
+      }
+     ]
+    }
+   },
+   "search": {
+    "p1": {
+     "abbott": {
+      "share": 34.55,
+      "puesto": 1,
+      "apariciones_p1": 7005
+     },
+     "fabricantes_analizados": 50,
+     "top": [
+      {
+       "nombre": "Abbott",
+       "share": 34.55,
+       "apariciones_p1": 7005
+      },
+      {
+       "nombre": "Mead Johnson",
+       "share": 6.27,
+       "apariciones_p1": 1272
+      },
+      {
+       "nombre": "InRetail",
+       "share": 3.98,
+       "apariciones_p1": 806
+      },
+      {
+       "nombre": "Applied Nutrition",
+       "share": 3.57,
+       "apariciones_p1": 723
+      },
+      {
+       "nombre": "Electrolife",
+       "share": 2.75,
+       "apariciones_p1": 557
+      },
+      {
+       "nombre": "Electrolight",
+       "share": 1.96,
+       "apariciones_p1": 397
+      },
+      {
+       "nombre": "Drasanvi",
+       "share": 1.65,
+       "apariciones_p1": 335
+      },
+      {
+       "nombre": "Mason Natural",
+       "share": 1.63,
+       "apariciones_p1": 330
+      }
+     ],
+     "abbott_3p": null,
+     "por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share": 35.73
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share": 33.43
+      }
+     ]
+    },
+    "total": {
+     "abbott": {
+      "share": 7.93,
+      "puesto": 1,
+      "apariciones_p1": 7005
+     },
+     "fabricantes_analizados": 50,
+     "top": [
+      {
+       "nombre": "Abbott",
+       "share": 7.93,
+       "apariciones_p1": 7005
+      },
+      {
+       "nombre": "Universe Nutrition",
+       "share": 5.14,
+       "apariciones_p1": 80
+      },
+      {
+       "nombre": "InRetail",
+       "share": 4.29,
+       "apariciones_p1": 806
+      },
+      {
+       "nombre": "L’Oréal",
+       "share": 2.58,
+       "apariciones_p1": 150
+      },
+      {
+       "nombre": "Mead Johnson",
+       "share": 2.19,
+       "apariciones_p1": 1272
+      },
+      {
+       "nombre": "Sunvit",
+       "share": 2.18,
+       "apariciones_p1": 240
+      },
+      {
+       "nombre": "Applied Nutrition",
+       "share": 2.15,
+       "apariciones_p1": 723
+      },
+      {
+       "nombre": "Sanulac",
+       "share": 1.64,
+       "apariciones_p1": 316
+      }
+     ],
+     "abbott_3p": null,
+     "por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share": 10.03
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share": 6.67
+      }
+     ]
+    }
+   }
+  },
+  "anterior": {
+   "sos": {
+    "p1": {
+     "abbott": {
+      "share": 26.05,
+      "puesto": 1,
+      "apariciones_p1": 5532
+     },
+     "fabricantes_analizados": 50,
+     "top": [
+      {
+       "nombre": "Abbott",
+       "share": 26.05,
+       "apariciones_p1": 5532
+      },
+      {
+       "nombre": "InRetail",
+       "share": 12.52,
+       "apariciones_p1": 2659
+      },
+      {
+       "nombre": "Mead Johnson",
+       "share": 11.96,
+       "apariciones_p1": 2539
+      },
+      {
+       "nombre": "Nestlé",
+       "share": 2.54,
+       "apariciones_p1": 539
+      },
+      {
+       "nombre": "Sunvit",
+       "share": 2.51,
+       "apariciones_p1": 533
+      },
+      {
+       "nombre": "Electrolife",
+       "share": 2.44,
+       "apariciones_p1": 518
+      },
+      {
+       "nombre": "Ordesa",
+       "share": 2.27,
+       "apariciones_p1": 481
+      },
+      {
+       "nombre": "Electrolight",
+       "share": 2.15,
+       "apariciones_p1": 456
+      }
+     ],
+     "abbott_3p": null,
+     "por_retail": [
+      {
+       "retail": "TOTTUS",
+       "nombre": "Tottus",
+       "share": 40.79
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share": 22.2
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share": 22.09
+      }
+     ]
+    },
+    "total": {
+     "abbott": {
+      "share": 9.35,
+      "puesto": 1,
+      "apariciones_p1": 5532
+     },
+     "fabricantes_analizados": 50,
+     "top": [
+      {
+       "nombre": "Abbott",
+       "share": 9.35,
+       "apariciones_p1": 5532
+      },
+      {
+       "nombre": "InRetail",
+       "share": 5.32,
+       "apariciones_p1": 2659
+      },
+      {
+       "nombre": "Elite Nutrition",
+       "share": 4.57,
+       "apariciones_p1": 311
+      },
+      {
+       "nombre": "Mead Johnson",
+       "share": 4.01,
+       "apariciones_p1": 2539
+      },
+      {
+       "nombre": "Sunvit",
+       "share": 3.37,
+       "apariciones_p1": 533
+      },
+      {
+       "nombre": "Nestlé",
+       "share": 2.22,
+       "apariciones_p1": 539
+      },
+      {
+       "nombre": "Sanulac",
+       "share": 1.74,
+       "apariciones_p1": 360
+      },
+      {
+       "nombre": "Universe Nutrition",
+       "share": 1.6,
+       "apariciones_p1": 180
+      }
+     ],
+     "abbott_3p": null,
+     "por_retail": [
+      {
+       "retail": "TOTTUS",
+       "nombre": "Tottus",
+       "share": 40.38
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share": 15.29
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share": 5.56
+      }
+     ]
+    }
+   },
+   "search": {
+    "p1": {
+     "abbott": {
+      "share": 37.53,
+      "puesto": 1,
+      "apariciones_p1": 8055
+     },
+     "fabricantes_analizados": 50,
+     "top": [
+      {
+       "nombre": "Abbott",
+       "share": 37.53,
+       "apariciones_p1": 8055
+      },
+      {
+       "nombre": "Mead Johnson",
+       "share": 6.25,
+       "apariciones_p1": 1342
+      },
+      {
+       "nombre": "InRetail",
+       "share": 4.08,
+       "apariciones_p1": 876
+      },
+      {
+       "nombre": "Electrolife",
+       "share": 2.73,
+       "apariciones_p1": 585
+      },
+      {
+       "nombre": "Newlab",
+       "share": 2.34,
+       "apariciones_p1": 503
+      },
+      {
+       "nombre": "Drasanvi",
+       "share": 1.82,
+       "apariciones_p1": 391
+      },
+      {
+       "nombre": "Sprout Living",
+       "share": 1.73,
+       "apariciones_p1": 371
+      },
+      {
+       "nombre": "Applied Nutrition",
+       "share": 1.65,
+       "apariciones_p1": 355
+      }
+     ],
+     "abbott_3p": null,
+     "por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share": 40.77
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share": 34.73
+      }
+     ]
+    },
+    "total": {
+     "abbott": {
+      "share": 8.6,
+      "puesto": 1,
+      "apariciones_p1": 8055
+     },
+     "fabricantes_analizados": 50,
+     "top": [
+      {
+       "nombre": "Abbott",
+       "share": 8.6,
+       "apariciones_p1": 8055
+      },
+      {
+       "nombre": "InRetail",
+       "share": 4.73,
+       "apariciones_p1": 876
+      },
+      {
+       "nombre": "L’Oréal",
+       "share": 2.55,
+       "apariciones_p1": 157
+      },
+      {
+       "nombre": "Mead Johnson",
+       "share": 2.26,
+       "apariciones_p1": 1342
+      },
+      {
+       "nombre": "Sunvit",
+       "share": 2.07,
+       "apariciones_p1": 240
+      },
+      {
+       "nombre": "Sanulac",
+       "share": 1.69,
+       "apariciones_p1": 324
+      },
+      {
+       "nombre": "Applied Nutrition",
+       "share": 1.63,
+       "apariciones_p1": 355
+      },
+      {
+       "nombre": "Cluny",
+       "share": 1.2,
+       "apariciones_p1": 187
+      }
+     ],
+     "abbott_3p": null,
+     "por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share": 11.73
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share": 6.91
+      }
+     ]
+    }
+   }
+  }
+ },
+ "categorias": {
+  "actual": {
+   "formula": {
+    "nombre": "Fórmula infantil",
+    "listados": 12889,
+    "listados_p1": 6618,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 2796,
+     "p1": 1645,
+     "share": 21.69,
+     "share_p1": 24.86,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 19.7,
+     "descuento_promedio_pct": 4.3,
+     "puesto": 2,
+     "puesto_p1": 2
+    },
+    "duenos": [
+     {
+      "nombre": "Reckitt",
+      "n": 4171,
+      "p1": 2547,
+      "share": 32.36,
+      "share_p1": 38.49,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 43.4,
+      "descuento_promedio_pct": 13.9,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Abbott",
+      "n": 2796,
+      "p1": 1645,
+      "share": 21.69,
+      "share_p1": 24.86,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 19.7,
+      "descuento_promedio_pct": 4.3,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Sanulac",
+      "n": 1800,
+      "p1": 443,
+      "share": 13.97,
+      "share_p1": 6.69,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 14.7,
+      "descuento_promedio_pct": 9.7,
+      "puesto": 3,
+      "puesto_p1": 6
+     },
+     {
+      "nombre": "Nestlé",
+      "n": 1546,
+      "p1": 756,
+      "share": 11.99,
+      "share_p1": 11.42,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 24.5,
+      "descuento_promedio_pct": 12.4,
+      "puesto": 4,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Ordesa",
+      "n": 1136,
+      "p1": 567,
+      "share": 8.81,
+      "share_p1": 8.57,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 10.1,
+      "descuento_promedio_pct": 4,
+      "puesto": 5,
+      "puesto_p1": 5
+     },
+     {
+      "nombre": "InRetail",
+      "n": 900,
+      "p1": 660,
+      "share": 6.98,
+      "share_p1": 9.97,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 57,
+      "descuento_promedio_pct": 16.6,
+      "puesto": 6,
+      "puesto_p1": 4
+     },
+     {
+      "nombre": "Alter",
+      "n": 540,
+      "p1": 0,
+      "share": 4.19,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0.2,
+      "descuento_promedio_pct": 20,
+      "puesto": 7,
+      "puesto_p1": 7
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Enfamil",
+      "n": 4171,
+      "p1": 2547,
+      "share": 32.36,
+      "share_p1": 38.49,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 43.4,
+      "descuento_promedio_pct": 13.9,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Similac",
+      "n": 2796,
+      "p1": 1645,
+      "share": 21.69,
+      "share_p1": 24.86,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 19.7,
+      "descuento_promedio_pct": 4.3,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Alula",
+      "n": 1800,
+      "p1": 443,
+      "share": 13.97,
+      "share_p1": 6.69,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 14.7,
+      "descuento_promedio_pct": 9.7,
+      "puesto": 3,
+      "puesto_p1": 6
+     },
+     {
+      "nombre": "NAN",
+      "n": 1546,
+      "p1": 756,
+      "share": 11.99,
+      "share_p1": 11.42,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 24.5,
+      "descuento_promedio_pct": 12.4,
+      "puesto": 4,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Blemil",
+      "n": 1136,
+      "p1": 567,
+      "share": 8.81,
+      "share_p1": 8.57,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 10.1,
+      "descuento_promedio_pct": 4,
+      "puesto": 5,
+      "puesto_p1": 5
+     },
+     {
+      "nombre": "Babylac",
+      "n": 900,
+      "p1": 660,
+      "share": 6.98,
+      "share_p1": 9.97,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 57,
+      "descuento_promedio_pct": 16.6,
+      "puesto": 6,
+      "puesto_p1": 4
+     },
+     {
+      "nombre": "Nutribén",
+      "n": 540,
+      "p1": 0,
+      "share": 4.19,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0.2,
+      "descuento_promedio_pct": 20,
+      "puesto": 7,
+      "puesto_p1": 7
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 5808,
+      "listados_p1": 2556,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 1068,
+       "p1": 460,
+       "share": 18.39,
+       "share_p1": 18,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 17.2,
+       "descuento_promedio_pct": 5.2,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "Reckitt",
+        "n": 1751,
+        "p1": 941,
+        "share": 30.15,
+        "share_p1": 36.82,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 45.6,
+        "descuento_promedio_pct": 15.2,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 1068,
+        "p1": 460,
+        "share": 18.39,
+        "share_p1": 18,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 17.2,
+        "descuento_promedio_pct": 5.2,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Sanulac",
+        "n": 870,
+        "p1": 180,
+        "share": 14.98,
+        "share_p1": 7.04,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 13.1,
+        "descuento_promedio_pct": 10.3,
+        "puesto": 3,
+        "puesto_p1": 6
+       },
+       {
+        "nombre": "Nestlé",
+        "n": 773,
+        "p1": 378,
+        "share": 13.31,
+        "share_p1": 14.79,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 22.6,
+        "descuento_promedio_pct": 12.9,
+        "puesto": 4,
+        "puesto_p1": 3
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 5410,
+      "listados_p1": 2458,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 940,
+       "p1": 428,
+       "share": 17.38,
+       "share_p1": 17.41,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 19.9,
+       "descuento_promedio_pct": 4.5,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "Reckitt",
+        "n": 1537,
+        "p1": 759,
+        "share": 28.41,
+        "share_p1": 30.88,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 50.1,
+        "descuento_promedio_pct": 14.4,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 940,
+        "p1": 428,
+        "share": 17.38,
+        "share_p1": 17.41,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 19.9,
+        "descuento_promedio_pct": 4.5,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Sanulac",
+        "n": 930,
+        "p1": 263,
+        "share": 17.19,
+        "share_p1": 10.7,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 16.1,
+        "descuento_promedio_pct": 9.2,
+        "puesto": 3,
+        "puesto_p1": 5
+       },
+       {
+        "nombre": "Nestlé",
+        "n": 773,
+        "p1": 378,
+        "share": 14.29,
+        "share_p1": 15.38,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 26.3,
+        "descuento_promedio_pct": 11.9,
+        "puesto": 4,
+        "puesto_p1": 4
+       }
+      ]
+     },
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 1671,
+      "listados_p1": 1604,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 788,
+       "p1": 757,
+       "share": 47.16,
+       "share_p1": 47.19,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 22.7,
+       "descuento_promedio_pct": 3.2,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "Reckitt",
+        "n": 883,
+        "p1": 847,
+        "share": 52.84,
+        "share_p1": 52.81,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 27.4,
+        "descuento_promedio_pct": 8,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 788,
+        "p1": 757,
+        "share": 47.16,
+        "share_p1": 47.19,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 22.7,
+        "descuento_promedio_pct": 3.2,
+        "puesto": 2,
+        "puesto_p1": 2
+       }
+      ]
+     }
+    ]
+   },
+   "adulto": {
+    "nombre": "Nutrición adulto",
+    "listados": 7572,
+    "listados_p1": 4010,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 2365,
+     "p1": 1408,
+     "share": 31.23,
+     "share_p1": 35.11,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 35.8,
+     "descuento_promedio_pct": 11.6,
+     "puesto": 2,
+     "puesto_p1": 2
+    },
+    "duenos": [
+     {
+      "nombre": "InRetail",
+      "n": 4457,
+      "p1": 2390,
+      "share": 58.86,
+      "share_p1": 59.6,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 86.7,
+      "descuento_promedio_pct": 16.2,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Abbott",
+      "n": 2365,
+      "p1": 1408,
+      "share": 31.23,
+      "share_p1": 35.11,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 35.8,
+      "descuento_promedio_pct": 11.6,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Reckitt",
+      "n": 570,
+      "p1": 212,
+      "share": 7.53,
+      "share_p1": 5.29,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 3,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Enterex",
+      "n": 180,
+      "p1": 0,
+      "share": 2.38,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 43.3,
+      "descuento_promedio_pct": 22.6,
+      "puesto": 4,
+      "puesto_p1": 4
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Vital Vitaminado / Geriaplus",
+      "n": 4457,
+      "p1": 2390,
+      "share": 58.86,
+      "share_p1": 59.6,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 86.7,
+      "descuento_promedio_pct": 16.2,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Ensure",
+      "n": 2365,
+      "p1": 1408,
+      "share": 31.23,
+      "share_p1": 35.11,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 35.8,
+      "descuento_promedio_pct": 11.6,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Sustagen",
+      "n": 570,
+      "p1": 212,
+      "share": 7.53,
+      "share_p1": 5.29,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 3,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Enterex",
+      "n": 180,
+      "p1": 0,
+      "share": 2.38,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 43.3,
+      "descuento_promedio_pct": 22.6,
+      "puesto": 4,
+      "puesto_p1": 4
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 4026,
+      "listados_p1": 1713,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 1080,
+       "p1": 499,
+       "share": 26.83,
+       "share_p1": 29.13,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 34.7,
+       "descuento_promedio_pct": 12.6,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "InRetail",
+        "n": 2346,
+        "p1": 1002,
+        "share": 58.27,
+        "share_p1": 58.49,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 78.4,
+        "descuento_promedio_pct": 16.3,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 1080,
+        "p1": 499,
+        "share": 26.83,
+        "share_p1": 29.13,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 34.7,
+        "descuento_promedio_pct": 12.6,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Reckitt",
+        "n": 510,
+        "p1": 212,
+        "share": 12.67,
+        "share_p1": 12.38,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 3,
+        "puesto_p1": 3
+       },
+       {
+        "nombre": "Enterex",
+        "n": 90,
+        "p1": 0,
+        "share": 2.24,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 41.1,
+        "descuento_promedio_pct": 23,
+        "puesto": 4,
+        "puesto_p1": 4
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 3319,
+      "listados_p1": 2073,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 1058,
+       "p1": 685,
+       "share": 31.88,
+       "share_p1": 33.04,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 39.1,
+       "descuento_promedio_pct": 12,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "InRetail",
+        "n": 2111,
+        "p1": 1388,
+        "share": 63.6,
+        "share_p1": 66.96,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 96,
+        "descuento_promedio_pct": 16.1,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 1058,
+        "p1": 685,
+        "share": 31.88,
+        "share_p1": 33.04,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 39.1,
+        "descuento_promedio_pct": 12,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Enterex",
+        "n": 90,
+        "p1": 0,
+        "share": 2.71,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 45.6,
+        "descuento_promedio_pct": 22.1,
+        "puesto": 3,
+        "puesto_p1": 3
+       },
+       {
+        "nombre": "Reckitt",
+        "n": 60,
+        "p1": 0,
+        "share": 1.81,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 4,
+        "puesto_p1": 4
+       }
+      ]
+     },
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 227,
+      "listados_p1": 224,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 227,
+       "p1": 224,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 25.1,
+       "descuento_promedio_pct": 2.9,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 227,
+        "p1": 224,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 25.1,
+        "descuento_promedio_pct": 2.9,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     }
+    ]
+   },
+   "pediatrica": {
+    "nombre": "Nutrición pediátrica",
+    "listados": 1812,
+    "listados_p1": 1572,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 1812,
+     "p1": 1572,
+     "share": 100,
+     "share_p1": 100,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 40,
+     "descuento_promedio_pct": 18.1,
+     "puesto": 1,
+     "puesto_p1": 1
+    },
+    "duenos": [
+     {
+      "nombre": "Abbott",
+      "n": 1812,
+      "p1": 1572,
+      "share": 100,
+      "share_p1": 100,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 40,
+      "descuento_promedio_pct": 18.1,
+      "puesto": 1,
+      "puesto_p1": 1
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "PediaSure",
+      "n": 1812,
+      "p1": 1572,
+      "share": 100,
+      "share_p1": 100,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 40,
+      "descuento_promedio_pct": 18.1,
+      "puesto": 1,
+      "puesto_p1": 1
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 793,
+      "listados_p1": 673,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 793,
+       "p1": 673,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 34.7,
+       "descuento_promedio_pct": 17.8,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 793,
+        "p1": 673,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 34.7,
+        "descuento_promedio_pct": 17.8,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 660,
+      "listados_p1": 540,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 660,
+       "p1": 540,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 54.4,
+       "descuento_promedio_pct": 22.5,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 660,
+        "p1": 540,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 54.4,
+        "descuento_promedio_pct": 22.5,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     },
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 359,
+      "listados_p1": 359,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 359,
+       "p1": 359,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 25.3,
+       "descuento_promedio_pct": 2,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 359,
+        "p1": 359,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 25.3,
+        "descuento_promedio_pct": 2,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     }
+    ]
+   },
+   "diabetes": {
+    "nombre": "Diabetes",
+    "listados": 817,
+    "listados_p1": 181,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 427,
+     "p1": 151,
+     "share": 52.26,
+     "share_p1": 83.43,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 33,
+     "descuento_promedio_pct": 18,
+     "puesto": 1,
+     "puesto_p1": 1
+    },
+    "duenos": [
+     {
+      "nombre": "Abbott",
+      "n": 427,
+      "p1": 151,
+      "share": 52.26,
+      "share_p1": 83.43,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 33,
+      "descuento_promedio_pct": 18,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Fresenius",
+      "n": 270,
+      "p1": 0,
+      "share": 33.05,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 2,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "InRetail",
+      "n": 120,
+      "p1": 30,
+      "share": 14.69,
+      "share_p1": 16.57,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 61.7,
+      "descuento_promedio_pct": 12.4,
+      "puesto": 3,
+      "puesto_p1": 2
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Glucerna",
+      "n": 427,
+      "p1": 151,
+      "share": 52.26,
+      "share_p1": 83.43,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 33,
+      "descuento_promedio_pct": 18,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Diben",
+      "n": 270,
+      "p1": 0,
+      "share": 33.05,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 2,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Geriaplus DB",
+      "n": 120,
+      "p1": 30,
+      "share": 14.69,
+      "share_p1": 16.57,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 61.7,
+      "descuento_promedio_pct": 12.4,
+      "puesto": 3,
+      "puesto_p1": 2
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 421,
+      "listados_p1": 30,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 181,
+       "p1": 30,
+       "share": 42.99,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 34.8,
+       "descuento_promedio_pct": 18.7,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 181,
+        "p1": 30,
+        "share": 42.99,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 34.8,
+        "descuento_promedio_pct": 18.7,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Fresenius",
+        "n": 180,
+        "p1": 0,
+        "share": 42.76,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "InRetail",
+        "n": 60,
+        "p1": 0,
+        "share": 14.25,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 43.3,
+        "descuento_promedio_pct": 10.3,
+        "puesto": 3,
+        "puesto_p1": 3
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 331,
+      "listados_p1": 90,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 181,
+       "p1": 60,
+       "share": 54.68,
+       "share_p1": 66.67,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 41.4,
+       "descuento_promedio_pct": 17.6,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 181,
+        "p1": 60,
+        "share": 54.68,
+        "share_p1": 66.67,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 41.4,
+        "descuento_promedio_pct": 17.6,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Fresenius",
+        "n": 90,
+        "p1": 0,
+        "share": 27.19,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 3
+       },
+       {
+        "nombre": "InRetail",
+        "n": 60,
+        "p1": 30,
+        "share": 18.13,
+        "share_p1": 33.33,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 80,
+        "descuento_promedio_pct": 13.6,
+        "puesto": 3,
+        "puesto_p1": 2
+       }
+      ]
+     },
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 65,
+      "listados_p1": 61,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 65,
+       "p1": 61,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 4.6,
+       "descuento_promedio_pct": 14.1,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 65,
+        "p1": 61,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 4.6,
+        "descuento_promedio_pct": 14.1,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     }
+    ]
+   },
+   "clinica": {
+    "nombre": "Nutrición clínica",
+    "listados": 738,
+    "listados_p1": 122,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 408,
+     "p1": 92,
+     "share": 55.28,
+     "share_p1": 75.41,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 48.8,
+     "descuento_promedio_pct": 5.6,
+     "puesto": 1,
+     "puesto_p1": 1
+    },
+    "duenos": [
+     {
+      "nombre": "Abbott",
+      "n": 408,
+      "p1": 92,
+      "share": 55.28,
+      "share_p1": 75.41,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 48.8,
+      "descuento_promedio_pct": 5.6,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Fresenius",
+      "n": 240,
+      "p1": 30,
+      "share": 32.52,
+      "share_p1": 24.59,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Inmunocare",
+      "n": 90,
+      "p1": 0,
+      "share": 12.2,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 63.3,
+      "descuento_promedio_pct": 1.1,
+      "puesto": 3,
+      "puesto_p1": 3
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Nepro / Pulmocare / Prosure / Alitraq / Osmolite",
+      "n": 408,
+      "p1": 92,
+      "share": 55.28,
+      "share_p1": 75.41,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 48.8,
+      "descuento_promedio_pct": 5.6,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Fresubin",
+      "n": 240,
+      "p1": 30,
+      "share": 32.52,
+      "share_p1": 24.59,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Inmunocare",
+      "n": 90,
+      "p1": 0,
+      "share": 12.2,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 63.3,
+      "descuento_promedio_pct": 1.1,
+      "puesto": 3,
+      "puesto_p1": 3
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 369,
+      "listados_p1": 2,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 219,
+       "p1": 2,
+       "share": 59.35,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 39.3,
+       "descuento_promedio_pct": 5.4,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 219,
+        "p1": 2,
+        "share": 59.35,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 39.3,
+        "descuento_promedio_pct": 5.4,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Fresenius",
+        "n": 90,
+        "p1": 0,
+        "share": 24.39,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Inmunocare",
+        "n": 60,
+        "p1": 0,
+        "share": 16.26,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 58.3,
+        "descuento_promedio_pct": 1.1,
+        "puesto": 3,
+        "puesto_p1": 3
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 369,
+      "listados_p1": 120,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 189,
+       "p1": 90,
+       "share": 51.22,
+       "share_p1": 75,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 59.8,
+       "descuento_promedio_pct": 5.7,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 189,
+        "p1": 90,
+        "share": 51.22,
+        "share_p1": 75,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 59.8,
+        "descuento_promedio_pct": 5.7,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Fresenius",
+        "n": 150,
+        "p1": 30,
+        "share": 40.65,
+        "share_p1": 25,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Inmunocare",
+        "n": 30,
+        "p1": 0,
+        "share": 8.13,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 73.3,
+        "descuento_promedio_pct": 1.2,
+        "puesto": 3,
+        "puesto_p1": 3
+       }
+      ]
+     }
+    ]
+   },
+   "rehidratacion": {
+    "nombre": "Rehidratación oral",
+    "listados": 6407,
+    "listados_p1": 1725,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 1200,
+     "p1": 353,
+     "share": 18.73,
+     "share_p1": 20.46,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 0,
+     "descuento_promedio_pct": null,
+     "puesto": 3,
+     "puesto_p1": 3
+    },
+    "duenos": [
+     {
+      "nombre": "Electrolight",
+      "n": 1790,
+      "p1": 547,
+      "share": 27.94,
+      "share_p1": 31.71,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 20,
+      "descuento_promedio_pct": 20.2,
+      "puesto": 1,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Electrolife",
+      "n": 1377,
+      "p1": 567,
+      "share": 21.49,
+      "share_p1": 32.87,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 81.8,
+      "descuento_promedio_pct": 10.6,
+      "puesto": 2,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Abbott",
+      "n": 1200,
+      "p1": 353,
+      "share": 18.73,
+      "share_p1": 20.46,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 3,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "PiSA",
+      "n": 1140,
+      "p1": 0,
+      "share": 17.79,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 46.3,
+      "descuento_promedio_pct": 20.6,
+      "puesto": 4,
+      "puesto_p1": 5
+     },
+     {
+      "nombre": "Dilyte",
+      "n": 900,
+      "p1": 258,
+      "share": 14.05,
+      "share_p1": 14.96,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 25.8,
+      "descuento_promedio_pct": 10.3,
+      "puesto": 5,
+      "puesto_p1": 4
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Electrolight",
+      "n": 1790,
+      "p1": 547,
+      "share": 27.94,
+      "share_p1": 31.71,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 20,
+      "descuento_promedio_pct": 20.2,
+      "puesto": 1,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Electrolife",
+      "n": 1377,
+      "p1": 567,
+      "share": 21.49,
+      "share_p1": 32.87,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 81.8,
+      "descuento_promedio_pct": 10.6,
+      "puesto": 2,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Pedialyte",
+      "n": 1200,
+      "p1": 353,
+      "share": 18.73,
+      "share_p1": 20.46,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 3,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Suerox",
+      "n": 1140,
+      "p1": 0,
+      "share": 17.79,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 46.3,
+      "descuento_promedio_pct": 20.6,
+      "puesto": 4,
+      "puesto_p1": 5
+     },
+     {
+      "nombre": "Dilyte",
+      "n": 900,
+      "p1": 258,
+      "share": 14.05,
+      "share_p1": 14.96,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 25.8,
+      "descuento_promedio_pct": 10.3,
+      "puesto": 5,
+      "puesto_p1": 4
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 3517,
+      "listados_p1": 970,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 780,
+       "p1": 353,
+       "share": 22.18,
+       "share_p1": 36.39,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 0,
+       "descuento_promedio_pct": null,
+       "puesto": 2,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Electrolight",
+        "n": 1000,
+        "p1": 182,
+        "share": 28.43,
+        "share_p1": 18.76,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 20.8,
+        "descuento_promedio_pct": 18.2,
+        "puesto": 1,
+        "puesto_p1": 3
+       },
+       {
+        "nombre": "Abbott",
+        "n": 780,
+        "p1": 353,
+        "share": 22.18,
+        "share_p1": 36.39,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Electrolife",
+        "n": 717,
+        "p1": 327,
+        "share": 20.39,
+        "share_p1": 33.71,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 81.9,
+        "descuento_promedio_pct": 10.6,
+        "puesto": 3,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "PiSA",
+        "n": 570,
+        "p1": 0,
+        "share": 16.21,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 43.3,
+        "descuento_promedio_pct": 20.6,
+        "puesto": 4,
+        "puesto_p1": 5
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 2890,
+      "listados_p1": 755,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 420,
+       "p1": 0,
+       "share": 14.53,
+       "share_p1": 0,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 0,
+       "descuento_promedio_pct": null,
+       "puesto": 5,
+       "puesto_p1": 4
+      },
+      "duenos": [
+       {
+        "nombre": "Electrolight",
+        "n": 790,
+        "p1": 365,
+        "share": 27.34,
+        "share_p1": 48.34,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 19,
+        "descuento_promedio_pct": 23.1,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Electrolife",
+        "n": 660,
+        "p1": 240,
+        "share": 22.84,
+        "share_p1": 31.79,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 81.8,
+        "descuento_promedio_pct": 10.5,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "PiSA",
+        "n": 570,
+        "p1": 0,
+        "share": 19.72,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 49.3,
+        "descuento_promedio_pct": 20.6,
+        "puesto": 3,
+        "puesto_p1": 5
+       },
+       {
+        "nombre": "Dilyte",
+        "n": 450,
+        "p1": 150,
+        "share": 15.57,
+        "share_p1": 19.87,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 26.7,
+        "descuento_promedio_pct": 10.3,
+        "puesto": 4,
+        "puesto_p1": 3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "anterior": {
+   "formula": {
+    "nombre": "Fórmula infantil",
+    "listados": 10718,
+    "listados_p1": 5679,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 2841,
+     "p1": 1806,
+     "share": 26.51,
+     "share_p1": 31.8,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 11,
+     "descuento_promedio_pct": 10.4,
+     "puesto": 2,
+     "puesto_p1": 2
+    },
+    "duenos": [
+     {
+      "nombre": "Reckitt",
+      "n": 3810,
+      "p1": 2476,
+      "share": 35.55,
+      "share_p1": 43.6,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 35.8,
+      "descuento_promedio_pct": 13.6,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Abbott",
+      "n": 2841,
+      "p1": 1806,
+      "share": 26.51,
+      "share_p1": 31.8,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 11,
+      "descuento_promedio_pct": 10.4,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Sanulac",
+      "n": 1705,
+      "p1": 360,
+      "share": 15.91,
+      "share_p1": 6.34,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 11.9,
+      "descuento_promedio_pct": 8.1,
+      "puesto": 3,
+      "puesto_p1": 5
+     },
+     {
+      "nombre": "Ordesa",
+      "n": 959,
+      "p1": 481,
+      "share": 8.95,
+      "share_p1": 8.47,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 8.9,
+      "descuento_promedio_pct": 3.6,
+      "puesto": 4,
+      "puesto_p1": 4
+     },
+     {
+      "nombre": "InRetail",
+      "n": 901,
+      "p1": 556,
+      "share": 8.41,
+      "share_p1": 9.79,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 53.2,
+      "descuento_promedio_pct": 15.2,
+      "puesto": 5,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Alter",
+      "n": 486,
+      "p1": 0,
+      "share": 4.53,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 12.3,
+      "descuento_promedio_pct": 20,
+      "puesto": 6,
+      "puesto_p1": 6
+     },
+     {
+      "nombre": "Nestlé",
+      "n": 16,
+      "p1": 0,
+      "share": 0.15,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 7,
+      "puesto_p1": 7
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Enfamil",
+      "n": 3810,
+      "p1": 2476,
+      "share": 35.55,
+      "share_p1": 43.6,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 35.8,
+      "descuento_promedio_pct": 13.6,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Similac",
+      "n": 2841,
+      "p1": 1806,
+      "share": 26.51,
+      "share_p1": 31.8,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 11,
+      "descuento_promedio_pct": 10.4,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Alula",
+      "n": 1705,
+      "p1": 360,
+      "share": 15.91,
+      "share_p1": 6.34,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 11.9,
+      "descuento_promedio_pct": 8.1,
+      "puesto": 3,
+      "puesto_p1": 5
+     },
+     {
+      "nombre": "Blemil",
+      "n": 959,
+      "p1": 481,
+      "share": 8.95,
+      "share_p1": 8.47,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 8.9,
+      "descuento_promedio_pct": 3.6,
+      "puesto": 4,
+      "puesto_p1": 4
+     },
+     {
+      "nombre": "Babylac",
+      "n": 901,
+      "p1": 556,
+      "share": 8.41,
+      "share_p1": 9.79,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 53.2,
+      "descuento_promedio_pct": 15.2,
+      "puesto": 5,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Nutribén",
+      "n": 486,
+      "p1": 0,
+      "share": 4.53,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 12.3,
+      "descuento_promedio_pct": 20,
+      "puesto": 6,
+      "puesto_p1": 6
+     },
+     {
+      "nombre": "NAN",
+      "n": 16,
+      "p1": 0,
+      "share": 0.15,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 7,
+      "puesto_p1": 7
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 4504,
+      "listados_p1": 1941,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 983,
+       "p1": 450,
+       "share": 21.83,
+       "share_p1": 23.18,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 12.9,
+       "descuento_promedio_pct": 8.2,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "Reckitt",
+        "n": 1430,
+        "p1": 797,
+        "share": 31.75,
+        "share_p1": 41.06,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 41.1,
+        "descuento_promedio_pct": 15.2,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 983,
+        "p1": 450,
+        "share": 21.83,
+        "share_p1": 23.18,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 12.9,
+        "descuento_promedio_pct": 8.2,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Sanulac",
+        "n": 840,
+        "p1": 160,
+        "share": 18.65,
+        "share_p1": 8.24,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 11.1,
+        "descuento_promedio_pct": 8.4,
+        "puesto": 3,
+        "puesto_p1": 5
+       },
+       {
+        "nombre": "Ordesa",
+        "n": 533,
+        "p1": 267,
+        "share": 11.83,
+        "share_p1": 13.76,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 9.2,
+        "descuento_promedio_pct": 3.6,
+        "puesto": 4,
+        "puesto_p1": 4
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 4114,
+      "listados_p1": 1731,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 877,
+       "p1": 422,
+       "share": 21.32,
+       "share_p1": 24.38,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 15.6,
+       "descuento_promedio_pct": 6.2,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "Reckitt",
+        "n": 1261,
+        "p1": 606,
+        "share": 30.65,
+        "share_p1": 35.01,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 42.5,
+        "descuento_promedio_pct": 13.9,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 877,
+        "p1": 422,
+        "share": 21.32,
+        "share_p1": 24.38,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 15.6,
+        "descuento_promedio_pct": 6.2,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Sanulac",
+        "n": 865,
+        "p1": 200,
+        "share": 21.03,
+        "share_p1": 11.55,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 12.7,
+        "descuento_promedio_pct": 7.9,
+        "puesto": 3,
+        "puesto_p1": 5
+       },
+       {
+        "nombre": "InRetail",
+        "n": 455,
+        "p1": 289,
+        "share": 11.06,
+        "share_p1": 16.7,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 59.6,
+        "descuento_promedio_pct": 14.9,
+        "puesto": 4,
+        "puesto_p1": 3
+       }
+      ]
+     },
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 2100,
+      "listados_p1": 2007,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 981,
+       "p1": 934,
+       "share": 46.71,
+       "share_p1": 46.54,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 4.9,
+       "descuento_promedio_pct": 27.9,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "Reckitt",
+        "n": 1119,
+        "p1": 1073,
+        "share": 53.29,
+        "share_p1": 53.46,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 21.4,
+        "descuento_promedio_pct": 9,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 981,
+        "p1": 934,
+        "share": 46.71,
+        "share_p1": 46.54,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 4.9,
+        "descuento_promedio_pct": 27.9,
+        "puesto": 2,
+        "puesto_p1": 2
+       }
+      ]
+     }
+    ]
+   },
+   "adulto": {
+    "nombre": "Nutrición adulto",
+    "listados": 7348,
+    "listados_p1": 3672,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 2452,
+     "p1": 1426,
+     "share": 33.37,
+     "share_p1": 38.83,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 44.2,
+     "descuento_promedio_pct": 12.2,
+     "puesto": 2,
+     "puesto_p1": 2
+    },
+    "duenos": [
+     {
+      "nombre": "InRetail",
+      "n": 4135,
+      "p1": 2063,
+      "share": 56.27,
+      "share_p1": 56.18,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 80.5,
+      "descuento_promedio_pct": 17.4,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Abbott",
+      "n": 2452,
+      "p1": 1426,
+      "share": 33.37,
+      "share_p1": 38.83,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 44.2,
+      "descuento_promedio_pct": 12.2,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Reckitt",
+      "n": 575,
+      "p1": 183,
+      "share": 7.83,
+      "share_p1": 4.98,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 3,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Enterex",
+      "n": 186,
+      "p1": 0,
+      "share": 2.53,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 64.5,
+      "descuento_promedio_pct": 21.8,
+      "puesto": 4,
+      "puesto_p1": 4
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Vital Vitaminado / Geriaplus",
+      "n": 4135,
+      "p1": 2063,
+      "share": 56.27,
+      "share_p1": 56.18,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 80.5,
+      "descuento_promedio_pct": 17.4,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Ensure",
+      "n": 2452,
+      "p1": 1426,
+      "share": 33.37,
+      "share_p1": 38.83,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 44.2,
+      "descuento_promedio_pct": 12.2,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Sustagen",
+      "n": 575,
+      "p1": 183,
+      "share": 7.83,
+      "share_p1": 4.98,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 3,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Enterex",
+      "n": 186,
+      "p1": 0,
+      "share": 2.53,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 64.5,
+      "descuento_promedio_pct": 21.8,
+      "puesto": 4,
+      "puesto_p1": 4
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 3766,
+      "listados_p1": 1530,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 1082,
+       "p1": 500,
+       "share": 28.73,
+       "share_p1": 32.68,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 46.7,
+       "descuento_promedio_pct": 12.7,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "InRetail",
+        "n": 2191,
+        "p1": 882,
+        "share": 58.18,
+        "share_p1": 57.65,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 68.9,
+        "descuento_promedio_pct": 17.6,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 1082,
+        "p1": 500,
+        "share": 28.73,
+        "share_p1": 32.68,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 46.7,
+        "descuento_promedio_pct": 12.7,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Reckitt",
+        "n": 400,
+        "p1": 148,
+        "share": 10.62,
+        "share_p1": 9.67,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 3,
+        "puesto_p1": 3
+       },
+       {
+        "nombre": "Enterex",
+        "n": 93,
+        "p1": 0,
+        "share": 2.47,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 62.4,
+        "descuento_promedio_pct": 21.8,
+        "puesto": 4,
+        "puesto_p1": 4
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 3279,
+      "listados_p1": 1847,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 1067,
+       "p1": 631,
+       "share": 32.54,
+       "share_p1": 34.16,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 50.7,
+       "descuento_promedio_pct": 12.5,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "InRetail",
+        "n": 1944,
+        "p1": 1181,
+        "share": 59.29,
+        "share_p1": 63.94,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 93.5,
+        "descuento_promedio_pct": 17.3,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Abbott",
+        "n": 1067,
+        "p1": 631,
+        "share": 32.54,
+        "share_p1": 34.16,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 50.7,
+        "descuento_promedio_pct": 12.5,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Reckitt",
+        "n": 175,
+        "p1": 35,
+        "share": 5.34,
+        "share_p1": 1.89,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 3,
+        "puesto_p1": 3
+       },
+       {
+        "nombre": "Enterex",
+        "n": 93,
+        "p1": 0,
+        "share": 2.84,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 66.7,
+        "descuento_promedio_pct": 21.8,
+        "puesto": 4,
+        "puesto_p1": 4
+       }
+      ]
+     },
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 303,
+      "listados_p1": 295,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 303,
+       "p1": 295,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 12.9,
+       "descuento_promedio_pct": 2.3,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 303,
+        "p1": 295,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 12.9,
+        "descuento_promedio_pct": 2.3,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     }
+    ]
+   },
+   "pediatrica": {
+    "nombre": "Nutrición pediátrica",
+    "listados": 1792,
+    "listados_p1": 1748,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 1792,
+     "p1": 1748,
+     "share": 100,
+     "share_p1": 100,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 34.8,
+     "descuento_promedio_pct": 13,
+     "puesto": 1,
+     "puesto_p1": 1
+    },
+    "duenos": [
+     {
+      "nombre": "Abbott",
+      "n": 1792,
+      "p1": 1748,
+      "share": 100,
+      "share_p1": 100,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 34.8,
+      "descuento_promedio_pct": 13,
+      "puesto": 1,
+      "puesto_p1": 1
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "PediaSure",
+      "n": 1792,
+      "p1": 1748,
+      "share": 100,
+      "share_p1": 100,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 34.8,
+      "descuento_promedio_pct": 13,
+      "puesto": 1,
+      "puesto_p1": 1
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 792,
+      "listados_p1": 773,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 792,
+       "p1": 773,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 40.9,
+       "descuento_promedio_pct": 13.2,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 792,
+        "p1": 773,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 40.9,
+        "descuento_promedio_pct": 13.2,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 522,
+      "listados_p1": 497,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 522,
+       "p1": 497,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 50.6,
+       "descuento_promedio_pct": 14.3,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 522,
+        "p1": 497,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 50.6,
+        "descuento_promedio_pct": 14.3,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     },
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 478,
+      "listados_p1": 478,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 478,
+       "p1": 478,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 7.3,
+       "descuento_promedio_pct": 2.1,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 478,
+        "p1": 478,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 7.3,
+        "descuento_promedio_pct": 2.1,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     }
+    ]
+   },
+   "diabetes": {
+    "nombre": "Diabetes",
+    "listados": 939,
+    "listados_p1": 240,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 595,
+     "p1": 220,
+     "share": 63.37,
+     "share_p1": 91.67,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 37,
+     "descuento_promedio_pct": 11.9,
+     "puesto": 1,
+     "puesto_p1": 1
+    },
+    "duenos": [
+     {
+      "nombre": "Abbott",
+      "n": 595,
+      "p1": 220,
+      "share": 63.37,
+      "share_p1": 91.67,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 37,
+      "descuento_promedio_pct": 11.9,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Fresenius",
+      "n": 241,
+      "p1": 0,
+      "share": 25.67,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 2,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "InRetail",
+      "n": 103,
+      "p1": 20,
+      "share": 10.97,
+      "share_p1": 8.33,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 68,
+      "descuento_promedio_pct": 12.2,
+      "puesto": 3,
+      "puesto_p1": 2
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Glucerna",
+      "n": 595,
+      "p1": 220,
+      "share": 63.37,
+      "share_p1": 91.67,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 37,
+      "descuento_promedio_pct": 11.9,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Diben",
+      "n": 241,
+      "p1": 0,
+      "share": 25.67,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 2,
+      "puesto_p1": 3
+     },
+     {
+      "nombre": "Geriaplus DB",
+      "n": 103,
+      "p1": 20,
+      "share": 10.97,
+      "share_p1": 8.33,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 68,
+      "descuento_promedio_pct": 12.2,
+      "puesto": 3,
+      "puesto_p1": 2
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 439,
+      "listados_p1": 41,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 239,
+       "p1": 41,
+       "share": 54.44,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 44.4,
+       "descuento_promedio_pct": 11.9,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 239,
+        "p1": 41,
+        "share": 54.44,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 44.4,
+        "descuento_promedio_pct": 11.9,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Fresenius",
+        "n": 148,
+        "p1": 0,
+        "share": 33.71,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "InRetail",
+        "n": 52,
+        "p1": 0,
+        "share": 11.85,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 36.5,
+        "descuento_promedio_pct": 8.9,
+        "puesto": 3,
+        "puesto_p1": 3
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 389,
+      "listados_p1": 92,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 245,
+       "p1": 72,
+       "share": 62.98,
+       "share_p1": 78.26,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 46.5,
+       "descuento_promedio_pct": 11.8,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 245,
+        "p1": 72,
+        "share": 62.98,
+        "share_p1": 78.26,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 46.5,
+        "descuento_promedio_pct": 11.8,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Fresenius",
+        "n": 93,
+        "p1": 0,
+        "share": 23.91,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 3
+       },
+       {
+        "nombre": "InRetail",
+        "n": 51,
+        "p1": 20,
+        "share": 13.11,
+        "share_p1": 21.74,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 100,
+        "descuento_promedio_pct": 13.5,
+        "puesto": 3,
+        "puesto_p1": 2
+       }
+      ]
+     },
+     {
+      "retail": "TOTTUS",
+      "nombre": "Tottus",
+      "listados": 111,
+      "listados_p1": 107,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 111,
+       "p1": 107,
+       "share": 100,
+       "share_p1": 100,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 0,
+       "descuento_promedio_pct": null,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 111,
+        "p1": 107,
+        "share": 100,
+        "share_p1": 100,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 1,
+        "puesto_p1": 1
+       }
+      ]
+     }
+    ]
+   },
+   "clinica": {
+    "nombre": "Nutrición clínica",
+    "listados": 723,
+    "listados_p1": 91,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 413,
+     "p1": 71,
+     "share": 57.12,
+     "share_p1": 78.02,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 58.8,
+     "descuento_promedio_pct": 5.2,
+     "puesto": 1,
+     "puesto_p1": 1
+    },
+    "duenos": [
+     {
+      "nombre": "Abbott",
+      "n": 413,
+      "p1": 71,
+      "share": 57.12,
+      "share_p1": 78.02,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 58.8,
+      "descuento_promedio_pct": 5.2,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Fresenius",
+      "n": 227,
+      "p1": 20,
+      "share": 31.4,
+      "share_p1": 21.98,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Inmunocare",
+      "n": 83,
+      "p1": 0,
+      "share": 11.48,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 81.9,
+      "descuento_promedio_pct": 1.5,
+      "puesto": 3,
+      "puesto_p1": 3
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Nepro / Pulmocare / Prosure / Alitraq / Osmolite",
+      "n": 413,
+      "p1": 71,
+      "share": 57.12,
+      "share_p1": 78.02,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 58.8,
+      "descuento_promedio_pct": 5.2,
+      "puesto": 1,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Fresubin",
+      "n": 227,
+      "p1": 20,
+      "share": 31.4,
+      "share_p1": 21.98,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 2,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Inmunocare",
+      "n": 83,
+      "p1": 0,
+      "share": 11.48,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 81.9,
+      "descuento_promedio_pct": 1.5,
+      "puesto": 3,
+      "puesto_p1": 3
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 370,
+      "listados_p1": 91,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 195,
+       "p1": 71,
+       "share": 52.7,
+       "share_p1": 78.02,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 71.3,
+       "descuento_promedio_pct": 5.2,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 195,
+        "p1": 71,
+        "share": 52.7,
+        "share_p1": 78.02,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 71.3,
+        "descuento_promedio_pct": 5.2,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Fresenius",
+        "n": 144,
+        "p1": 20,
+        "share": 38.92,
+        "share_p1": 21.98,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Inmunocare",
+        "n": 31,
+        "p1": 0,
+        "share": 8.38,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 90.3,
+        "descuento_promedio_pct": 1.5,
+        "puesto": 3,
+        "puesto_p1": 3
+       }
+      ]
+     },
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 353,
+      "listados_p1": 0,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 218,
+       "p1": 0,
+       "share": 61.76,
+       "share_p1": null,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 47.7,
+       "descuento_promedio_pct": 5.2,
+       "puesto": 1,
+       "puesto_p1": 1
+      },
+      "duenos": [
+       {
+        "nombre": "Abbott",
+        "n": 218,
+        "p1": 0,
+        "share": 61.76,
+        "share_p1": null,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 47.7,
+        "descuento_promedio_pct": 5.2,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Fresenius",
+        "n": 83,
+        "p1": 0,
+        "share": 23.51,
+        "share_p1": null,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Inmunocare",
+        "n": 52,
+        "p1": 0,
+        "share": 14.73,
+        "share_p1": null,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 76.9,
+        "descuento_promedio_pct": 1.5,
+        "puesto": 3,
+        "puesto_p1": 3
+       }
+      ]
+     }
+    ]
+   },
+   "rehidratacion": {
+    "nombre": "Rehidratación oral",
+    "listados": 5705,
+    "listados_p1": 1484,
+    "abbott": {
+     "nombre": "Abbott",
+     "n": 1092,
+     "p1": 252,
+     "share": 19.14,
+     "share_p1": 16.98,
+     "en_stock_pct": 100,
+     "con_descuento_pct": 0,
+     "descuento_promedio_pct": null,
+     "puesto": 3,
+     "puesto_p1": 4
+    },
+    "duenos": [
+     {
+      "nombre": "Electrolight",
+      "n": 1387,
+      "p1": 456,
+      "share": 24.31,
+      "share_p1": 30.73,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 21.9,
+      "descuento_promedio_pct": 55.6,
+      "puesto": 1,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Electrolife",
+      "n": 1288,
+      "p1": 518,
+      "share": 22.58,
+      "share_p1": 34.91,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 84.9,
+      "descuento_promedio_pct": 23.7,
+      "puesto": 2,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Abbott",
+      "n": 1092,
+      "p1": 252,
+      "share": 19.14,
+      "share_p1": 16.98,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 3,
+      "puesto_p1": 4
+     },
+     {
+      "nombre": "PiSA",
+      "n": 1028,
+      "p1": 0,
+      "share": 18.02,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 72.2,
+      "descuento_promedio_pct": 20.7,
+      "puesto": 4,
+      "puesto_p1": 5
+     },
+     {
+      "nombre": "Dilyte",
+      "n": 910,
+      "p1": 258,
+      "share": 15.95,
+      "share_p1": 17.39,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 25.1,
+      "descuento_promedio_pct": 23.5,
+      "puesto": 5,
+      "puesto_p1": 3
+     }
+    ],
+    "marcas": [
+     {
+      "nombre": "Electrolight",
+      "n": 1387,
+      "p1": 456,
+      "share": 24.31,
+      "share_p1": 30.73,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 21.9,
+      "descuento_promedio_pct": 55.6,
+      "puesto": 1,
+      "puesto_p1": 2
+     },
+     {
+      "nombre": "Electrolife",
+      "n": 1288,
+      "p1": 518,
+      "share": 22.58,
+      "share_p1": 34.91,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 84.9,
+      "descuento_promedio_pct": 23.7,
+      "puesto": 2,
+      "puesto_p1": 1
+     },
+     {
+      "nombre": "Pedialyte",
+      "n": 1092,
+      "p1": 252,
+      "share": 19.14,
+      "share_p1": 16.98,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 0,
+      "descuento_promedio_pct": null,
+      "puesto": 3,
+      "puesto_p1": 4
+     },
+     {
+      "nombre": "Suerox",
+      "n": 1028,
+      "p1": 0,
+      "share": 18.02,
+      "share_p1": 0,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 72.2,
+      "descuento_promedio_pct": 20.7,
+      "puesto": 4,
+      "puesto_p1": 5
+     },
+     {
+      "nombre": "Dilyte",
+      "n": 910,
+      "p1": 258,
+      "share": 15.95,
+      "share_p1": 17.39,
+      "en_stock_pct": 100,
+      "con_descuento_pct": 25.1,
+      "descuento_promedio_pct": 23.5,
+      "puesto": 5,
+      "puesto_p1": 3
+     }
+    ],
+    "por_retail": [
+     {
+      "retail": "INKAFARMA",
+      "nombre": "Inkafarma",
+      "listados": 3053,
+      "listados_p1": 772,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 672,
+       "p1": 252,
+       "share": 22.01,
+       "share_p1": 32.64,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 0,
+       "descuento_promedio_pct": null,
+       "puesto": 2,
+       "puesto_p1": 2
+      },
+      "duenos": [
+       {
+        "nombre": "Electrolight",
+        "n": 752,
+        "p1": 147,
+        "share": 24.63,
+        "share_p1": 19.04,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 21.5,
+        "descuento_promedio_pct": 56.6,
+        "puesto": 1,
+        "puesto_p1": 3
+       },
+       {
+        "nombre": "Abbott",
+        "n": 672,
+        "p1": 252,
+        "share": 22.01,
+        "share_p1": 32.64,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 0,
+        "descuento_promedio_pct": null,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "Electrolife",
+        "n": 660,
+        "p1": 270,
+        "share": 21.62,
+        "share_p1": 34.97,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 82.6,
+        "descuento_promedio_pct": 24.2,
+        "puesto": 3,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "PiSA",
+        "n": 514,
+        "p1": 0,
+        "share": 16.84,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 65.8,
+        "descuento_promedio_pct": 20.7,
+        "puesto": 4,
+        "puesto_p1": 5
+       }
+      ]
+     },
+     {
+      "retail": "MIFARMA",
+      "nombre": "Mifarma",
+      "listados": 2652,
+      "listados_p1": 712,
+      "abbott": {
+       "nombre": "Abbott",
+       "n": 420,
+       "p1": 0,
+       "share": 15.84,
+       "share_p1": 0,
+       "en_stock_pct": 100,
+       "con_descuento_pct": 0,
+       "descuento_promedio_pct": null,
+       "puesto": 5,
+       "puesto_p1": 4
+      },
+      "duenos": [
+       {
+        "nombre": "Electrolight",
+        "n": 635,
+        "p1": 309,
+        "share": 23.94,
+        "share_p1": 43.4,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 22.4,
+        "descuento_promedio_pct": 54.4,
+        "puesto": 1,
+        "puesto_p1": 1
+       },
+       {
+        "nombre": "Electrolife",
+        "n": 628,
+        "p1": 248,
+        "share": 23.68,
+        "share_p1": 34.83,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 87.3,
+        "descuento_promedio_pct": 23.1,
+        "puesto": 2,
+        "puesto_p1": 2
+       },
+       {
+        "nombre": "PiSA",
+        "n": 514,
+        "p1": 0,
+        "share": 19.38,
+        "share_p1": 0,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 78.6,
+        "descuento_promedio_pct": 20.7,
+        "puesto": 3,
+        "puesto_p1": 5
+       },
+       {
+        "nombre": "Dilyte",
+        "n": 455,
+        "p1": 155,
+        "share": 17.16,
+        "share_p1": 21.77,
+        "en_stock_pct": 100,
+        "con_descuento_pct": 26.4,
+        "descuento_promedio_pct": 23.5,
+        "puesto": 4,
+        "puesto_p1": 3
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "busquedas": {
+  "actual": {
+   "formula": {
+    "nombre": "Fórmula infantil",
+    "genericos": {
+     "terminos": [
+      "FORMULA INFANTIL"
+     ],
+     "listados_p1": 2343,
+     "listados": 31516,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 360,
+      "share_p1": 15.36,
+      "puesto": 2
+     },
+     "top": [
+      {
+       "nombre": "Mead Johnson",
+       "p1": 1183,
+       "share_p1": 50.49,
+       "puesto": 1
+      },
+      {
+       "nombre": "Abbott",
+       "p1": 360,
+       "share_p1": 15.36,
+       "puesto": 2
+      },
+      {
+       "nombre": "Sanulac",
+       "p1": 300,
+       "share_p1": 12.8,
+       "puesto": 3
+      },
+      {
+       "nombre": "InRetail",
+       "p1": 240,
+       "share_p1": 10.24,
+       "puesto": 4
+      },
+      {
+       "nombre": "Ordesa",
+       "p1": 162,
+       "share_p1": 6.91,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 15.6
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 15.14
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "FORMULA INFANTIL",
+       "listados_p1": 2343,
+       "listados": 31516,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 360,
+        "share_p1": 15.36,
+        "puesto": 2
+       },
+       "top": [
+        {
+         "nombre": "Mead Johnson",
+         "p1": 1183,
+         "share_p1": 50.49,
+         "puesto": 1
+        },
+        {
+         "nombre": "Abbott",
+         "p1": 360,
+         "share_p1": 15.36,
+         "puesto": 2
+        },
+        {
+         "nombre": "Sanulac",
+         "p1": 300,
+         "share_p1": 12.8,
+         "puesto": 3
+        },
+        {
+         "nombre": "InRetail",
+         "p1": 240,
+         "share_p1": 10.24,
+         "puesto": 4
+        },
+        {
+         "nombre": "Ordesa",
+         "p1": 162,
+         "share_p1": 6.91,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 15.6
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 15.14
+        }
+       ]
+      }
+     ]
+    },
+    "marca": {
+     "terminos": [
+      "SIMILAC"
+     ],
+     "listados_p1": 1706,
+     "listados": 1706,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 1696,
+      "share_p1": 99.41,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 1696,
+       "share_p1": 99.41,
+       "puesto": 1
+      },
+      {
+       "nombre": "InRetail",
+       "p1": 10,
+       "share_p1": 0.59,
+       "puesto": 2
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 100
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 98.83
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "SIMILAC",
+       "listados_p1": 1706,
+       "listados": 1706,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 1696,
+        "share_p1": 99.41,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 1696,
+         "share_p1": 99.41,
+         "puesto": 1
+        },
+        {
+         "nombre": "InRetail",
+         "p1": 10,
+         "share_p1": 0.59,
+         "puesto": 2
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 100
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 98.83
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "adulto": {
+    "nombre": "Nutrición adulto",
+    "genericos": {
+     "terminos": [
+      "SUPLEMENTO NUTRICIONAL",
+      "PROTEINA"
+     ],
+     "listados_p1": 5381,
+     "listados": 77868,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 750,
+      "share_p1": 13.94,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 750,
+       "share_p1": 13.94,
+       "puesto": 1
+      },
+      {
+       "nombre": "Applied Nutrition",
+       "p1": 723,
+       "share_p1": 13.44,
+       "puesto": 2
+      },
+      {
+       "nombre": "InRetail",
+       "p1": 466,
+       "share_p1": 8.66,
+       "puesto": 3
+      },
+      {
+       "nombre": "Proteina Sostenible",
+       "p1": 304,
+       "share_p1": 5.65,
+       "puesto": 4
+      },
+      {
+       "nombre": "Lab Nutrition",
+       "p1": 269,
+       "share_p1": 5,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 17.18
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 10.79
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "SUPLEMENTO NUTRICIONAL",
+       "listados_p1": 2854,
+       "listados": 40299,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 750,
+        "share_p1": 26.28,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 750,
+         "share_p1": 26.28,
+         "puesto": 1
+        },
+        {
+         "nombre": "InRetail",
+         "p1": 466,
+         "share_p1": 16.33,
+         "puesto": 2
+        },
+        {
+         "nombre": "Applied Nutrition",
+         "p1": 439,
+         "share_p1": 15.38,
+         "puesto": 3
+        },
+        {
+         "nombre": "Vitagel",
+         "p1": 126,
+         "share_p1": 4.41,
+         "puesto": 4
+        },
+        {
+         "nombre": "Garden House",
+         "p1": 90,
+         "share_p1": 3.15,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 32.9
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 20.03
+        }
+       ]
+      },
+      {
+       "termino": "PROTEINA",
+       "listados_p1": 2527,
+       "listados": 37569,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 0,
+        "share_p1": 0,
+        "puesto": 26
+       },
+       "top": [
+        {
+         "nombre": "Applied Nutrition",
+         "p1": 284,
+         "share_p1": 11.24,
+         "puesto": 1
+        },
+        {
+         "nombre": "Sprout Living",
+         "p1": 253,
+         "share_p1": 10.01,
+         "puesto": 2
+        },
+        {
+         "nombre": "Proteina Sostenible",
+         "p1": 247,
+         "share_p1": 9.77,
+         "puesto": 3
+        },
+        {
+         "nombre": "Lab Nutrition",
+         "p1": 240,
+         "share_p1": 9.5,
+         "puesto": 4
+        },
+        {
+         "nombre": "Demolitor",
+         "p1": 180,
+         "share_p1": 7.12,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 0
+        },
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 0
+        }
+       ]
+      }
+     ]
+    },
+    "marca": {
+     "terminos": [
+      "ENSURE"
+     ],
+     "listados_p1": 1393,
+     "listados": 1393,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 1183,
+      "share_p1": 84.92,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 1183,
+       "share_p1": 84.92,
+       "puesto": 1
+      },
+      {
+       "nombre": "Option S A",
+       "p1": 60,
+       "share_p1": 4.31,
+       "puesto": 2
+      },
+      {
+       "nombre": "Revlon",
+       "p1": 60,
+       "share_p1": 4.31,
+       "puesto": 3
+      },
+      {
+       "nombre": "Nordic Naturals",
+       "p1": 30,
+       "share_p1": 2.15,
+       "puesto": 4
+      },
+      {
+       "nombre": "Nordic Pharmaceutical Company",
+       "p1": 30,
+       "share_p1": 2.15,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 100
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 74.58
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "ENSURE",
+       "listados_p1": 1393,
+       "listados": 1393,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 1183,
+        "share_p1": 84.92,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 1183,
+         "share_p1": 84.92,
+         "puesto": 1
+        },
+        {
+         "nombre": "Option S A",
+         "p1": 60,
+         "share_p1": 4.31,
+         "puesto": 2
+        },
+        {
+         "nombre": "Revlon",
+         "p1": 60,
+         "share_p1": 4.31,
+         "puesto": 3
+        },
+        {
+         "nombre": "Nordic Naturals",
+         "p1": 30,
+         "share_p1": 2.15,
+         "puesto": 4
+        },
+        {
+         "nombre": "Nordic Pharmaceutical Company",
+         "p1": 30,
+         "share_p1": 2.15,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 100
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 74.58
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "pediatrica": {
+    "nombre": "Nutrición pediátrica",
+    "genericos": {
+     "terminos": [],
+     "sin_terminos": true,
+     "por_termino": []
+    },
+    "marca": {
+     "terminos": [
+      "PEDIASURE"
+     ],
+     "listados_p1": 1428,
+     "listados": 1428,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 1116,
+      "share_p1": 78.15,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 1116,
+       "share_p1": 78.15,
+       "puesto": 1
+      },
+      {
+       "nombre": "Lifesure",
+       "p1": 93,
+       "share_p1": 6.51,
+       "puesto": 2
+      },
+      {
+       "nombre": "Oem",
+       "p1": 90,
+       "share_p1": 6.3,
+       "puesto": 3
+      },
+      {
+       "nombre": "Verpackung",
+       "p1": 90,
+       "share_p1": 6.3,
+       "puesto": 4
+      },
+      {
+       "nombre": "Quimfa",
+       "p1": 30,
+       "share_p1": 2.1,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 100
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 64.14
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "PEDIASURE",
+       "listados_p1": 1428,
+       "listados": 1428,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 1116,
+        "share_p1": 78.15,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 1116,
+         "share_p1": 78.15,
+         "puesto": 1
+        },
+        {
+         "nombre": "Lifesure",
+         "p1": 93,
+         "share_p1": 6.51,
+         "puesto": 2
+        },
+        {
+         "nombre": "Oem",
+         "p1": 90,
+         "share_p1": 6.3,
+         "puesto": 3
+        },
+        {
+         "nombre": "Verpackung",
+         "p1": 90,
+         "share_p1": 6.3,
+         "puesto": 4
+        },
+        {
+         "nombre": "Quimfa",
+         "p1": 30,
+         "share_p1": 2.1,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 100
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 64.14
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "diabetes": {
+    "nombre": "Diabetes",
+    "genericos": {
+     "terminos": [
+      "DIABETES"
+     ],
+     "listados_p1": 826,
+     "listados": 826,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 129,
+      "share_p1": 15.62,
+      "puesto": 3
+     },
+     "top": [
+      {
+       "nombre": "Fresenius",
+       "p1": 240,
+       "share_p1": 29.06,
+       "puesto": 1
+      },
+      {
+       "nombre": "Glyconorm",
+       "p1": 133,
+       "share_p1": 16.1,
+       "puesto": 2
+      },
+      {
+       "nombre": "Abbott",
+       "p1": 129,
+       "share_p1": 15.62,
+       "puesto": 3
+      },
+      {
+       "nombre": "Glutapak",
+       "p1": 120,
+       "share_p1": 14.53,
+       "puesto": 4
+      },
+      {
+       "nombre": "Ferrer",
+       "p1": 30,
+       "share_p1": 3.63,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 31.7
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 0
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "DIABETES",
+       "listados_p1": 826,
+       "listados": 826,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 129,
+        "share_p1": 15.62,
+        "puesto": 3
+       },
+       "top": [
+        {
+         "nombre": "Fresenius",
+         "p1": 240,
+         "share_p1": 29.06,
+         "puesto": 1
+        },
+        {
+         "nombre": "Glyconorm",
+         "p1": 133,
+         "share_p1": 16.1,
+         "puesto": 2
+        },
+        {
+         "nombre": "Abbott",
+         "p1": 129,
+         "share_p1": 15.62,
+         "puesto": 3
+        },
+        {
+         "nombre": "Glutapak",
+         "p1": 120,
+         "share_p1": 14.53,
+         "puesto": 4
+        },
+        {
+         "nombre": "Ferrer",
+         "p1": 30,
+         "share_p1": 3.63,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 31.7
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 0
+        }
+       ]
+      }
+     ]
+    },
+    "marca": {
+     "terminos": [
+      "GLUCERNA"
+     ],
+     "listados_p1": 522,
+     "listados": 522,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 432,
+      "share_p1": 82.76,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 432,
+       "share_p1": 82.76,
+       "puesto": 1
+      },
+      {
+       "nombre": "InRetail",
+       "p1": 90,
+       "share_p1": 17.24,
+       "puesto": 2
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 100
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 74.29
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "GLUCERNA",
+       "listados_p1": 522,
+       "listados": 522,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 432,
+        "share_p1": 82.76,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 432,
+         "share_p1": 82.76,
+         "puesto": 1
+        },
+        {
+         "nombre": "InRetail",
+         "p1": 90,
+         "share_p1": 17.24,
+         "puesto": 2
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 100
+        },
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 74.29
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "rehidratacion": {
+    "nombre": "Rehidratación oral",
+    "genericos": {
+     "terminos": [
+      "REHIDRATANTE"
+     ],
+     "listados_p1": 2871,
+     "listados": 44171,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 319,
+      "share_p1": 11.11,
+      "puesto": 3
+     },
+     "top": [
+      {
+       "nombre": "Electrolife",
+       "p1": 557,
+       "share_p1": 19.4,
+       "puesto": 1
+      },
+      {
+       "nombre": "Electrolight",
+       "p1": 397,
+       "share_p1": 13.83,
+       "puesto": 2
+      },
+      {
+       "nombre": "Abbott",
+       "p1": 319,
+       "share_p1": 11.11,
+       "puesto": 3
+      },
+      {
+       "nombre": "Medifarma",
+       "p1": 276,
+       "share_p1": 9.61,
+       "puesto": 4
+      },
+      {
+       "nombre": "PiSA",
+       "p1": 152,
+       "share_p1": 5.29,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 20.62
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 1.47
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "REHIDRATANTE",
+       "listados_p1": 2871,
+       "listados": 44171,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 319,
+        "share_p1": 11.11,
+        "puesto": 3
+       },
+       "top": [
+        {
+         "nombre": "Electrolife",
+         "p1": 557,
+         "share_p1": 19.4,
+         "puesto": 1
+        },
+        {
+         "nombre": "Electrolight",
+         "p1": 397,
+         "share_p1": 13.83,
+         "puesto": 2
+        },
+        {
+         "nombre": "Abbott",
+         "p1": 319,
+         "share_p1": 11.11,
+         "puesto": 3
+        },
+        {
+         "nombre": "Medifarma",
+         "p1": 276,
+         "share_p1": 9.61,
+         "puesto": 4
+        },
+        {
+         "nombre": "PiSA",
+         "p1": 152,
+         "share_p1": 5.29,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 20.62
+        },
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 1.47
+        }
+       ]
+      }
+     ]
+    },
+    "marca": {
+     "terminos": [
+      "PEDIALYTE"
+     ],
+     "listados_p1": 1020,
+     "listados": 1020,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 1020,
+      "share_p1": 100,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 1020,
+       "share_p1": 100,
+       "puesto": 1
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 100
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 100
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "PEDIALYTE",
+       "listados_p1": 1020,
+       "listados": 1020,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 1020,
+        "share_p1": 100,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 1020,
+         "share_p1": 100,
+         "puesto": 1
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 100
+        },
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 100
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "anterior": {
+   "formula": {
+    "nombre": "Fórmula infantil",
+    "genericos": {
+     "terminos": [
+      "FORMULA INFANTIL"
+     ],
+     "listados_p1": 2457,
+     "listados": 31900,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 344,
+      "share_p1": 14,
+      "puesto": 2
+     },
+     "top": [
+      {
+       "nombre": "Mead Johnson",
+       "p1": 1224,
+       "share_p1": 49.82,
+       "puesto": 1
+      },
+      {
+       "nombre": "Abbott",
+       "p1": 344,
+       "share_p1": 14,
+       "puesto": 2
+      },
+      {
+       "nombre": "Sanulac",
+       "p1": 310,
+       "share_p1": 12.62,
+       "puesto": 3
+      },
+      {
+       "nombre": "InRetail",
+       "p1": 283,
+       "share_p1": 11.52,
+       "puesto": 4
+      },
+      {
+       "nombre": "Ordesa",
+       "p1": 173,
+       "share_p1": 7.04,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 14.71
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 13.35
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "FORMULA INFANTIL",
+       "listados_p1": 2457,
+       "listados": 31900,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 344,
+        "share_p1": 14,
+        "puesto": 2
+       },
+       "top": [
+        {
+         "nombre": "Mead Johnson",
+         "p1": 1224,
+         "share_p1": 49.82,
+         "puesto": 1
+        },
+        {
+         "nombre": "Abbott",
+         "p1": 344,
+         "share_p1": 14,
+         "puesto": 2
+        },
+        {
+         "nombre": "Sanulac",
+         "p1": 310,
+         "share_p1": 12.62,
+         "puesto": 3
+        },
+        {
+         "nombre": "InRetail",
+         "p1": 283,
+         "share_p1": 11.52,
+         "puesto": 4
+        },
+        {
+         "nombre": "Ordesa",
+         "p1": 173,
+         "share_p1": 7.04,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 14.71
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 13.35
+        }
+       ]
+      }
+     ]
+    },
+    "marca": {
+     "terminos": [
+      "SIMILAC"
+     ],
+     "listados_p1": 1707,
+     "listados": 1707,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 1707,
+      "share_p1": 100,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 1707,
+       "share_p1": 100,
+       "puesto": 1
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 100
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 100
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "SIMILAC",
+       "listados_p1": 1707,
+       "listados": 1707,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 1707,
+        "share_p1": 100,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 1707,
+         "share_p1": 100,
+         "puesto": 1
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 100
+        },
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 100
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "adulto": {
+    "nombre": "Nutrición adulto",
+    "genericos": {
+     "terminos": [
+      "SUPLEMENTO NUTRICIONAL",
+      "PROTEINA"
+     ],
+     "listados_p1": 5192,
+     "listados": 75449,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 918,
+      "share_p1": 17.68,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 918,
+       "share_p1": 17.68,
+       "puesto": 1
+      },
+      {
+       "nombre": "Newlab",
+       "p1": 503,
+       "share_p1": 9.69,
+       "puesto": 2
+      },
+      {
+       "nombre": "InRetail",
+       "p1": 500,
+       "share_p1": 9.63,
+       "puesto": 3
+      },
+      {
+       "nombre": "Sprout Living",
+       "p1": 371,
+       "share_p1": 7.15,
+       "puesto": 4
+      },
+      {
+       "nombre": "Applied Nutrition",
+       "p1": 355,
+       "share_p1": 6.84,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 23.35
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 12.62
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "SUPLEMENTO NUTRICIONAL",
+       "listados_p1": 2857,
+       "listados": 37768,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 912,
+        "share_p1": 31.92,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 912,
+         "share_p1": 31.92,
+         "puesto": 1
+        },
+        {
+         "nombre": "InRetail",
+         "p1": 496,
+         "share_p1": 17.36,
+         "puesto": 2
+        },
+        {
+         "nombre": "Applied Nutrition",
+         "p1": 274,
+         "share_p1": 9.59,
+         "puesto": 3
+        },
+        {
+         "nombre": "Vitagel",
+         "p1": 136,
+         "share_p1": 4.76,
+         "puesto": 4
+        },
+        {
+         "nombre": "Newlab",
+         "p1": 133,
+         "share_p1": 4.66,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 44.34
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 21.7
+        }
+       ]
+      },
+      {
+       "termino": "PROTEINA",
+       "listados_p1": 2335,
+       "listados": 37681,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 6,
+        "share_p1": 0.26,
+        "puesto": 20
+       },
+       "top": [
+        {
+         "nombre": "Sprout Living",
+         "p1": 371,
+         "share_p1": 15.89,
+         "puesto": 1
+        },
+        {
+         "nombre": "Newlab",
+         "p1": 370,
+         "share_p1": 15.85,
+         "puesto": 2
+        },
+        {
+         "nombre": "Lab Nutrition",
+         "p1": 246,
+         "share_p1": 10.54,
+         "puesto": 3
+        },
+        {
+         "nombre": "Demolitor",
+         "p1": 188,
+         "share_p1": 8.05,
+         "puesto": 4
+        },
+        {
+         "nombre": "Drasanvi",
+         "p1": 152,
+         "share_p1": 6.51,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 0.51
+        },
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 0
+        }
+       ]
+      }
+     ]
+    },
+    "marca": {
+     "terminos": [
+      "ENSURE"
+     ],
+     "listados_p1": 1781,
+     "listados": 1781,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 1510,
+      "share_p1": 84.78,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 1510,
+       "share_p1": 84.78,
+       "puesto": 1
+      },
+      {
+       "nombre": "Option S A",
+       "p1": 78,
+       "share_p1": 4.38,
+       "puesto": 2
+      },
+      {
+       "nombre": "Revlon",
+       "p1": 64,
+       "share_p1": 3.59,
+       "puesto": 3
+      },
+      {
+       "nombre": "Nordic Naturals",
+       "p1": 32,
+       "share_p1": 1.8,
+       "puesto": 4
+      },
+      {
+       "nombre": "Osmolite",
+       "p1": 32,
+       "share_p1": 1.8,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 98.1
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 75.41
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "ENSURE",
+       "listados_p1": 1781,
+       "listados": 1781,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 1510,
+        "share_p1": 84.78,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 1510,
+         "share_p1": 84.78,
+         "puesto": 1
+        },
+        {
+         "nombre": "Option S A",
+         "p1": 78,
+         "share_p1": 4.38,
+         "puesto": 2
+        },
+        {
+         "nombre": "Revlon",
+         "p1": 64,
+         "share_p1": 3.59,
+         "puesto": 3
+        },
+        {
+         "nombre": "Nordic Naturals",
+         "p1": 32,
+         "share_p1": 1.8,
+         "puesto": 4
+        },
+        {
+         "nombre": "Osmolite",
+         "p1": 32,
+         "share_p1": 1.8,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 98.1
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 75.41
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "pediatrica": {
+    "nombre": "Nutrición pediátrica",
+    "genericos": {
+     "terminos": [],
+     "sin_terminos": true,
+     "por_termino": []
+    },
+    "marca": {
+     "terminos": [
+      "PEDIASURE"
+     ],
+     "listados_p1": 1374,
+     "listados": 1374,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 1118,
+      "share_p1": 81.37,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 1118,
+       "share_p1": 81.37,
+       "puesto": 1
+      },
+      {
+       "nombre": "Verpackung",
+       "p1": 96,
+       "share_p1": 6.99,
+       "puesto": 2
+      },
+      {
+       "nombre": "Oem",
+       "p1": 93,
+       "share_p1": 6.77,
+       "puesto": 3
+      },
+      {
+       "nombre": "Lifesure",
+       "p1": 34,
+       "share_p1": 2.47,
+       "puesto": 4
+      },
+      {
+       "nombre": "Quimfa",
+       "p1": 31,
+       "share_p1": 2.26,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 100
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 68.7
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "PEDIASURE",
+       "listados_p1": 1374,
+       "listados": 1374,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 1118,
+        "share_p1": 81.37,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 1118,
+         "share_p1": 81.37,
+         "puesto": 1
+        },
+        {
+         "nombre": "Verpackung",
+         "p1": 96,
+         "share_p1": 6.99,
+         "puesto": 2
+        },
+        {
+         "nombre": "Oem",
+         "p1": 93,
+         "share_p1": 6.77,
+         "puesto": 3
+        },
+        {
+         "nombre": "Lifesure",
+         "p1": 34,
+         "share_p1": 2.47,
+         "puesto": 4
+        },
+        {
+         "nombre": "Quimfa",
+         "p1": 31,
+         "share_p1": 2.26,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 100
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 68.7
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "diabetes": {
+    "nombre": "Diabetes",
+    "genericos": {
+     "terminos": [
+      "DIABETES"
+     ],
+     "listados_p1": 650,
+     "listados": 650,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 185,
+      "share_p1": 28.46,
+      "puesto": 2
+     },
+     "top": [
+      {
+       "nombre": "Fresenius",
+       "p1": 248,
+       "share_p1": 38.15,
+       "puesto": 1
+      },
+      {
+       "nombre": "Abbott",
+       "p1": 185,
+       "share_p1": 28.46,
+       "puesto": 2
+      },
+      {
+       "nombre": "Glutapak",
+       "p1": 124,
+       "share_p1": 19.08,
+       "puesto": 3
+      },
+      {
+       "nombre": "Ferrer",
+       "p1": 31,
+       "share_p1": 4.77,
+       "puesto": 4
+      },
+      {
+       "nombre": "Genomma",
+       "p1": 31,
+       "share_p1": 4.77,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 42.73
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 0
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "DIABETES",
+       "listados_p1": 650,
+       "listados": 650,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 185,
+        "share_p1": 28.46,
+        "puesto": 2
+       },
+       "top": [
+        {
+         "nombre": "Fresenius",
+         "p1": 248,
+         "share_p1": 38.15,
+         "puesto": 1
+        },
+        {
+         "nombre": "Abbott",
+         "p1": 185,
+         "share_p1": 28.46,
+         "puesto": 2
+        },
+        {
+         "nombre": "Glutapak",
+         "p1": 124,
+         "share_p1": 19.08,
+         "puesto": 3
+        },
+        {
+         "nombre": "Ferrer",
+         "p1": 31,
+         "share_p1": 4.77,
+         "puesto": 4
+        },
+        {
+         "nombre": "Genomma",
+         "p1": 31,
+         "share_p1": 4.77,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 42.73
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 0
+        }
+       ]
+      }
+     ]
+    },
+    "marca": {
+     "terminos": [
+      "GLUCERNA"
+     ],
+     "listados_p1": 1938,
+     "listados": 10629,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 856,
+      "share_p1": 44.17,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 856,
+       "share_p1": 44.17,
+       "puesto": 1
+      },
+      {
+       "nombre": "Mossy",
+       "p1": 265,
+       "share_p1": 13.67,
+       "puesto": 2
+      },
+      {
+       "nombre": "Intradevco Industrial",
+       "p1": 120,
+       "share_p1": 6.19,
+       "puesto": 3
+      },
+      {
+       "nombre": "InRetail",
+       "p1": 93,
+       "share_p1": 4.8,
+       "puesto": 4
+      },
+      {
+       "nombre": "Unilever",
+       "p1": 81,
+       "share_p1": 4.18,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 81.13
+      },
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 29.49
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "GLUCERNA",
+       "listados_p1": 1938,
+       "listados": 10629,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 856,
+        "share_p1": 44.17,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 856,
+         "share_p1": 44.17,
+         "puesto": 1
+        },
+        {
+         "nombre": "Mossy",
+         "p1": 265,
+         "share_p1": 13.67,
+         "puesto": 2
+        },
+        {
+         "nombre": "Intradevco Industrial",
+         "p1": 120,
+         "share_p1": 6.19,
+         "puesto": 3
+        },
+        {
+         "nombre": "InRetail",
+         "p1": 93,
+         "share_p1": 4.8,
+         "puesto": 4
+        },
+        {
+         "nombre": "Unilever",
+         "p1": 81,
+         "share_p1": 4.18,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 81.13
+        },
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 29.49
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "rehidratacion": {
+    "nombre": "Rehidratación oral",
+    "genericos": {
+     "terminos": [
+      "REHIDRATANTE"
+     ],
+     "listados_p1": 2731,
+     "listados": 40663,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 363,
+      "share_p1": 13.29,
+      "puesto": 2
+     },
+     "top": [
+      {
+       "nombre": "Electrolife",
+       "p1": 570,
+       "share_p1": 20.87,
+       "puesto": 1
+      },
+      {
+       "nombre": "Abbott",
+       "p1": 363,
+       "share_p1": 13.29,
+       "puesto": 2
+      },
+      {
+       "nombre": "Electrolight",
+       "p1": 351,
+       "share_p1": 12.85,
+       "puesto": 3
+      },
+      {
+       "nombre": "Medifarma",
+       "p1": 186,
+       "share_p1": 6.81,
+       "puesto": 4
+      },
+      {
+       "nombre": "Pepsico",
+       "p1": 152,
+       "share_p1": 5.57,
+       "puesto": 5
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 24.8
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 1.76
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "REHIDRATANTE",
+       "listados_p1": 2731,
+       "listados": 40663,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 363,
+        "share_p1": 13.29,
+        "puesto": 2
+       },
+       "top": [
+        {
+         "nombre": "Electrolife",
+         "p1": 570,
+         "share_p1": 20.87,
+         "puesto": 1
+        },
+        {
+         "nombre": "Abbott",
+         "p1": 363,
+         "share_p1": 13.29,
+         "puesto": 2
+        },
+        {
+         "nombre": "Electrolight",
+         "p1": 351,
+         "share_p1": 12.85,
+         "puesto": 3
+        },
+        {
+         "nombre": "Medifarma",
+         "p1": 186,
+         "share_p1": 6.81,
+         "puesto": 4
+        },
+        {
+         "nombre": "Pepsico",
+         "p1": 152,
+         "share_p1": 5.57,
+         "puesto": 5
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 24.8
+        },
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 1.76
+        }
+       ]
+      }
+     ]
+    },
+    "marca": {
+     "terminos": [
+      "PEDIALYTE"
+     ],
+     "listados_p1": 1090,
+     "listados": 1090,
+     "abbott": {
+      "nombre": "Abbott",
+      "p1": 1054,
+      "share_p1": 96.7,
+      "puesto": 1
+     },
+     "top": [
+      {
+       "nombre": "Abbott",
+       "p1": 1054,
+       "share_p1": 96.7,
+       "puesto": 1
+      },
+      {
+       "nombre": "PiSA",
+       "p1": 21,
+       "share_p1": 1.93,
+       "puesto": 2
+      },
+      {
+       "nombre": "Electrolife",
+       "p1": 15,
+       "share_p1": 1.38,
+       "puesto": 3
+      }
+     ],
+     "abbott_por_retail": [
+      {
+       "retail": "INKAFARMA",
+       "nombre": "Inkafarma",
+       "share_p1": 100
+      },
+      {
+       "retail": "MIFARMA",
+       "nombre": "Mifarma",
+       "share_p1": 93.61
+      }
+     ],
+     "por_termino": [
+      {
+       "termino": "PEDIALYTE",
+       "listados_p1": 1090,
+       "listados": 1090,
+       "abbott": {
+        "nombre": "Abbott",
+        "p1": 1054,
+        "share_p1": 96.7,
+        "puesto": 1
+       },
+       "top": [
+        {
+         "nombre": "Abbott",
+         "p1": 1054,
+         "share_p1": 96.7,
+         "puesto": 1
+        },
+        {
+         "nombre": "PiSA",
+         "p1": 21,
+         "share_p1": 1.93,
+         "puesto": 2
+        },
+        {
+         "nombre": "Electrolife",
+         "p1": 15,
+         "share_p1": 1.38,
+         "puesto": 3
+        }
+       ],
+       "abbott_por_retail": [
+        {
+         "retail": "INKAFARMA",
+         "nombre": "Inkafarma",
+         "share_p1": 100
+        },
+        {
+         "retail": "MIFARMA",
+         "nombre": "Mifarma",
+         "share_p1": 93.61
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "alertas": [
+  {
+   "tipo": "marca",
+   "categoria": "formula",
+   "marca": "NAN",
+   "dueno": "Nestlé",
+   "listados_anterior": 16,
+   "listados_actual": 1546,
+   "salto": {
+    "dia": "2026-11-10",
+    "antes": 0,
+    "despues": 70,
+    "retailers": 2
+   },
+   "primer_dia_con_datos": "2026-10-01",
+   "dias_sin_datos": 32,
+   "texto": "NAN (Fórmula infantil): 16 → 1546 listados; salto el 2026-11-10 (0 → 70 por día, 2 retailers)"
+  }
+ ]
+}

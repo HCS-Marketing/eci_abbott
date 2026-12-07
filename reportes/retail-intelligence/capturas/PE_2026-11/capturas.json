@@ -1,0 +1,124 @@
+{
+ "pais": "PE",
+ "mes": "2026-11",
+ "base": "http://localhost:3111",
+ "generado": "2026-12-04T21:13:04.850Z",
+ "vistas": {
+  "sos_p1": {
+   "kpis": [
+    [
+     "SOS PÁG 1 · ABBOTT",
+     "22.63%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "5221"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "SOS POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "TOTTUS",
+    "40.28%",
+    "MIFARMA",
+    "20.15%",
+    "INKAFARMA",
+    "18.95%"
+   ]
+  },
+  "sos_total": {
+   "kpis": [
+    [
+     "SOS TOTAL · ABBOTT",
+     "8.72%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "5221"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "SOS POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "TOTTUS",
+    "39.33%",
+    "MIFARMA",
+    "14.68%",
+    "INKAFARMA",
+    "5.41%"
+   ]
+  },
+  "search_p1": {
+   "kpis": [
+    [
+     "POS. PÁG 1 · ABBOTT",
+     "34.55%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "7005"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "POS. POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "MIFARMA",
+    "35.73%",
+    "INKAFARMA",
+    "33.43%"
+   ]
+  },
+  "search_total": {
+   "kpis": [
+    [
+     "POS. TOTAL · ABBOTT",
+     "7.93%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "7005"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "POS. POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "MIFARMA",
+    "10.03%",
+    "INKAFARMA",
+    "6.67%"
+   ]
+  }
+ }
+}

@@ -1,0 +1,124 @@
+/* Diseño de las láminas del reporte Retail Intelligence (1456 × 819 px, 16:9). */
+@page { size: 1456px 819px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body {
+  font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #14213d;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.lamina {
+  position: relative;
+  width: 1456px;
+  height: 819px;
+  padding: 98px 97px 0 97px;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  background: #f5f4f0;
+}
+.lamina.oscura { background: #14213d; color: #f5f4f0; }
+
+.kicker {
+  font-size: 18px; font-weight: 700; letter-spacing: 4.2px; text-transform: uppercase;
+  color: #a65e14; line-height: 1.1;
+}
+.oscura .kicker { color: #e3a25e; }
+h1 {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 44px; line-height: 50px; font-weight: 700; letter-spacing: -0.3px;
+  margin-top: 10px; color: #14213d;
+}
+.oscura h1 { color: #f5f4f0; }
+.cuerpo { margin-top: 32px; }
+
+.pie {
+  position: absolute; left: 97px; right: 97px; bottom: 48px;
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 18px; color: #7a8198;
+}
+.oscura .pie { color: #a9b3cc; }
+
+/* Portada */
+.portada .kicker { font-size: 20px; letter-spacing: 5px; }
+.portada h1 { font-size: 92px; line-height: 1; margin-top: 196px; letter-spacing: -1px; }
+.portada .bajada { margin-top: 34px; font-size: 30px; line-height: 41px; color: #c3cde3; max-width: 1080px; }
+.portada .pie { bottom: 96px; font-size: 23px; color: #c3cde3; }
+.portada .pie b { font-family: Arial, sans-serif; font-size: 24px; color: #f5f4f0; }
+
+/* Grillas */
+.grilla { display: grid; gap: 18px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.fila { display: flex; gap: 26px; align-items: flex-start; }
+.fila > .col { flex: 1 1 0; min-width: 0; }
+
+/* Tarjetas sobre fondo oscuro */
+.tarjeta-osc { background: #1e2d54; border-radius: 14px; padding: 28px 28px 30px; }
+.tarjeta-osc h3 { font-family: Arial, sans-serif; font-size: 27px; line-height: 32px; font-weight: 700; color: #f5f4f0; }
+.tarjeta-osc p { margin-top: 12px; font-size: 22px; line-height: 32px; color: #c3cde3; }
+.tarjeta-osc .num { font-family: Arial, sans-serif; font-size: 40px; font-weight: 700; color: #e3a25e; line-height: 1; margin-bottom: 18px; }
+.resumen .tarjeta-osc { min-height: 208px; }
+.prioridades .tarjeta-osc { min-height: 438px; }
+.prioridades .tarjeta-osc h3 { font-size: 29px; }
+.prioridades .tarjeta-osc p { margin-top: 16px; font-size: 24px; line-height: 34px; }
+
+/* Tarjetas sobre fondo claro */
+.tarjeta { background: #fff; border: 1px solid #e3e1da; border-radius: 14px; padding: 26px 28px 28px; }
+.tarjeta h3 { font-size: 24px; line-height: 30px; font-weight: 700; color: #14213d; }
+.tarjeta p { margin-top: 12px; font-size: 21px; line-height: 30px; color: #47506a; }
+.tarjeta .etiqueta { font-size: 19px; color: #5d6680; }
+.tarjeta .dato { font-family: Arial, sans-serif; font-size: 70px; line-height: 1.05; font-weight: 700; color: #2460b0; margin-top: 12px; letter-spacing: -1px; }
+.tarjeta .dato.alerta { color: #a65e14; font-size: 52px; }
+.tarjeta .dato.mediano { font-size: 52px; }
+.tarjeta .donde { margin-top: 10px; font-size: 20px; line-height: 29px; color: #14213d; }
+.tarjeta.chica { padding: 16px 22px 20px; }
+.tarjeta.chica h3 { font-size: 21px; line-height: 26px; }
+.tarjeta.chica p { margin-top: 4px; font-size: 18px; line-height: 24px; }
+
+.banda { background: #14213d; border-radius: 14px; padding: 26px 30px 28px; margin-top: 36px; }
+.banda h3 { font-size: 22px; font-weight: 700; color: #f5f4f0; }
+.banda p { margin-top: 8px; font-size: 21px; line-height: 30px; color: #c3cde3; }
+
+.notas-metodo { margin-top: 28px; }
+.notas-metodo > div { border-top: 3px solid #2b5da8; padding-top: 14px; }
+.notas-metodo h4 { font-size: 20px; font-weight: 700; }
+.notas-metodo p { margin-top: 6px; font-size: 18px; line-height: 24px; color: #47506a; }
+
+/* Capturas de la herramienta */
+.captura { display: block; width: 100%; border: 1px solid #e3e1da; border-radius: 12px; background: #f3f4f6; }
+.captura-retail { background: #fff; }
+.herramienta .fila { margin-top: 26px; }
+.herramienta .col-texto { flex: 0 0 661px; }
+.herramienta .tarjeta { padding: 20px 26px 22px; }
+.herramienta .tarjeta .dato { font-size: 56px; margin-top: 6px; }
+.herramienta .tarjeta h3 { font-size: 21px; line-height: 28px; }
+.herramienta .tarjeta p { margin-top: 8px; font-size: 19px; line-height: 26px; }
+.ps-fila { display: flex; align-items: center; gap: 0; margin-bottom: 10px; }
+.ps-fila .ps-nombre { flex: 0 0 250px; font-size: 22px; font-weight: 700; }
+.ps-fila img { width: 800px; border: 1px solid #e3e1da; border-radius: 12px; display: block; }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; font-size: 22px; }
+thead th { background: #14213d; color: #fff; font-weight: 700; text-align: left; padding: 9px 13px; font-size: 21px; white-space: nowrap; }
+tbody td { padding: 8px 13px; border-bottom: 1px solid #e3e1da; color: #14213d; vertical-align: middle; }
+tbody tr:nth-child(even) td { background: #eceae4; }
+td.num, th.num { text-align: right; }
+table.compacta { font-size: 20px; }
+table.compacta thead th { font-size: 19px; padding: 7px 12px; }
+table.compacta tbody td { padding: 6px 12px; }
+.alerta { color: #a65e14; font-weight: 700; }
+.subtitulo { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+
+.parrafo { margin-top: 26px; font-size: 21px; line-height: 30px; color: #47506a; }
+.llamados { display: flex; gap: 40px; margin-top: 30px; }
+.llamado { flex: 1 1 0; border-left: 3px solid #2b5da8; padding-left: 19px; font-size: 20px; line-height: 28px; color: #47506a; }
+.llamado.alerta-borde { border-left-color: #a65e14; }
+.llamado b { color: #3a435c; }
+.tarjeta.media .dato { font-size: 52px; }
+.tarjeta.media p { font-size: 19px; line-height: 27px; margin-top: 10px; }
+.tarjeta.media h3 { font-size: 22px; line-height: 28px; margin-top: 4px; }
+.nota-tabla { margin-top: 12px; font-size: 18px; line-height: 25px; color: #5d6680; }
+.llamados.cerca { margin-top: 20px; }

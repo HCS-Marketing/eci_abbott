@@ -1,0 +1,298 @@
+{
+ "pais": "MX",
+ "mes": "2026-11",
+ "base": "http://localhost:3111",
+ "generado": "2026-12-04T21:45:50.749Z",
+ "vistas": {
+  "sos_p1": {
+   "kpis": [
+    [
+     "SOS PÁG 1 · ABBOTT",
+     "16.47%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#2"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "3212"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "SOS POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "SAMS CLUB",
+    "35.89%",
+    "FARMACIA DEL AHORRO",
+    "29.28%",
+    "FARMACIA SAN PABLO",
+    "18.27%",
+    "MERCADO LIBRE",
+    "13.64%",
+    "AMAZON",
+    "10.13%",
+    "WALMART",
+    "9.97%",
+    "BENAVIDES",
+    "8.93%",
+    "HEB",
+    "5.63%"
+   ]
+  },
+  "sos_total": {
+   "kpis": [
+    [
+     "SOS TOTAL · ABBOTT",
+     "10.54%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#2"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "3212"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "SOS POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "SAMS CLUB",
+    "35.89%",
+    "FARMACIA DEL AHORRO",
+    "16.87%",
+    "FARMACIA SAN PABLO",
+    "15.93%",
+    "BENAVIDES",
+    "13.04%",
+    "MERCADO LIBRE",
+    "7.09%",
+    "AMAZON",
+    "6.81%",
+    "WALMART",
+    "6.74%",
+    "HEB",
+    "4.61%"
+   ]
+  },
+  "search_p1": {
+   "kpis": [
+    [
+     "POS. PÁG 1 · ABBOTT",
+     "33.7%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "85337"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "POS. POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "FARMACIA SAN PABLO",
+    "45.99%",
+    "AMAZON",
+    "43%",
+    "HEB",
+    "42.4%",
+    "MERCADO LIBRE",
+    "42.36%",
+    "FARMACIA DEL AHORRO",
+    "29.8%",
+    "WALMART",
+    "29.77%",
+    "BENAVIDES",
+    "16.68%",
+    "SAMS CLUB",
+    "16.27%"
+   ]
+  },
+  "search_total": {
+   "kpis": [
+    [
+     "POS. TOTAL · ABBOTT",
+     "31.18%"
+    ],
+    [
+     "POSICIÓN EN RETAIL",
+     "#1"
+    ],
+    [
+     "APARICIONES EN PÁG. 1",
+     "85337"
+    ],
+    [
+     "FABRICANTES ANALIZADOS",
+     "50"
+    ]
+   ],
+   "retail": [
+    "POS. POR RETAIL · ABBOTT",
+    "Presencia en cada retail",
+    "HEB",
+    "42.4%",
+    "FARMACIA SAN PABLO",
+    "37.6%",
+    "AMAZON",
+    "36.9%",
+    "MERCADO LIBRE",
+    "36.18%",
+    "FARMACIA DEL AHORRO",
+    "29.8%",
+    "WALMART",
+    "25.65%",
+    "BENAVIDES",
+    "16.68%",
+    "SAMS CLUB",
+    "13.49%"
+   ]
+  },
+  "ps_amazon": {
+   "canal": "AMAZON",
+   "fecha": "2026-11-30",
+   "kpis": [
+    [
+     "PRODUCTOS",
+     "75",
+     "universo filtrado"
+    ],
+    [
+     "VALORACION PROMEDIO",
+     "4.11",
+     "escala 0-5"
+    ],
+    [
+     "REVIEWS ACUMULADAS",
+     "22,106",
+     "personas que puntuaron"
+    ],
+    [
+     "TOP SCORE",
+     "60.15",
+     "mejor producto"
+    ]
+   ]
+  },
+  "ps_farmacias_guadalajara": {
+   "canal": "FARMACIAS GUADALAJARA",
+   "fecha": "2026-11-30",
+   "kpis": [
+    [
+     "PRODUCTOS",
+     "67",
+     "universo filtrado"
+    ],
+    [
+     "VALORACION PROMEDIO",
+     "0.00",
+     "escala 0-5"
+    ],
+    [
+     "REVIEWS ACUMULADAS",
+     "0",
+     "personas que puntuaron"
+    ],
+    [
+     "TOP SCORE",
+     "55.45",
+     "mejor producto"
+    ]
+   ]
+  },
+  "ps_heb": {
+   "canal": "HEB",
+   "fecha": "2026-11-30",
+   "kpis": [
+    [
+     "PRODUCTOS",
+     "53",
+     "universo filtrado"
+    ],
+    [
+     "VALORACION PROMEDIO",
+     "0.00",
+     "escala 0-5"
+    ],
+    [
+     "REVIEWS ACUMULADAS",
+     "0",
+     "personas que puntuaron"
+    ],
+    [
+     "TOP SCORE",
+     "58.73",
+     "mejor producto"
+    ]
+   ]
+  },
+  "ps_sams_club": {
+   "canal": "SAMS CLUB",
+   "fecha": "2026-11-30",
+   "kpis": [
+    [
+     "PRODUCTOS",
+     "16",
+     "universo filtrado"
+    ],
+    [
+     "VALORACION PROMEDIO",
+     "2.76",
+     "escala 0-5"
+    ],
+    [
+     "REVIEWS ACUMULADAS",
+     "18",
+     "personas que puntuaron"
+    ],
+    [
+     "TOP SCORE",
+     "60.60",
+     "mejor producto"
+    ]
+   ]
+  },
+  "ps_walmart": {
+   "canal": "WALMART",
+   "fecha": "2026-11-30",
+   "kpis": [
+    [
+     "PRODUCTOS",
+     "33",
+     "universo filtrado"
+    ],
+    [
+     "VALORACION PROMEDIO",
+     "3.92",
+     "escala 0-5"
+    ],
+    [
+     "REVIEWS ACUMULADAS",
+     "346",
+     "personas que puntuaron"
+    ],
+    [
+     "TOP SCORE",
+     "62.82",
+     "mejor producto"
+    ]
+   ]
+  }
+ }
+}
