@@ -28,8 +28,26 @@ module.exports = function estandar({ d, h, a, cfg, per }) {
   })
 
   // ── Dos vistas ──
-  const dosVistas = ({ categoriaEjemplo = cats[0], nota }) => {
-    const hp = a.herr("sos", "p1"), c = a.cat(categoriaEjemplo)
+  const reglasDe = c => cfg.categorias[c].marcas
+  const esDeAbbott = (c, marca) => reglasDe(c).find(r => r.marca === marca)?.dueno === ABBOTT
+  /** "Nepro / Pulmocare / Prosure / Alitraq" → "Nepro y otras" (línea de varias marcas). */
+  const marcaCorta = n => { const p = n.split(" / "); return p.length > 2 ? `${p[0]} y otras` : n }
+  /** Categoría donde Abbott tiene más estante, entre las que tienen algún competidor relevado. */
+  const mejorCategoria = () => cats
+    .filter(c => d.categorias.actual[c].abbott && d.categorias.actual[c].duenos.length > 1)
+    .sort((x, y) => d.categorias.actual[y].abbott.share - d.categorias.actual[x].abbott.share)[0] || cats[0]
+
+  // La tarjeta de categoría muestra la mejor categoría de Abbott; la banda, qué pasó contra el mes anterior.
+  const dosVistas = ({ categoria = mejorCategoria(), nota } = {}) => {
+    const hp = a.herr("sos", "p1"), hpA = a.herr("sos", "p1", "anterior")
+    const ht = a.herr("sos", "total"), htA = a.herr("sos", "total", "anterior")
+    const c = a.cat(categoria), cA = a.cat(categoria, "anterior")
+    const propias = c.marcas.filter(x => esDeAbbott(categoria, x.nombre)).map(x => marcaCorta(x.nombre))
+    const rivales = c.marcas.filter(x => !esDeAbbott(categoria, x.nombre)).slice(0, 3).map(x => marcaCorta(x.nombre))
+    const paso = (ant, act) => (ant == null ? h.p1(act) : `${h.flecha(ant, act)} (${h.dif(act, ant)} pp)`)
+    const sentido = (ant, act) => Math.sign(h.difNum(act, ant) ?? 0)
+    const verbo = v => (v > 0 ? "sube" : v < 0 ? "baja" : "se mantiene")
+    const sP = sentido(hpA.abbott?.share, hp.abbott.share), sC = sentido(cA?.abbott?.share, c.abbott.share)
     return h.lamina({
       kicker: "Cómo leer el reporte", titulo: "Dos vistas que miden cosas distintas", pie,
       cuerpo: h.grilla(2, [
@@ -40,32 +58,56 @@ module.exports = function estandar({ d, h, a, cfg, per }) {
           texto: `Todos los listados de página 1 en los ${retailers.length} retailers, de todos los fabricantes (${hp.fabricantes_analizados} en ${m.nombre}), sin marcas propias. Sirve para seguir la tendencia general.`,
         }),
         h.tarjeta({
-          etiqueta: `Vista categoría · ejemplo: ${c.nombre.toLowerCase()}`,
+          etiqueta: `Vista categoría · ${c.nombre.toLowerCase()}`,
           dato: h.p1(c.abbott.share),
           titulo: "Abbott contra sus competidores directos",
-          texto: `Cada categoría se mide solo contra las marcas con las que compite (${c.marcas.slice(0, 4).map(x => x.nombre).join(", ")}…). Sirve para decidir dónde actuar.`,
+          texto: `Es la categoría donde Abbott tiene más estante: ${propias.join(", ")} contra ${rivales.join(", ")}. Cada categoría se mide solo contra las marcas con las que compite.`,
         }),
       ]) + h.banda({
-        titulo: "Por qué no coinciden",
-        texto: nota || "La vista plataforma mezcla categorías de tamaños muy distintos y productos donde Abbott no compite. La vista categoría usa bases más chicas y comparables. Las dos salen de los mismos datos del dashboard.",
+        titulo: sP === sC
+          ? `Frente a ${ma.nombre}, Abbott ${verbo(sP)} en las dos vistas`
+          : `Frente a ${ma.nombre}, Abbott ${verbo(sP)} en la plataforma y ${verbo(sC)} en ${c.nombre.toLowerCase()}`,
+        texto: `Estante, página 1: ${paso(hpA.abbott?.share, hp.abbott.share)}. Estante, todas las páginas: ${paso(htA.abbott?.share, ht.abbott.share)}. ${c.nombre}: ${paso(cA?.abbott?.share, c.abbott.share)}.${nota ? ` ${nota}` : ""}`,
       }),
     })
   }
 
-  // ── Alcance y metodología ──
-  const metodologia = ({ notas }) => {
-    const s = a.sql("sos"), b = a.sql("search")
+  // ── Marcas por categoría: Abbott y sus competidores mejor ubicados, estante contra búsqueda ──
+  // Cantidades (no porcentajes): listados del estante y resultados de búsqueda, todas las páginas.
+  const conSigno = v => (v == null ? "—" : `${v > 0 ? "+" : v < 0 ? h.MENOS : ""}${h.miles(Math.abs(v))}`)
+  const filasMarcas = (c, competidores = 2) => {
+    if (!d.marcas_busqueda) throw new Error("Faltan los datos de búsqueda por marca. Correr 1-datos.cjs con --solo-marcas.")
+    const x = d.categorias.actual[c], bus = d.marcas_busqueda.actual[c] || []
+    const elegidas = [
+      ...x.marcas.filter(mm => esDeAbbott(c, mm.nombre)),
+      ...x.marcas.filter(mm => !esDeAbbott(c, mm.nombre)).slice(0, competidores),
+    ].sort((p, q) => p.puesto - q.puesto)
+    return elegidas.map(mm => {
+      const b = bus.find(z => z.nombre === mm.nombre)
+      const nb = b && b.n > 0 ? b.n : null
+      return { nombre: mm.nombre, propia: esDeAbbott(c, mm.nombre), estante: mm.n, puestoE: mm.puesto, busqueda: nb, puestoB: nb == null ? null : b.puesto, dif: nb == null ? null : nb - mm.n }
+    })
+  }
+  const tablaMarcas = lista => {
+    const cuerpo = lista.map(c => {
+      const filas = filasMarcas(c)
+      return filas.map((f, i) => `<tr class="${i === filas.length - 1 ? "cierre" : ""}">` +
+        (i === 0 ? `<td class="cat" rowspan="${filas.length}">${d.categorias.actual[c].nombre}</td>` : "") +
+        `<td class="marca ${f.propia ? "propia" : ""}">${marcaCorta(f.nombre)}</td><td class="num">${h.miles(f.estante)}</td><td class="num puesto">#${f.puestoE}</td>` +
+        `<td class="num">${f.busqueda == null ? "—" : h.miles(f.busqueda)}</td><td class="num puesto">${f.puestoB == null ? "—" : `#${f.puestoB}`}</td>` +
+        `<td class="num ${f.dif != null && f.dif < 0 ? "alerta" : ""}">${conSigno(f.dif)}</td></tr>`).join("")
+    }).join("")
+    return `<table class="marcas"><colgroup><col style="width:20%"><col style="width:24%"><col style="width:12%"><col style="width:6%"><col style="width:15%"><col style="width:6%"><col style="width:17%"></colgroup>` +
+      `<thead><tr><th>Categoría</th><th>Marca</th><th class="num">Estante</th><th class="num">#</th><th class="num">Búsqueda</th><th class="num">#</th><th class="num">Dif.</th></tr></thead><tbody>${cuerpo}</tbody></table>`
+  }
+  const marcas = ({ titulo = "Las marcas de Abbott frente a sus competidores", notas } = {}) => {
+    const mitad = Math.ceil(cats.length / 2)
+    const sinBusqueda = cats.flatMap(c => filasMarcas(c)).filter(f => f.busqueda == null).map(f => f.nombre)
     return h.lamina({
-      kicker: "Alcance y metodología", titulo: "Qué se midió y cómo", pie,
-      cuerpo: h.grilla(3, [
-        h.tarjeta({ clase: "chica", titulo: "Período", texto: `${Number(m.desde.slice(8))} al ${Number(m.hasta.slice(8))} de ${m.nombre} de ${m.anio}, relevamiento diario. Se compara con ${ma.nombre} completo, recalculado hoy con el mismo método.` }),
-        h.tarjeta({ clase: "chica", titulo: `${retailers.length} retailers`, texto: `${retailers.join(", ")}.` }),
-        h.tarjeta({ clase: "chica", titulo: "Volumen", texto: `Estante: ${h.miles(s.listados)} listados (${h.miles(s.listados_p1)} en página 1). Búsqueda: ${h.miles(b.listados)} resultados (${h.miles(b.listados_p1)} en página 1).` }),
-      ]) + h.grilla(3, [
-        `<div><h4>Participación</h4><p>Listados de Abbott sobre el total de listados con fabricante identificado. Las marcas propias de los retailers quedan afuera, igual que en la herramienta.</p></div>`,
-        `<div><h4>Página 1 y total</h4><p>Página 1 es lo que ve el comprador sin avanzar. Total incluye todas las páginas relevadas. El puesto de la herramienta siempre se ordena por página 1.</p></div>`,
-        `<div><h4>Categorías</h4><p>Se arman por marca (ej. Similac, NAN, Enfamil en fórmula infantil). En búsqueda se separan términos genéricos de términos con marca.</p></div>`,
-      ], "notas-metodo") + (notas && notas.length ? h.llamados(notas.map(t => ({ texto: t, alerta: true }))) : ""),
+      kicker: "Alcance · marcas por categoría", titulo, pie,
+      cuerpo: h.fila([tablaMarcas(cats.slice(0, mitad)), tablaMarcas(cats.slice(mitad))]) +
+        `<p class="nota-tabla">Cantidades de ${m.nombre}, no porcentajes: listados del estante y resultados de búsqueda en todas las páginas, en los ${retailers.length} retailers. En azul, las marcas de Abbott. # es el puesto entre las marcas de la categoría. Dif. es búsqueda menos estante.${sinBusqueda.length ? ` ${sinBusqueda.join(", ")} no ${sinBusqueda.length > 1 ? "tienen" : "tiene"} resultados de búsqueda relevados en ${m.nombre}.` : ""}</p>` +
+        (notas && notas.length ? h.llamados(notas.map(t => ({ texto: t, alerta: true }))).replace('class="llamados"', 'class="llamados cerca"') : ""),
     })
   }
 
@@ -88,24 +130,37 @@ module.exports = function estandar({ d, h, a, cfg, per }) {
   }
 
   // ── Estante por categoría ──
-  const tablaEstante = ({ titulo, llamados, fuente = d.categorias, kicker = "Vista categoría · estante" }) => {
+  // retailAparte: clave de un retailer (ej. "MERCADO LIBRE") para sumar su porcentaje del mes y del anterior.
+  const tablaEstante = ({ titulo, llamados, kicker = "Vista categoría · estante", retailAparte, nombreAparte, nota, compacta = false, cerca = false }) => {
+    const enRetail = (x, retail) => {
+      const r = x?.por_retail.find(o => o.retail === retail)
+      return r && r.listados > 0 ? (r.abbott?.share ?? 0) : null
+    }
     const filas = cats.map(c => {
-      const x = fuente.actual[c], y = fuente.anterior[c]
+      const x = d.categorias.actual[c], y = d.categorias.anterior[c]
       const rival = x.duenos.find(o => o.nombre !== ABBOTT)
-      const baja = h.difNum(x.abbott.share, y?.abbott?.share) < -1
-      return [
-        x.nombre, h.miles(x.listados), h.p1(y?.abbott?.share), { t: h.p1(x.abbott.share), fuerte: true },
-        { t: h.dif(x.abbott.share, y?.abbott?.share), alerta: baja }, h.p1(x.abbott.share_p1), `#${x.abbott.puesto}`,
+      const fila = [
+        x.nombre, { t: h.p1(x.abbott.share), fuerte: true },
+        { t: h.dif(x.abbott.share, y?.abbott?.share), alerta: h.difNum(x.abbott.share, y?.abbott?.share) < -1 },
+        h.p1(x.abbott.share_p1),
         rival ? `${rival.nombre} ${h.p1(rival.share)}` : "Sin competidor relevado",
       ]
+      if (retailAparte) {
+        const ra = enRetail(x, retailAparte), rb = enRetail(y, retailAparte)
+        fila.push(h.p1(rb), { t: h.p1(ra), fuerte: true }, { t: h.dif(ra, rb), alerta: h.difNum(ra, rb) < -1 })
+      }
+      return fila
     })
+    const aparte = nombreAparte || nombreRetail(retailAparte)
+    const cajaLlamados = h.llamados(llamados)
     return h.lamina({
       kicker, titulo, pie,
       cuerpo: h.tabla({
-        columnas: ["Categoría", { t: "Listados", num: true }, { t: `Abbott ${ma.abrev}`, num: true }, { t: `Abbott ${m.abrev}`, num: true },
-          { t: "Dif. pp", num: true }, { t: "Pág. 1", num: true }, { t: "Puesto", num: true }, "Principal competidor"],
+        compacta,
+        columnas: ["Categoría", { t: "Total", num: true }, { t: "Dif. pp", num: true }, { t: "Pág. 1", num: true }, "Principal competidor",
+          ...(retailAparte ? [{ t: `${aparte} ${ma.abrev}`, num: true }, { t: `${aparte} ${m.abrev}`, num: true }, { t: "Dif. pp", num: true }] : [])],
         filas,
-      }) + h.llamados(llamados),
+      }) + (nota ? `<p class="nota-tabla">${nota}</p>` : "") + (cerca ? cajaLlamados.replace('class="llamados"', 'class="llamados cerca"') : cajaLlamados),
     })
   }
 
@@ -149,5 +204,5 @@ module.exports = function estandar({ d, h, a, cfg, per }) {
   const genericas = cats.filter(c => d.busquedas.actual?.[c]?.genericos?.listados_p1 > 0)
   const lideraBusqueda = genericas.filter(c => d.busquedas.actual[c].genericos.abbott?.puesto === 1).length
 
-  return { palabra, lideraEstante, genericas, lideraBusqueda, pie, Mes, MesAnt, MesSig, cats, retailers, portada, resumen, dosVistas, metodologia, herramienta, tablaEstante, tablaBusqueda, prioridades }
+  return { palabra, lideraEstante, genericas, lideraBusqueda, pie, Mes, MesAnt, MesSig, cats, retailers, portada, resumen, dosVistas, marcas, mejorCategoria, herramienta, tablaEstante, tablaBusqueda, prioridades }
 }

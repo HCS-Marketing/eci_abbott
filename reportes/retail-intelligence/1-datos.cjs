@@ -2,6 +2,10 @@
 // Paso 1 · Extrae los datos del reporte Retail Intelligence para un país y un mes.
 //
 //   node reportes/retail-intelligence/1-datos.cjs <CO|MX|PE> <AAAA-MM>
+//   node reportes/retail-intelligence/1-datos.cjs <CO|MX|PE> <AAAA-MM> --solo-marcas
+//
+// Con --solo-marcas no recalcula nada: solo agrega "marcas_busqueda" al JSON que ya existe
+// (sirve para sumar ese dato a un mes ya extraído sin mover el resto de los números).
 //
 // Lee de dos lugares y deja todo en datos/<PAIS>_<AAAA-MM>.json:
 //   · la base ECI (eci.sos y eci.search), solo lectura, para el mes pedido y el anterior;
@@ -201,6 +205,32 @@ function vistaBusquedas(filasSearch) {
   return out
 }
 
+// ── Búsqueda por marca (todas las páginas y términos), para comparar contra el estante ──
+async function marcasBusqueda(db, mes) {
+  const filas = (await db.query(
+    `SELECT UPPER(TRIM(marca)) AS marca, COUNT(*)::int AS n, COUNT(*) FILTER (WHERE pagina = 1)::int AS p1
+     FROM eci.search
+     WHERE TRIM(pais) = $1 AND fecha >= $2 AND fecha < $3 AND marca IS NOT NULL AND TRIM(marca) <> ''
+     GROUP BY 1`,
+    [pais, mes.desde, mes.finExclusivo]
+  )).rows
+  const out = {}
+  for (const [clave, cat] of Object.entries(cfg.categorias)) {
+    const porMarca = new Map(cat.marcas.map(r => [r.marca, { nombre: r.marca, dueno: r.dueno, n: 0, p1: 0 }]))
+    for (const f of filas) {
+      // Misma asignación que el estante: la primera regla que coincide, en el orden de config.
+      const hit = categoriaDe(f.marca)
+      if (!hit || hit.clave !== clave) continue
+      const a = porMarca.get(hit.regla.marca)
+      a.n += f.n; a.p1 += f.p1
+    }
+    const lista = [...porMarca.values()].sort((a, b) => b.n - a.n || a.nombre.localeCompare(b.nombre))
+    lista.forEach((m, i) => { m.puesto = m.n > 0 ? i + 1 : null })
+    out[clave] = lista
+  }
+  return out
+}
+
 // ── API del dashboard (lo que muestra la herramienta) ────────────────────
 async function pedirHerramienta(ruta, params) {
   const url = `${process.env.REPORTE_BASE_URL}${ruta}?${new URLSearchParams(params)}`
@@ -302,11 +332,28 @@ async function perfectStore(mes) {
   await db.query("SET default_transaction_read_only = on")
   await db.query("SET statement_timeout = '300s'")
 
+  const dir = path.join(__dirname, "datos")
+  const archivo = path.join(dir, `${pais}_${per.actual.clave}.json`)
+  if (process.argv.includes("--solo-marcas")) {
+    if (!fs.existsSync(archivo)) throw new Error(`No existe ${path.relative(RAIZ, archivo)}. Correr primero sin --solo-marcas.`)
+    const previo = JSON.parse(fs.readFileSync(archivo, "utf8"))
+    previo.marcas_busqueda = {}
+    for (const [clave, mes] of Object.entries(MESES)) {
+      console.error(`· ${cfg.nombre} ${mes.clave}: búsqueda por marca (eci.search)…`)
+      previo.marcas_busqueda[clave] = await marcasBusqueda(db, mes)
+    }
+    previo.marcas_busqueda_generado = new Date().toISOString()
+    await db.end()
+    fs.writeFileSync(archivo, JSON.stringify(previo, null, 1))
+    console.error(`✓ ${path.relative(RAIZ, archivo)} (solo marcas_busqueda)`)
+    return
+  }
+
   const salida = {
     pais, pais_nombre: cfg.nombre,
     generado: new Date().toISOString(),
     periodo: { actual: per.actual, anterior: per.anterior, siguiente: per.siguiente },
-    cobertura: {}, plataforma_sql: {}, herramienta: {}, categorias: {}, busquedas: {},
+    cobertura: {}, plataforma_sql: {}, herramienta: {}, categorias: {}, busquedas: {}, marcas_busqueda: {},
   }
   const crudo = {}
 
@@ -361,6 +408,8 @@ async function perfectStore(mes) {
       salida.comparable.categorias[clave] = vistaCategorias(sos.filter(f => !fuera.has(f.retail)))
     }
     salida.busquedas[clave] = vistaBusquedas(searchSinLocal)
+    console.error(`· ${cfg.nombre} ${mes.clave}: búsqueda por marca (eci.search)…`)
+    salida.marcas_busqueda[clave] = await marcasBusqueda(db, mes)
 
     if (process.env.REPORTE_BASE_URL) {
       console.error(`· ${cfg.nombre} ${mes.clave}: herramienta (${process.env.REPORTE_BASE_URL})…`)
@@ -433,9 +482,7 @@ async function perfectStore(mes) {
   }
   await db.end()
 
-  const dir = path.join(__dirname, "datos")
   fs.mkdirSync(dir, { recursive: true })
-  const archivo = path.join(dir, `${pais}_${per.actual.clave}.json`)
   fs.writeFileSync(archivo, JSON.stringify(salida, null, 1))
   console.error(`✓ ${path.relative(RAIZ, archivo)}`)
 })().catch(e => { console.error("✗", e.message); process.exit(1) })

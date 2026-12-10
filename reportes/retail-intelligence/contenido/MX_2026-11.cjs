@@ -1,14 +1,14 @@
 // México · noviembre 2026 · la lectura del mes.
 // Los números salen de datos/MX_2026-11.json (d) a través de los helpers (h, a); acá solo va el texto.
-// En México la cobertura del relevamiento cambió mucho entre octubre y noviembre: la vista plataforma
-// del estante no se compara contra octubre y las categorías se comparan sin Mercado Libre (d.comparable).
+// En México la cobertura del relevamiento cambió entre octubre y noviembre (se quitaron categorías que no
+// correspondían). La tabla de estante compara con todos los retailers.
 
 const estandar = require("../lib/estandar.cjs")
 
 module.exports = ctx => {
   const { d, h, a, cfg } = ctx
   const e = estandar(ctx)
-  const { p1, p2, n1, miles, dif } = h
+  const { p1, n1, miles, dif } = h
   const A = "Abbott"
   const sinSigno = s => s.replace(h.MENOS, "").replace("+", "")
   const lista = xs => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}`)
@@ -29,14 +29,12 @@ module.exports = ctx => {
 
   // Categorías comparables (sin Mercado Libre)
   const cN = d.comparable.categorias.actual, cA = d.comparable.categorias.anterior
-  const sinMarca = (c, marca) => { const m = c.marcas.find(x => x.nombre === marca) || { n: 0, p1: 0 }; return { share: c.abbott.n * 100 / (c.listados - m.n), share_p1: c.abbott.p1 * 100 / (c.listados_p1 - m.p1) } }
   const nanN = cN.formula.marcas.find(x => x.nombre === "NAN"), nanA = cA.formula.marcas.find(x => x.nombre === "NAN")
-  const fSin = sinMarca(cN.formula, "NAN"), fSinA = sinMarca(cA.formula, "NAN")
-  const nestlePed = cN.pediatrica.duenos.find(x => x.nombre === "Nestlé"), nestlePedA = cA.pediatrica.duenos.find(x => x.nombre === "Nestlé")
 
   // Categorías con todos los retailers (foto de noviembre)
   const f = a.cat("formula"), adu = a.cat("adulto"), ped = a.cat("pediatrica"), dia = a.cat("diabetes"), cli = a.cat("clinica"), reh = a.cat("rehidratacion")
   const boost = a.dueno("adulto", "Nestlé"), nido = a.dueno("pediatrica", "Nestlé")
+  const fA = a.cat("formula", "anterior"), pedA = a.cat("pediatrica", "anterior"), nidoA = a.dueno("pediatrica", "Nestlé", "anterior")
   const abbottEn = (c, r) => a.retailCat(c, r)?.abbott?.share ?? 0
   const liderEn = (c, r) => a.retailCat(c, r)?.duenos[0]
   const retailersDonde = (c, cond) => a.cat(c).por_retail.filter(cond).map(r => r.nombre)
@@ -65,22 +63,22 @@ module.exports = ctx => {
       items: [
         { titulo: `Estante: #${sp.abbott.puesto} con ${p1(sp.abbott.share)} de la página 1`,
           texto: `${sp.top[0].nombre} es primero con ${p1(sp.top[0].share)}. Los mejores retailers de Abbott son ${sp.por_retail[0].nombre} (${p1(sp.por_retail[0].share)}) y ${sp.por_retail[1].nombre} (${p1(sp.por_retail[1].share)}).` },
-        { titulo: "Octubre no es comparable en el estante",
-          texto: `Cambió lo relevado: F. del Ahorro pasó de ${miles(fda.filas_anterior)} a ${miles(fda.filas_actual)} filas y Mercado Libre de ${miles(ml.filas_anterior)} a ${miles(ml.filas_actual)}. El mes se compara por categoría y sin Mercado Libre.` },
+        { titulo: "Nutrición: primero en las cuatro categorías",
+          texto: `Adulto ${p1(adu.abbott.share)}, pediátrica ${p1(ped.abbott.share)}, diabetes ${p1(dia.abbott.share)} y clínica ${p1(cli.abbott.share)}. Nestlé es segundo en adulto (${p1(boost.share)}) y en pediátrica (${p1(nido.share)}).` },
         { titulo: `Fórmula infantil: Abbott pasa a #${cN.formula.abbott.puesto}`,
-          texto: `Similac baja de ${n1(cA.formula.abbott.share)} a ${p1(cN.formula.abbott.share)}. NAN se releva más desde el ${Number(alertaNan.salto.dia.slice(8))} de octubre (${n1(nanA.share)} → ${p1(nanN.share)}). Sin NAN, Similac pasa de ${n1(fSinA.share)} a ${p1(fSin.share)}.` },
+          texto: `Sin contar Mercado Libre, Similac baja de ${n1(cA.formula.abbott.share)} a ${p1(cN.formula.abbott.share)}. NAN se releva más desde el ${Number(alertaNan.salto.dia.slice(8))} de octubre (${n1(nanA.share)} → ${p1(nanN.share)}).` },
         { titulo: "Búsqueda: primero y en alza",
           texto: `Abbott sube de ${n1(bpA.abbott.share)} a ${p1(bp.abbott.share)} de la página 1 y gana ${e.palabra(e.lideraBusqueda)} de ${e.palabra(e.genericas.length)} búsquedas genéricas. La excepción es rehidratación: ${g("rehidratacion").top[0].nombre} ${p1(g("rehidratacion").top[0].share_p1)}, Abbott ${p1(g("rehidratacion").abbott.share_p1)}.` },
       ],
     }),
 
-    e.dosVistas({ categoriaEjemplo: "formula" }),
+    e.dosVistas({ nota: "La suba de la vista plataforma responde a la quita de categorías que se relevaban y no correspondían a Abbott." }),
 
-    e.metodologia({
+    e.marcas({
       notas: [
-        `<b>Cambió la cobertura del estante.</b> F. del Ahorro bajó a un décimo de las filas de octubre, Amazon a la mitad y Mercado Libre se multiplicó por ${n1(ml.filas_actual / ml.filas_anterior)}. Por eso la vista plataforma no se compara con octubre.`,
-        `<b>Categorías sin Mercado Libre.</b> Hasta octubre, Mercado Libre traía casi solo productos Abbott. La comparación mensual por categoría lo excluye. NAN se releva más desde el ${Number(alertaNan.salto.dia.slice(8))} de octubre.`,
-        `<b>Abbott 1P y 3P.</b> En Amazon y Mercado Libre la herramienta separa los vendedores terceros. Sumados, Abbott tiene ${p1(unificado)} de la página 1 (${p2(sp.abbott.share)} + ${p2(sp.abbott_3p)}).`,
+        `<b>Cambió lo relevado.</b> Se quitaron categorías que no correspondían: F. del Ahorro bajó a un décimo de las filas de octubre y Amazon a la mitad.`,
+        `<b>Mercado Libre.</b> Hasta octubre traía casi solo productos Abbott; en noviembre tiene ${n1(ml.filas_actual / ml.filas_anterior)} veces más filas. Eso pesa en la comparación por categoría.`,
+        `<b>Abbott 1P y 3P.</b> La herramienta separa los vendedores terceros de Amazon y Mercado Libre. Sumados, Abbott tiene ${p1(unificado)} de la página 1.`,
       ],
     }),
 
@@ -102,25 +100,14 @@ module.exports = ctx => {
       ],
     }),
 
-    h.lamina({
-      kicker: "Vista categoría · estante", pie: e.pie,
+    e.tablaEstante({
       titulo: `Abbott lidera ${e.palabra(e.lideraEstante())} de ${e.palabra(e.cats.length)} categorías; fórmula es la excepción`,
-      cuerpo: h.tabla({
-        compacta: true,
-        columnas: ["Categoría", { t: "Listados", num: true }, { t: "Abbott nov", num: true }, { t: "Pág. 1", num: true }, { t: "Puesto", num: true },
-          "Principal competidor", { t: "Sin ML oct", num: true }, { t: "Sin ML nov", num: true }, { t: "Dif. pp", num: true }],
-        filas: e.cats.map(c => {
-          const x = a.cat(c), rival = x.duenos.find(o => o.nombre !== A)
-          return [x.nombre, miles(x.listados), { t: p1(x.abbott.share), fuerte: true }, p1(x.abbott.share_p1), `#${x.abbott.puesto}`,
-            `${rival.nombre} ${p1(rival.share)}`, p1(cA[c].abbott.share), p1(cN[c].abbott.share),
-            { t: dif(cN[c].abbott.share, cA[c].abbott.share), alerta: h.difNum(cN[c].abbott.share, cA[c].abbott.share) < -1 }]
-        }),
-      }) + `<p class="nota-tabla">Las tres últimas columnas comparan octubre y noviembre sin Mercado Libre. Las demás muestran noviembre con todos los retailers.</p>` +
-      h.llamados([
-        { alerta: true, texto: `<b>Fórmula infantil.</b> Sin Mercado Libre, Similac baja de ${n1(cA.formula.abbott.share)} a ${p1(cN.formula.abbott.share)}. Unos ${sinSigno(dif(fSin.share, fSinA.share))} pp son baja propia; el resto es NAN, que se releva más.` },
-        { texto: `<b>Pediátrica.</b> PediaSure cede ${sinSigno(dif(cN.pediatrica.abbott.share, cA.pediatrica.abbott.share))} pp y Nido Kinder sube de ${n1(nestlePedA.share)} a ${p1(nestlePed.share)}. En página 1 PediaSure mejora: ${n1(cA.pediatrica.abbott.share_p1)} → ${p1(cN.pediatrica.abbott.share_p1)}.` },
+      compacta: true, cerca: true,
+      llamados: [
+        { alerta: true, texto: `<b>Fórmula infantil.</b> Similac pasa de ${n1(fA.abbott.share)} a ${p1(f.abbott.share)}. Pesan Mercado Libre, que en octubre traía casi solo Abbott, y NAN, que se releva más.` },
+        { texto: `<b>Pediátrica.</b> PediaSure cede ${sinSigno(dif(ped.abbott.share, pedA.abbott.share))} pp y Nido Kinder sube de ${n1(nidoA.share)} a ${p1(nido.share)}. En página 1 PediaSure mejora: ${n1(pedA.abbott.share_p1)} → ${p1(ped.abbott.share_p1)}.` },
         { texto: `<b>Rehidratación.</b> Base muy chica: ${miles(reh.listados)} listados, casi todos de Amazon. Pedialyte se releva menos desde el ${Number(alertaPed.salto.dia.slice(8))} de octubre; no leer tendencia.` },
-      ]).replace('class="llamados"', 'class="llamados cerca"'),
+      ],
     }),
 
     h.lamina({

@@ -6614,5 +6614,358 @@
    "dias_sin_datos": 32,
    "texto": "NAN (Fórmula infantil): 16 → 1546 listados; salto el 2026-11-10 (0 → 70 por día, 2 retailers)"
   }
- ]
+ ],
+ "marcas_busqueda": {
+  "actual": {
+   "formula": [
+    {
+     "nombre": "Similac",
+     "dueno": "Abbott",
+     "n": 5547,
+     "p1": 2086,
+     "puesto": 1
+    },
+    {
+     "nombre": "Enfamil",
+     "dueno": "Reckitt",
+     "n": 4531,
+     "p1": 1272,
+     "puesto": 2
+    },
+    {
+     "nombre": "Alula",
+     "dueno": "Sanulac",
+     "n": 3487,
+     "p1": 316,
+     "puesto": 3
+    },
+    {
+     "nombre": "Babylac",
+     "dueno": "InRetail",
+     "n": 1950,
+     "p1": 240,
+     "puesto": 4
+    },
+    {
+     "nombre": "Blemil",
+     "dueno": "Ordesa",
+     "n": 1833,
+     "p1": 252,
+     "puesto": 5
+    },
+    {
+     "nombre": "Nutribén",
+     "dueno": "Alter",
+     "n": 780,
+     "p1": 60,
+     "puesto": 6
+    },
+    {
+     "nombre": "NAN",
+     "dueno": "Nestlé",
+     "n": 0,
+     "p1": 0,
+     "puesto": null
+    }
+   ],
+   "adulto": [
+    {
+     "nombre": "Vital Vitaminado / Geriaplus",
+     "dueno": "InRetail",
+     "n": 6760,
+     "p1": 566,
+     "puesto": 1
+    },
+    {
+     "nombre": "Ensure",
+     "dueno": "Abbott",
+     "n": 3987,
+     "p1": 1636,
+     "puesto": 2
+    },
+    {
+     "nombre": "Sustagen",
+     "dueno": "Reckitt",
+     "n": 720,
+     "p1": 0,
+     "puesto": 3
+    },
+    {
+     "nombre": "Enterex",
+     "dueno": "Enterex",
+     "n": 97,
+     "p1": 30,
+     "puesto": 4
+    }
+   ],
+   "pediatrica": [
+    {
+     "nombre": "PediaSure",
+     "dueno": "Abbott",
+     "n": 3702,
+     "p1": 1279,
+     "puesto": 1
+    }
+   ],
+   "diabetes": [
+    {
+     "nombre": "Glucerna",
+     "dueno": "Abbott",
+     "n": 1398,
+     "p1": 623,
+     "puesto": 1
+    },
+    {
+     "nombre": "Diben",
+     "dueno": "Fresenius",
+     "n": 810,
+     "p1": 180,
+     "puesto": 2
+    },
+    {
+     "nombre": "Geriaplus DB",
+     "dueno": "InRetail",
+     "n": 166,
+     "p1": 0,
+     "puesto": 3
+    }
+   ],
+   "clinica": [
+    {
+     "nombre": "Nepro / Pulmocare / Prosure / Alitraq / Osmolite",
+     "dueno": "Abbott",
+     "n": 668,
+     "p1": 28,
+     "puesto": 1
+    },
+    {
+     "nombre": "Fresubin",
+     "dueno": "Fresenius",
+     "n": 660,
+     "p1": 60,
+     "puesto": 2
+    },
+    {
+     "nombre": "Inmunocare",
+     "dueno": "Inmunocare",
+     "n": 226,
+     "p1": 0,
+     "puesto": 3
+    }
+   ],
+   "rehidratacion": [
+    {
+     "nombre": "Pedialyte",
+     "dueno": "Abbott",
+     "n": 1443,
+     "p1": 1339,
+     "puesto": 1
+    },
+    {
+     "nombre": "Electrolight",
+     "dueno": "Electrolight",
+     "n": 1250,
+     "p1": 397,
+     "puesto": 2
+    },
+    {
+     "nombre": "Dilyte",
+     "dueno": "Dilyte",
+     "n": 855,
+     "p1": 270,
+     "puesto": 3
+    },
+    {
+     "nombre": "Electrolife",
+     "dueno": "Electrolife",
+     "n": 707,
+     "p1": 557,
+     "puesto": 4
+    },
+    {
+     "nombre": "Suerox",
+     "dueno": "PiSA",
+     "n": 582,
+     "p1": 152,
+     "puesto": 5
+    }
+   ]
+  },
+  "anterior": {
+   "formula": [
+    {
+     "nombre": "Similac",
+     "dueno": "Abbott",
+     "n": 5535,
+     "p1": 2095,
+     "puesto": 1
+    },
+    {
+     "nombre": "Enfamil",
+     "dueno": "Reckitt",
+     "n": 4724,
+     "p1": 1330,
+     "puesto": 2
+    },
+    {
+     "nombre": "Alula",
+     "dueno": "Sanulac",
+     "n": 3629,
+     "p1": 324,
+     "puesto": 3
+    },
+    {
+     "nombre": "Babylac",
+     "dueno": "InRetail",
+     "n": 2137,
+     "p1": 284,
+     "puesto": 4
+    },
+    {
+     "nombre": "Blemil",
+     "dueno": "Ordesa",
+     "n": 1914,
+     "p1": 269,
+     "puesto": 5
+    },
+    {
+     "nombre": "Nutribén",
+     "dueno": "Alter",
+     "n": 807,
+     "p1": 62,
+     "puesto": 6
+    },
+    {
+     "nombre": "NAN",
+     "dueno": "Nestlé",
+     "n": 40,
+     "p1": 0,
+     "puesto": 7
+    }
+   ],
+   "adulto": [
+    {
+     "nombre": "Vital Vitaminado / Geriaplus",
+     "dueno": "InRetail",
+     "n": 7619,
+     "p1": 592,
+     "puesto": 1
+    },
+    {
+     "nombre": "Ensure",
+     "dueno": "Abbott",
+     "n": 4660,
+     "p1": 2109,
+     "puesto": 2
+    },
+    {
+     "nombre": "Sustagen",
+     "dueno": "Reckitt",
+     "n": 1137,
+     "p1": 19,
+     "puesto": 3
+    },
+    {
+     "nombre": "Enterex",
+     "dueno": "Enterex",
+     "n": 94,
+     "p1": 31,
+     "puesto": 4
+    }
+   ],
+   "pediatrica": [
+    {
+     "nombre": "PediaSure",
+     "dueno": "Abbott",
+     "n": 3875,
+     "p1": 1281,
+     "puesto": 1
+    }
+   ],
+   "diabetes": [
+    {
+     "nombre": "Glucerna",
+     "dueno": "Abbott",
+     "n": 1806,
+     "p1": 924,
+     "puesto": 1
+    },
+    {
+     "nombre": "Diben",
+     "dueno": "Fresenius",
+     "n": 837,
+     "p1": 186,
+     "puesto": 2
+    },
+    {
+     "nombre": "Geriaplus DB",
+     "dueno": "InRetail",
+     "n": 177,
+     "p1": 0,
+     "puesto": 3
+    }
+   ],
+   "clinica": [
+    {
+     "nombre": "Nepro / Pulmocare / Prosure / Alitraq / Osmolite",
+     "dueno": "Abbott",
+     "n": 1111,
+     "p1": 273,
+     "puesto": 1
+    },
+    {
+     "nombre": "Fresubin",
+     "dueno": "Fresenius",
+     "n": 689,
+     "p1": 62,
+     "puesto": 2
+    },
+    {
+     "nombre": "Inmunocare",
+     "dueno": "Inmunocare",
+     "n": 241,
+     "p1": 0,
+     "puesto": 3
+    }
+   ],
+   "rehidratacion": [
+    {
+     "nombre": "Pedialyte",
+     "dueno": "Abbott",
+     "n": 1625,
+     "p1": 1417,
+     "puesto": 1
+    },
+    {
+     "nombre": "Suerox",
+     "dueno": "PiSA",
+     "n": 1306,
+     "p1": 137,
+     "puesto": 2
+    },
+    {
+     "nombre": "Electrolight",
+     "dueno": "Electrolight",
+     "n": 1038,
+     "p1": 351,
+     "puesto": 3
+    },
+    {
+     "nombre": "Dilyte",
+     "dueno": "Dilyte",
+     "n": 855,
+     "p1": 285,
+     "puesto": 4
+    },
+    {
+     "nombre": "Electrolife",
+     "dueno": "Electrolife",
+     "n": 771,
+     "p1": 585,
+     "puesto": 5
+    }
+   ]
+  }
+ },
+ "marcas_busqueda_generado": "2026-12-09T19:35:32.558Z"
 }

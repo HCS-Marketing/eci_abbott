@@ -82,11 +82,6 @@ h1 {
 .banda h3 { font-size: 22px; font-weight: 700; color: #f5f4f0; }
 .banda p { margin-top: 8px; font-size: 21px; line-height: 30px; color: #c3cde3; }
 
-.notas-metodo { margin-top: 28px; }
-.notas-metodo > div { border-top: 3px solid #2b5da8; padding-top: 14px; }
-.notas-metodo h4 { font-size: 20px; font-weight: 700; }
-.notas-metodo p { margin-top: 6px; font-size: 18px; line-height: 24px; color: #47506a; }
-
 /* Capturas de la herramienta */
 .captura { display: block; width: 100%; border: 1px solid #e3e1da; border-radius: 12px; background: #f3f4f6; }
 .captura-retail { background: #fff; }
@@ -122,3 +117,16 @@ table.compacta tbody td { padding: 6px 12px; }
 .tarjeta.media h3 { font-size: 22px; line-height: 28px; margin-top: 4px; }
 .nota-tabla { margin-top: 12px; font-size: 18px; line-height: 25px; color: #5d6680; }
 .llamados.cerca { margin-top: 20px; }
+
+/* Marcas por categoría: estante contra búsqueda (dos tablas lado a lado) */
+table.marcas { font-size: 17px; table-layout: fixed; }
+table.marcas thead th { font-size: 16px; padding: 6px 6px; }
+table.marcas tbody td { padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+table.marcas tbody tr:nth-child(even) td { background: none; }
+table.marcas tbody tr.cierre td, table.marcas td.cat { border-bottom: 2px solid #cfccc2; }
+table.marcas td.cat { font-weight: 700; font-size: 16px; vertical-align: top; white-space: normal; }
+table.marcas th:first-child, table.marcas td.cat { padding-left: 9px; }
+table.marcas th:last-child, table.marcas td:last-child { padding-right: 9px; }
+table.marcas td.marca { white-space: normal; line-height: 21px; }
+table.marcas td.propia { font-weight: 700; color: #2460b0; }
+table.marcas td.puesto { color: #5d6680; padding-left: 0; }

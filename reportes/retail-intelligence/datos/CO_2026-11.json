@@ -9913,5 +9913,344 @@
    "dias_sin_datos": 0,
    "texto": "MAH (Fórmula infantil): 324 → 153 listados; salto el 2026-11-12 (10 → 2 por día, 3 retailers)"
   }
- ]
+ ],
+ "marcas_busqueda": {
+  "actual": {
+   "formula": [
+    {
+     "nombre": "Similac",
+     "dueno": "Abbott",
+     "n": 6705,
+     "p1": 4066,
+     "puesto": 1
+    },
+    {
+     "nombre": "Enfamil",
+     "dueno": "Reckitt",
+     "n": 5266,
+     "p1": 2016,
+     "puesto": 2
+    },
+    {
+     "nombre": "Nestógeno",
+     "dueno": "Nestlé",
+     "n": 3347,
+     "p1": 861,
+     "puesto": 3
+    },
+    {
+     "nombre": "Nutribén",
+     "dueno": "Alter",
+     "n": 2116,
+     "p1": 833,
+     "puesto": 4
+    },
+    {
+     "nombre": "Nutrilon",
+     "dueno": "Nutricia",
+     "n": 1579,
+     "p1": 297,
+     "puesto": 5
+    },
+    {
+     "nombre": "Alula",
+     "dueno": "Sanulac",
+     "n": 1158,
+     "p1": 159,
+     "puesto": 6
+    },
+    {
+     "nombre": "Nutribaby",
+     "dueno": "PiSA",
+     "n": 567,
+     "p1": 6,
+     "puesto": 7
+    },
+    {
+     "nombre": "Alpina Baby",
+     "dueno": "Alpina",
+     "n": 540,
+     "p1": 150,
+     "puesto": 8
+    },
+    {
+     "nombre": "MAH",
+     "dueno": "Maeil",
+     "n": 400,
+     "p1": 42,
+     "puesto": 9
+    },
+    {
+     "nombre": "Blemil",
+     "dueno": "Ordesa",
+     "n": 109,
+     "p1": 9,
+     "puesto": 10
+    },
+    {
+     "nombre": "NAN",
+     "dueno": "Nestlé",
+     "n": 0,
+     "p1": 0,
+     "puesto": null
+    }
+   ],
+   "adulto": [
+    {
+     "nombre": "Ensure",
+     "dueno": "Abbott",
+     "n": 8439,
+     "p1": 5308,
+     "puesto": 1
+    },
+    {
+     "nombre": "Nutren",
+     "dueno": "Nestlé",
+     "n": 180,
+     "p1": 120,
+     "puesto": 2
+    }
+   ],
+   "pediatrica": [
+    {
+     "nombre": "PediaSure",
+     "dueno": "Abbott",
+     "n": 6518,
+     "p1": 3518,
+     "puesto": 1
+    }
+   ],
+   "diabetes": [
+    {
+     "nombre": "Glucerna",
+     "dueno": "Abbott",
+     "n": 4273,
+     "p1": 3192,
+     "puesto": 1
+    },
+    {
+     "nombre": "Diben",
+     "dueno": "Fresenius",
+     "n": 524,
+     "p1": 234,
+     "puesto": 2
+    }
+   ],
+   "clinica": [
+    {
+     "nombre": "Fresubin",
+     "dueno": "Fresenius",
+     "n": 551,
+     "p1": 162,
+     "puesto": 1
+    },
+    {
+     "nombre": "Nepro / Pulmocare / Prosure",
+     "dueno": "Abbott",
+     "n": 240,
+     "p1": 180,
+     "puesto": 2
+    }
+   ],
+   "rehidratacion": [
+    {
+     "nombre": "Electrolit",
+     "dueno": "PiSA",
+     "n": 8379,
+     "p1": 3972,
+     "puesto": 1
+    },
+    {
+     "nombre": "Pedialyte",
+     "dueno": "Abbott",
+     "n": 7730,
+     "p1": 4400,
+     "puesto": 2
+    },
+    {
+     "nombre": "Solhidrex",
+     "dueno": "Genfar",
+     "n": 1338,
+     "p1": 748,
+     "puesto": 3
+    },
+    {
+     "nombre": "Hidraplus",
+     "dueno": "Tecnoquímicas",
+     "n": 1046,
+     "p1": 299,
+     "puesto": 4
+    }
+   ]
+  },
+  "anterior": {
+   "formula": [
+    {
+     "nombre": "Similac",
+     "dueno": "Abbott",
+     "n": 7343,
+     "p1": 4580,
+     "puesto": 1
+    },
+    {
+     "nombre": "Enfamil",
+     "dueno": "Reckitt",
+     "n": 5412,
+     "p1": 2109,
+     "puesto": 2
+    },
+    {
+     "nombre": "Nestógeno",
+     "dueno": "Nestlé",
+     "n": 3735,
+     "p1": 1071,
+     "puesto": 3
+    },
+    {
+     "nombre": "Nutribén",
+     "dueno": "Alter",
+     "n": 2034,
+     "p1": 888,
+     "puesto": 4
+    },
+    {
+     "nombre": "Nutrilon",
+     "dueno": "Nutricia",
+     "n": 1554,
+     "p1": 279,
+     "puesto": 5
+    },
+    {
+     "nombre": "Alula",
+     "dueno": "Sanulac",
+     "n": 1252,
+     "p1": 207,
+     "puesto": 6
+    },
+    {
+     "nombre": "Nutribaby",
+     "dueno": "PiSA",
+     "n": 614,
+     "p1": 41,
+     "puesto": 7
+    },
+    {
+     "nombre": "Alpina Baby",
+     "dueno": "Alpina",
+     "n": 420,
+     "p1": 183,
+     "puesto": 8
+    },
+    {
+     "nombre": "MAH",
+     "dueno": "Maeil",
+     "n": 322,
+     "p1": 44,
+     "puesto": 9
+    },
+    {
+     "nombre": "Blemil",
+     "dueno": "Ordesa",
+     "n": 111,
+     "p1": 20,
+     "puesto": 10
+    },
+    {
+     "nombre": "NAN",
+     "dueno": "Nestlé",
+     "n": 28,
+     "p1": 1,
+     "puesto": 11
+    }
+   ],
+   "adulto": [
+    {
+     "nombre": "Ensure",
+     "dueno": "Abbott",
+     "n": 8726,
+     "p1": 5402,
+     "puesto": 1
+    },
+    {
+     "nombre": "Nutren",
+     "dueno": "Nestlé",
+     "n": 190,
+     "p1": 128,
+     "puesto": 2
+    }
+   ],
+   "pediatrica": [
+    {
+     "nombre": "PediaSure",
+     "dueno": "Abbott",
+     "n": 6386,
+     "p1": 3378,
+     "puesto": 1
+    }
+   ],
+   "diabetes": [
+    {
+     "nombre": "Glucerna",
+     "dueno": "Abbott",
+     "n": 4467,
+     "p1": 3330,
+     "puesto": 1
+    },
+    {
+     "nombre": "Diben",
+     "dueno": "Fresenius",
+     "n": 601,
+     "p1": 213,
+     "puesto": 2
+    }
+   ],
+   "clinica": [
+    {
+     "nombre": "Fresubin",
+     "dueno": "Fresenius",
+     "n": 600,
+     "p1": 136,
+     "puesto": 1
+    },
+    {
+     "nombre": "Nepro / Pulmocare / Prosure",
+     "dueno": "Abbott",
+     "n": 139,
+     "p1": 71,
+     "puesto": 2
+    }
+   ],
+   "rehidratacion": [
+    {
+     "nombre": "Electrolit",
+     "dueno": "PiSA",
+     "n": 7491,
+     "p1": 4025,
+     "puesto": 1
+    },
+    {
+     "nombre": "Pedialyte",
+     "dueno": "Abbott",
+     "n": 6689,
+     "p1": 4700,
+     "puesto": 2
+    },
+    {
+     "nombre": "Hidraplus",
+     "dueno": "Tecnoquímicas",
+     "n": 1367,
+     "p1": 446,
+     "puesto": 3
+    },
+    {
+     "nombre": "Solhidrex",
+     "dueno": "Genfar",
+     "n": 1091,
+     "p1": 605,
+     "puesto": 4
+    }
+   ]
+  }
+ },
+ "marcas_busqueda_generado": "2026-12-09T19:35:17.986Z"
 }

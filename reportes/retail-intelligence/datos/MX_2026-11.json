@@ -25082,5 +25082,344 @@
     }
    ]
   }
- }
+ },
+ "marcas_busqueda": {
+  "actual": {
+   "formula": [
+    {
+     "nombre": "Similac",
+     "dueno": "Abbott",
+     "n": 18944,
+     "p1": 14485,
+     "puesto": 1
+    },
+    {
+     "nombre": "Enfamil",
+     "dueno": "Reckitt",
+     "n": 13084,
+     "p1": 9200,
+     "puesto": 2
+    },
+    {
+     "nombre": "Novamil",
+     "dueno": "Genomma Lab",
+     "n": 4408,
+     "p1": 2705,
+     "puesto": 3
+    },
+    {
+     "nombre": "Friso",
+     "dueno": "FrieslandCampina",
+     "n": 3523,
+     "p1": 2413,
+     "puesto": 4
+    },
+    {
+     "nombre": "NAN",
+     "dueno": "Nestlé",
+     "n": 3305,
+     "p1": 2554,
+     "puesto": 5
+    },
+    {
+     "nombre": "Kabrita",
+     "dueno": "Ausnutria",
+     "n": 2527,
+     "p1": 1633,
+     "puesto": 6
+    },
+    {
+     "nombre": "HiPP",
+     "dueno": "HiPP",
+     "n": 1803,
+     "p1": 1153,
+     "puesto": 7
+    },
+    {
+     "nombre": "Alula",
+     "dueno": "Sanulac",
+     "n": 1580,
+     "p1": 1292,
+     "puesto": 8
+    }
+   ],
+   "adulto": [
+    {
+     "nombre": "Ensure",
+     "dueno": "Abbott",
+     "n": 37111,
+     "p1": 28233,
+     "puesto": 1
+    },
+    {
+     "nombre": "Boost",
+     "dueno": "Nestlé",
+     "n": 5141,
+     "p1": 3602,
+     "puesto": 2
+    },
+    {
+     "nombre": "Enterex",
+     "dueno": "Enterex",
+     "n": 1964,
+     "p1": 1482,
+     "puesto": 3
+    }
+   ],
+   "pediatrica": [
+    {
+     "nombre": "PediaSure",
+     "dueno": "Abbott",
+     "n": 19672,
+     "p1": 16696,
+     "puesto": 1
+    },
+    {
+     "nombre": "Nido Kinder",
+     "dueno": "Nestlé",
+     "n": 1564,
+     "p1": 961,
+     "puesto": 2
+    },
+    {
+     "nombre": "Vitalica Kids",
+     "dueno": "Vitalica",
+     "n": 30,
+     "p1": 30,
+     "puesto": 3
+    }
+   ],
+   "diabetes": [
+    {
+     "nombre": "Glucerna",
+     "dueno": "Abbott",
+     "n": 12841,
+     "p1": 9842,
+     "puesto": 1
+    },
+    {
+     "nombre": "Diben",
+     "dueno": "Fresenius",
+     "n": 346,
+     "p1": 222,
+     "puesto": 2
+    }
+   ],
+   "clinica": [
+    {
+     "nombre": "Nepro / Pulmocare / Prosure / Alitraq",
+     "dueno": "Abbott",
+     "n": 7781,
+     "p1": 6633,
+     "puesto": 1
+    },
+    {
+     "nombre": "Fresubin",
+     "dueno": "Fresenius",
+     "n": 874,
+     "p1": 471,
+     "puesto": 2
+    },
+    {
+     "nombre": "Enterex especializado",
+     "dueno": "Enterex",
+     "n": 146,
+     "p1": 103,
+     "puesto": 3
+    }
+   ],
+   "rehidratacion": [
+    {
+     "nombre": "Electrolit / Suerox",
+     "dueno": "PiSA",
+     "n": 16889,
+     "p1": 12423,
+     "puesto": 1
+    },
+    {
+     "nombre": "Pedialyte",
+     "dueno": "Abbott",
+     "n": 13095,
+     "p1": 8691,
+     "puesto": 2
+    },
+    {
+     "nombre": "Electrolife",
+     "dueno": "Electrolife",
+     "n": 2119,
+     "p1": 1716,
+     "puesto": 3
+    }
+   ]
+  },
+  "anterior": {
+   "formula": [
+    {
+     "nombre": "Similac",
+     "dueno": "Abbott",
+     "n": 21971,
+     "p1": 15421,
+     "puesto": 1
+    },
+    {
+     "nombre": "Enfamil",
+     "dueno": "Reckitt",
+     "n": 16887,
+     "p1": 10407,
+     "puesto": 2
+    },
+    {
+     "nombre": "NAN",
+     "dueno": "Nestlé",
+     "n": 5442,
+     "p1": 3727,
+     "puesto": 3
+    },
+    {
+     "nombre": "Novamil",
+     "dueno": "Genomma Lab",
+     "n": 5324,
+     "p1": 3054,
+     "puesto": 4
+    },
+    {
+     "nombre": "Friso",
+     "dueno": "FrieslandCampina",
+     "n": 4490,
+     "p1": 2979,
+     "puesto": 5
+    },
+    {
+     "nombre": "Kabrita",
+     "dueno": "Ausnutria",
+     "n": 3187,
+     "p1": 1788,
+     "puesto": 6
+    },
+    {
+     "nombre": "HiPP",
+     "dueno": "HiPP",
+     "n": 2298,
+     "p1": 999,
+     "puesto": 7
+    },
+    {
+     "nombre": "Alula",
+     "dueno": "Sanulac",
+     "n": 2218,
+     "p1": 1440,
+     "puesto": 8
+    }
+   ],
+   "adulto": [
+    {
+     "nombre": "Ensure",
+     "dueno": "Abbott",
+     "n": 39835,
+     "p1": 27664,
+     "puesto": 1
+    },
+    {
+     "nombre": "Boost",
+     "dueno": "Nestlé",
+     "n": 6862,
+     "p1": 3896,
+     "puesto": 2
+    },
+    {
+     "nombre": "Enterex",
+     "dueno": "Enterex",
+     "n": 3253,
+     "p1": 2296,
+     "puesto": 3
+    }
+   ],
+   "pediatrica": [
+    {
+     "nombre": "PediaSure",
+     "dueno": "Abbott",
+     "n": 20543,
+     "p1": 14855,
+     "puesto": 1
+    },
+    {
+     "nombre": "Nido Kinder",
+     "dueno": "Nestlé",
+     "n": 1827,
+     "p1": 724,
+     "puesto": 2
+    },
+    {
+     "nombre": "Vitalica Kids",
+     "dueno": "Vitalica",
+     "n": 107,
+     "p1": 92,
+     "puesto": 3
+    }
+   ],
+   "diabetes": [
+    {
+     "nombre": "Glucerna",
+     "dueno": "Abbott",
+     "n": 14694,
+     "p1": 9388,
+     "puesto": 1
+    },
+    {
+     "nombre": "Diben",
+     "dueno": "Fresenius",
+     "n": 717,
+     "p1": 406,
+     "puesto": 2
+    }
+   ],
+   "clinica": [
+    {
+     "nombre": "Nepro / Pulmocare / Prosure / Alitraq",
+     "dueno": "Abbott",
+     "n": 8984,
+     "p1": 7453,
+     "puesto": 1
+    },
+    {
+     "nombre": "Fresubin",
+     "dueno": "Fresenius",
+     "n": 1106,
+     "p1": 573,
+     "puesto": 2
+    },
+    {
+     "nombre": "Enterex especializado",
+     "dueno": "Enterex",
+     "n": 199,
+     "p1": 101,
+     "puesto": 3
+    }
+   ],
+   "rehidratacion": [
+    {
+     "nombre": "Electrolit / Suerox",
+     "dueno": "PiSA",
+     "n": 27349,
+     "p1": 16308,
+     "puesto": 1
+    },
+    {
+     "nombre": "Pedialyte",
+     "dueno": "Abbott",
+     "n": 12537,
+     "p1": 7838,
+     "puesto": 2
+    },
+    {
+     "nombre": "Electrolife",
+     "dueno": "Electrolife",
+     "n": 2535,
+     "p1": 1740,
+     "puesto": 3
+    }
+   ]
+  }
+ },
+ "marcas_busqueda_generado": "2026-12-09T19:35:48.362Z"
 }

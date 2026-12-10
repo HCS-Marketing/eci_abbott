@@ -22,19 +22,19 @@ module.exports = ctx => {
   const marcas = e.cats.map(c => a.bus(c, "marca")).filter(x => x && x.listados_p1 > 0).map(x => x.abbott.share_p1)
 
   // NAN entró al relevamiento a mitad de mes: lecturas con y sin esa marca.
-  const nan = a.marca("formula", "NAN"), nanA = a.marca("formula", "NAN", "anterior")
+  const nan = a.marca("formula", "NAN")
   const alertaNan = d.alertas.find(x => x.tipo === "marca" && x.marca === "NAN")
   const diaNan = alertaNan ? Number(alertaNan.salto.dia.slice(8)) : null
-  const sinNan = a.plataformaSin("formula", "NAN"), sinNanA = a.plataformaSin("formula", "NAN", "anterior")
   const fSin = a.catSin("formula", "NAN"), fSinA = a.catSin("formula", "NAN", "anterior")
 
   // Categorías
   const f = a.cat("formula"), fA = a.cat("formula", "anterior")
   const nestle = a.dueno("formula", "Nestlé"), nestleA = a.dueno("formula", "Nestlé", "anterior")
+  const reckitt = a.dueno("formula", "Reckitt"), nutren = a.dueno("adulto", "Nestlé")
   const reh = a.cat("rehidratacion"), rehA = a.cat("rehidratacion", "anterior")
   const pisa = a.dueno("rehidratacion", "PiSA")
   const rehFarmatodo = a.retailCat("rehidratacion", "FARMATODO")
-  const dia = a.cat("diabetes"), diaFarmatodo = a.retailCat("diabetes", "FARMATODO")
+  const dia = a.cat("diabetes"), diaA = a.cat("diabetes", "anterior"), diaFarmatodo = a.retailCat("diabetes", "FARMATODO")
   const diaRival = diaFarmatodo.duenos.find(x => x.nombre !== A)
   const adu = a.cat("adulto"), aduA = a.cat("adulto", "anterior")
   const cli = a.cat("clinica"), cliA = a.cat("clinica", "anterior")
@@ -52,25 +52,25 @@ module.exports = ctx => {
     }),
 
     e.resumen({
-      titulo: "Abbott sigue primero; NAN explica la mayor parte de la baja",
+      titulo: "Abbott lidera estante y búsqueda; fórmula y rehidratación son la excepción",
       items: [
-        { titulo: `Primer puesto en página 1: ${p1(sp.abbott.share)}`,
-          texto: `Eran ${p1(spA.abbott.share)} en octubre. Abbott casi triplica a ${seg(sp).nombre} (${p1(seg(sp).share)}) y lidera en los ${sp.por_retail.length} retailers relevados.` },
-        { titulo: "La baja es sobre todo un cambio de alcance",
-          texto: `NAN se empezó a relevar el ${diaNan} de noviembre: pasó de ${miles(nanA.n)} a ${miles(nan.n)} listados. Sin NAN, Abbott queda en ${p1(sinNan.share_p1)} contra ${p1(sinNanA.share_p1)}.` },
-        { titulo: "Fórmula infantil: Nestlé pasa al frente",
-          texto: `Con NAN adentro, Nestlé tiene ${p1(nestle.share)} del estante y Similac ${p1(f.abbott.share)} (#${f.abbott.puesto}). Frente al resto, Similac sube de ${n1(fSinA.share)} a ${p1(fSin.share)}.` },
-        { titulo: "Búsqueda estable; rehidratación es la brecha",
-          texto: `Abbott tiene ${p1(bp.abbott.share)} de la página 1 de búsqueda (${p1(bpA.abbott.share)} en octubre). En “suero” PiSA casi duplica a Pedialyte: ${p1(sh(suero, "PiSA"))} contra ${p1(suero.abbott.share_p1)}.` },
+        { titulo: "Vista total: #1 en estante y en búsqueda",
+          texto: `Estante, página 1: ${p1(sp.abbott.share)} (${p1(spA.abbott.share)} en octubre), casi el triple que ${seg(sp).nombre} (${p1(seg(sp).share)}). Búsqueda, página 1: ${p1(bp.abbott.share)} (${p1(bpA.abbott.share)} en octubre).` },
+        { titulo: `Fórmula infantil: Similac es #${f.abbott.puesto}`,
+          texto: `Similac tiene ${p1(f.abbott.share)} del estante y ${p1(f.abbott.share_p1)} de la página 1. Nestlé, con NAN y Nestógeno, suma ${p1(nestle.share)}; Reckitt (Enfamil), ${p1(reckitt.share)}.` },
+        { titulo: "Nutrición: primero en las tres categorías",
+          texto: `Adulto ${p1(adu.abbott.share)} (${dif(adu.abbott.share, aduA.abbott.share)}), diabetes ${p1(dia.abbott.share)} (${dif(dia.abbott.share, diaA.abbott.share)}) y clínica ${p1(cli.abbott.share)} (${dif(cli.abbott.share, cliA.abbott.share)}). Nestlé (Nutren) tiene ${p1(nutren.share)} en adulto.` },
+        { titulo: "Rehidratación: PiSA sigue adelante",
+          texto: `Pedialyte tiene ${p1(reh.abbott.share)} del estante (${dif(reh.abbott.share, rehA.abbott.share)}) contra ${p1(pisa.share)} de Electrolit. En la búsqueda “suero”, ${p1(suero.abbott.share_p1)} contra ${p1(sh(suero, "PiSA"))}.` },
       ],
     }),
 
-    e.dosVistas({ categoriaEjemplo: "formula" }),
+    e.dosVistas(),
 
-    e.metodologia({
+    e.marcas({
       notas: [
         `<b>NAN entró a mitad de mes.</b> No tenía listados del 1 al ${diaNan - 1} de noviembre y aparece el ${diaNan} en los ${alertaNan.salto.retailers} retailers a la vez. La suba de Nestlé es un cambio de alcance del relevamiento.`,
-        `<b>Octubre recalculado.</b> La base se reprocesó después del reporte anterior: las cifras de octubre que se muestran acá pueden diferir en décimas de las publicadas entonces.`,
+        `<b>Octubre recalculado.</b> La base se reprocesó después del reporte anterior: las cifras de octubre pueden diferir en décimas de las publicadas.`,
         `<b>Rappi en búsqueda.</b> Los resultados relevados pasaron de ${miles(rappiBus.filas_anterior)} a ${miles(rappiBus.filas_actual)}. Eso pesa en la vista total de búsqueda, no en la página 1.`,
       ],
     }),

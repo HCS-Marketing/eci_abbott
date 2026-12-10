@@ -23,14 +23,9 @@ module.exports = ctx => {
   const peorRet = caidas[0]
 
   // NAN entró al relevamiento a mitad de mes.
-  const nan = a.marca("formula", "NAN"), nanA = a.marca("formula", "NAN", "anterior")
   const alertaNan = d.alertas.find(x => x.tipo === "marca" && x.marca === "NAN")
   const diaNan = Number(alertaNan.salto.dia.slice(8))
-  const sinNan = a.plataformaSin("formula", "NAN"), sinNanA = a.plataformaSin("formula", "NAN", "anterior")
   const fSin = a.catSin("formula", "NAN"), fSinA = a.catSin("formula", "NAN", "anterior")
-  // Apariciones de Abbott en página 1 por categoría: dónde se perdieron.
-  const perdidas = e.cats.map(c => ({ nombre: a.cat(c).nombre.toLowerCase(), dif: a.cat(c).abbott.p1 - a.cat(c, "anterior").abbott.p1 }))
-    .filter(x => x.dif < 0).sort((x, y) => x.dif - y.dif).slice(0, 3)
 
   // Categorías
   const f = a.cat("formula"), fA = a.cat("formula", "anterior"), reckitt = a.dueno("formula", "Reckitt")
@@ -39,6 +34,7 @@ module.exports = ctx => {
   const dia = a.cat("diabetes"), diaA = a.cat("diabetes", "anterior")
   const fres = a.dueno("diabetes", "Fresenius"), fresA = a.dueno("diabetes", "Fresenius", "anterior")
   const diaInka = a.retailCat("diabetes", "INKAFARMA")
+  const cli = a.cat("clinica"), cliA = a.cat("clinica", "anterior")
   const reh = a.cat("rehidratacion"), rehA = a.cat("rehidratacion", "anterior")
   const electrolife = a.dueno("rehidratacion", "Electrolife")
 
@@ -57,8 +53,8 @@ module.exports = ctx => {
       items: [
         { titulo: `Primer puesto en página 1: ${p1(sp.abbott.share)}`,
           texto: `Eran ${p1(spA.abbott.share)} en octubre. Siguen ${sp.top[1].nombre} (${p1(sp.top[1].share)}) y ${sp.top[2].nombre} (${p1(sp.top[2].share)}). La mayor baja está en ${peorRet.nombre}: ${n1(peorRet.antes)} → ${p1(peorRet.share)}.` },
-        { titulo: "NAN explica poco de la baja",
-          texto: `NAN se releva desde el ${diaNan} de noviembre (${miles(nanA.n)} → ${miles(nan.n)} listados). Sin NAN, Abbott queda en ${p1(sinNan.share_p1)}. Pierde apariciones en ${perdidas.map(x => x.nombre).join(", ").replace(/, ([^,]*)$/, " y $1")}.` },
+        { titulo: "Diabetes y clínica: primero, con menos margen",
+          texto: `Glucerna baja de ${n1(diaA.abbott.share)} a ${p1(dia.abbott.share)} del estante y ${fres.nombre} (Diben) sube de ${n1(fresA.share)} a ${p1(fres.share)}. En clínica Abbott tiene ${p1(cli.abbott.share)} (${p1(cliA.abbott.share)} en octubre).` },
         { titulo: "Adulto: manda la marca propia de InRetail",
           texto: `InRetail tiene ${p1(inr.share)} del estante de adulto (${p1(inrA.share)} en octubre) y Ensure ${p1(adu.abbott.share)}. El ${p1(inr.con_descuento_pct)} de sus listados tiene descuento, contra ${p1(adu.abbott.con_descuento_pct)} de Ensure.` },
         { titulo: "Búsqueda: fuerte con marca, floja en genéricos",
@@ -66,12 +62,12 @@ module.exports = ctx => {
       ],
     }),
 
-    e.dosVistas({ categoriaEjemplo: "formula" }),
+    e.dosVistas(),
 
-    e.metodologia({
+    e.marcas({
       notas: [
-        `<b>NAN entró a mitad de mes.</b> No tenía listados del 1 al ${diaNan - 1} de noviembre y aparece el ${diaNan} en ${alertaNan.salto.retailers} retailers a la vez. Parte de la suba de Nestlé es un cambio de alcance del relevamiento.`,
-        `<b>Octubre recalculado.</b> La base se reprocesó después del reporte anterior: las cifras de octubre que se muestran acá pueden diferir en décimas de las publicadas entonces.`,
+        `<b>NAN entró a mitad de mes.</b> No tenía listados del 1 al ${diaNan - 1} de noviembre y aparece el ${diaNan} en ${alertaNan.salto.retailers} retailers. Parte de la suba de Nestlé es un cambio de alcance.`,
+        `<b>Octubre recalculado.</b> La base se reprocesó después del reporte anterior: las cifras de octubre pueden diferir en décimas de las publicadas.`,
         `<b>Búsqueda en ${retailersBusqueda.length} retailers.</b> La búsqueda se releva en ${retailersBusqueda.join(" y ")}. ${e.retailers.filter(r => !retailersBusqueda.includes(r)).join(", ")} solo tiene estante.`,
       ],
     }),

@@ -61,6 +61,9 @@ node reportes/retail-intelligence/1-datos.cjs MX 2026-12
 Deja `datos/<PAIS>_<AAAA-MM>.json` con el mes pedido y el anterior. Tarda de 2 a 10 minutos por país.
 México es el más lento.
 
+Para sumar solo la búsqueda por marca a un mes ya extraído, sin recalcular el resto, agregar
+`--solo-marcas` al comando. La lámina de marcas por categoría necesita ese dato.
+
 **Leer las alertas que imprime al final.** Avisa cuando cambió lo que se releva, que es distinto de
 que haya cambiado el mercado:
 
@@ -104,10 +107,17 @@ Reglas para editarlo:
 - **Los títulos afirman algo.** "Abbott lidera cuatro de seis categorías", no "Estante por categoría".
 - **Revisar cada frase contra el mes nuevo.** El archivo copiado trae la historia del mes anterior.
   Una frase como "NAN entró a mitad de mes" deja de ser cierta al mes siguiente y hay que sacarla.
-- **Las alertas del paso 1 van a la lámina de metodología** y a donde afecten la lectura.
+- **Las alertas del paso 1 van como notas en la lámina de marcas por categoría** y a donde afecten la lectura.
 
-Láminas que se arman solas (`lib/estandar.cjs`): portada, dos vistas, metodología, las cuatro de
-"En la herramienta", la tabla de estante por categoría, la tabla de búsqueda y prioridades.
+Láminas que se arman solas (`lib/estandar.cjs`): portada, dos vistas, marcas por categoría, las cuatro
+de "En la herramienta", la tabla de estante por categoría, la tabla de búsqueda y prioridades.
+
+- **Dos vistas** elige sola la categoría donde Abbott tiene más estante (entre las que tienen
+  competidor relevado) y compara las dos vistas contra el mes anterior.
+- **Marcas por categoría** muestra la marca de Abbott y sus dos competidores con más listados:
+  cantidad de listados en el estante, cantidad de resultados en búsqueda y la diferencia.
+- **Estante por categoría** muestra Total, Dif. pp, Pág. 1 y principal competidor. Con
+  `retailAparte` suma el porcentaje de un retailer en los dos meses (México: Mercado Libre).
 México tiene además fórmula en detalle, nutrición, Perfect Store, reseñas de Amazon y disponibilidad.
 
 ## Paso 4 · Armar el PDF
@@ -156,8 +166,8 @@ se ajusta el texto.
 - Aparece una marca competidora nueva: agregarla a la categoría que corresponda.
 - Se suma un retailer: agregarlo a `retailers` del país con el nombre a mostrar.
 - Cambian los términos de búsqueda relevados: actualizar `busquedas`.
-- Un retailer distorsiona la comparación mensual: usar `comparable` como en México, que hoy excluye
-  Mercado Libre.
+- Un retailer distorsiona la comparación mensual: `comparable` calcula las categorías sin ese retailer
+  (México: Mercado Libre) y quedan en `d.comparable` para citarlas en el texto.
 
 Después de cambiar `config.cjs` hay que volver a correr el paso 1.
 
