@@ -65,3 +65,6 @@ Catalogo Final*.xlsx
 
 # perfiles de navegador de los scrapers (cookies, caché, sesiones) — no versionar
 base_prov/**/.*_profile*/
+
+# salida local de la extensión Graphify
+graphify-out/

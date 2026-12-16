@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
-import { loadMxProviderRows, maxMxProviderDate, minMxProviderDate, toProviderSkuid } from "@/lib/mx-provider-data"
+import { fabricanteNotMarcaLocalSql, parseLimit, retailColor, uniqueNonEmpty } from "@/lib/api-shared"
 import { ABBOTT_3P_LABEL, amazonIdsForSellers, amazonSellerFor, fabricanteBaseSql, sosFabricanteSql } from "@/lib/abbott-seller-split"
 
 export const dynamic = 'force-dynamic'
@@ -19,19 +19,6 @@ export const dynamic = 'force-dynamic'
 //   producto     → titulo
 //   precio       → precio_neto
 // ─────────────────────────────────────────────────────────────
-
-const PALETTE = ["#003DA5","#00A3E0","#ef4444","#f59e0b","#06b6d4","#84cc16","#ec4899","#14b8a6","#f97316","#8b5cf6"]
-
-const RETAIL_COLORS: Record<string, string> = {
-  AMAZON: "#FF9900", FDA: "#00A650", FSP: "#E31837", WALMART: "#0071CE",
-  SAMS: "#0060A9", ML: "#FFE600", BENAVIDES: "#E30613", HEB: "#EE2E24",
-  INKAFARMA: "#00A651", MIFARMA: "#E4002B", TOTTUS: "#008C45",
-  "CRUZ VERDE": "#00963F", FARMATODO: "#0072BC", RAPPI: "#FF441F",
-  "DROGUERIA VIRTUAL": "#4A90D9", "REBAJA VIRTUAL": "#FF6B00",
-}
-function retailColor(name: string, fallbackIdx: number): string {
-  return RETAIL_COLORS[name?.toUpperCase()] || PALETTE[fallbackIdx % PALETTE.length]
-}
 
 // SQL CASE to unify Abbott fabricante variants into "ABBOTT"
 const FABRICANTE_UNIFIED = `CASE WHEN UPPER(fabricante) LIKE '%ABBOT%' THEN 'ABBOTT' ELSE COALESCE(fabricante, 'MARCA LOCAL') END`
@@ -160,10 +147,6 @@ const SOS_PRODUCT_LATEST_SOURCE = `(
   GROUP BY fecha::date, retail, pais, categoria, id, ${FABRICANTE_UNIFIED}
 )`
 
-function fabricanteNotMarcaLocalSql(columnSql = "fabricante"): string {
-  return ` AND COALESCE(UPPER(TRIM(${columnSql})), '') <> 'MARCA LOCAL'`
-}
-
 function categorySourceSql(alias?: string): string {
   const p = alias ? `${alias}.` : ""
   return `COALESCE(NULLIF(TRIM(${p}subcategoria), ''), NULLIF(TRIM(${p}categoria), ''))`
@@ -259,16 +242,6 @@ function mvCategorySqlCondition(params: unknown[], selectedCategory: string, cou
   return ` AND NULLIF(TRIM(categoria), '') = $${idx}`
 }
 
-function uniqueNonEmpty(values: Array<string | null | undefined>): string[] {
-  return Array.from(
-    new Set(
-      values
-        .map(v => String(v ?? "").trim())
-        .filter(v => v.length > 0)
-    )
-  ).sort((a, b) => a.localeCompare(b, "es"))
-}
-
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
   const action   = searchParams.get("action") || "sellers"
@@ -282,7 +255,6 @@ export async function GET(req: Request) {
     .map(s => s.trim())
     .filter(Boolean) || []
   const country  = searchParams.get("country") || ""
-  const source   = searchParams.get("source") || ""
   const segmento = searchParams.get("segmento") || ""
   const mercado  = searchParams.get("mercado") || ""
   const pageMode = (searchParams.get("page") || "p1") === "p1" ? "p1" : "total"
@@ -294,176 +266,6 @@ export async function GET(req: Request) {
   const rankPageFilter = pageMode === "p1" ? " AND sum_ranking_p1 > 0" : ""
 
   try {
-    const useProviderSourceForMx = source === "provider" || action === "provider_health"
-
-    if (useProviderSourceForMx) {
-      const rows = loadMxProviderRows(country)
-      const normalizeChannel = (value: string): string => {
-        const raw = String(value || "").toUpperCase()
-        if (!raw) return ""
-        if (raw === "ML" || raw.includes("MERCADO")) return "MERCADO LIBRE"
-        if (raw.includes("AMAZON")) return "AMAZON"
-        return raw
-      }
-
-      if (action === "provider_health") {
-        return NextResponse.json({
-          ok: true,
-          rows: rows.length,
-          minDate: minMxProviderDate(rows),
-          maxDate: maxMxProviderDate(rows),
-          channels: Array.from(new Set(rows.map(r => r.retail))).sort((a, b) => a.localeCompare(b, "es")),
-        })
-      }
-
-      const channelNorm = normalizeChannel(channel)
-      const rowsByChannel = channelNorm ? rows.filter(r => r.retail === channelNorm) : rows
-
-      if (action === "dates") {
-        const min = minMxProviderDate(rowsByChannel)
-        const max = maxMxProviderDate(rowsByChannel)
-        return NextResponse.json({ min, max })
-      }
-
-      if (action === "channels") {
-        const endDateParam = searchParams.get("endDate") || ""
-        const filtered = endDateParam ? rows.filter(r => r.fecha <= endDateParam) : rows
-        const channels = uniqueNonEmpty(filtered.map(r => r.retail))
-        return NextResponse.json(channels)
-      }
-
-      if (action === "categories") {
-        return NextResponse.json([])
-      }
-
-      if (action === "fabricantes_inv") {
-        const sellers = uniqueNonEmpty(rowsByChannel.map(r => r.seller))
-        return NextResponse.json(sellers)
-      }
-
-      const maxDate = maxMxProviderDate(rowsByChannel)
-      const dateParam = searchParams.get("date") || searchParams.get("endDate") || maxDate
-
-      if (action === "inventory") {
-        const show = searchParams.get("show") || "all"
-        const grouped = new Map<string, typeof rowsByChannel>()
-
-        for (const r of rowsByChannel) {
-          if (r.fecha > dateParam) continue
-          const key = `${r.retail}|||${r.titulo}`
-          const list = grouped.get(key) || []
-          list.push(r)
-          grouped.set(key, list)
-        }
-
-        const out = Array.from(grouped.entries()).map(([key, list]) => {
-          list.sort((a, b) => (a.fecha === b.fecha ? (a.posicion ?? 9999) - (b.posicion ?? 9999) : b.fecha.localeCompare(a.fecha)))
-          const current = list[0]
-          const lastAvailable = list.find(x => x.disponible)
-          return {
-            id: key,
-            estado: current?.disponibilidad || "NO DISPONIBLE",
-            producto: current?.titulo || "",
-            canal: current?.retail || "",
-            ultimo_visto: lastAvailable?.fecha || null,
-            plataforma: current?.retail || "",
-            stock_status: current?.disponible ? "in_stock" : "break",
-          }
-        })
-
-        const shown = out.filter(r => {
-          if (show === "in_stock") return r.stock_status === "in_stock"
-          if (show === "break") return r.stock_status === "break"
-          return true
-        })
-
-        shown.sort((a, b) => {
-          if (a.estado !== b.estado) return a.estado.localeCompare(b.estado)
-          if (a.canal !== b.canal) return a.canal.localeCompare(b.canal)
-          return a.producto.localeCompare(b.producto, "es")
-        })
-
-        return NextResponse.json(shown)
-      }
-
-      if (action === "buybox_lost") {
-        const todays = rowsByChannel.filter(r => r.fecha === dateParam)
-        const byKey = new Map<string, typeof todays[number]>()
-        for (const r of todays) {
-          const key = `${r.retail}|||${r.titulo}`
-          const prev = byKey.get(key)
-          if (!prev || (r.posicion ?? 9999) < (prev.posicion ?? 9999)) byKey.set(key, r)
-        }
-
-        const out = Array.from(byKey.values())
-          .sort((a, b) => {
-            if (a.retail !== b.retail) return a.retail.localeCompare(b.retail)
-            return (a.posicion ?? 9999) - (b.posicion ?? 9999)
-          })
-          .map((r, idx) => ({
-            id: `${r.retail}|||${r.titulo}|||${idx}`,
-            producto: r.titulo,
-            plataforma: r.retail,
-            estado_hoy: r.disponibilidad,
-            winner_seller: r.seller || "SIN INFORMACION",
-          }))
-
-        return NextResponse.json(out)
-      }
-
-      if (action === "catalog_content") {
-        const sortBy = (searchParams.get("sortBy") || "score").toLowerCase()
-        const sortDir = (searchParams.get("sortDir") || "desc").toLowerCase() === "asc" ? "asc" : "desc"
-        const limit = Math.min(5000, Number.parseInt(searchParams.get("limit") || "500", 10))
-        const sellerNorm = seller.trim().toUpperCase()
-
-        const base = rowsByChannel.filter(r => r.fecha === dateParam).filter(r => {
-          if (!sellerNorm) return true
-          const fab = r.seller.trim().toUpperCase().includes("ABBOTT") ? "ABBOTT" : r.seller.trim().toUpperCase()
-          return fab === sellerNorm || r.seller.trim().toUpperCase() === sellerNorm
-        })
-
-        const dedup = new Map<string, typeof base[number]>()
-        for (const r of base) {
-          const key = `${r.retail}|||${r.titulo}`
-          const prev = dedup.get(key)
-          if (!prev || (r.posicion ?? 9999) < (prev.posicion ?? 9999)) dedup.set(key, r)
-        }
-
-        const parsed = Array.from(dedup.values()).map((r, idx) => ({
-          titulo: r.titulo,
-          skuid: toProviderSkuid(r, idx),
-          plataforma: r.retail,
-          fabricante: r.seller.trim().toUpperCase().includes("ABBOTT") ? "ABBOTT" : r.seller,
-          valoracion: r.valoracion,
-          ventas: r.ventas,
-        }))
-
-        const maxVentas = parsed.reduce((m, r) => Math.max(m, r.ventas), 0)
-        const scored = parsed.map(r => {
-          const salesNorm = maxVentas > 0 ? r.ventas / maxVentas : 0
-          const ratingNorm = r.valoracion > 0 ? r.valoracion / 5 : 0
-          const score = ((salesNorm * 0.65) + (ratingNorm * 0.35)) * 100
-          return { ...r, score: Math.round(score * 100) / 100 }
-        })
-
-        const rankByScore = [...scored]
-          .sort((a, b) => (b.score - a.score) || (b.ventas - a.ventas) || (b.valoracion - a.valoracion) || a.titulo.localeCompare(b.titulo))
-          .map((r, i) => ({ ...r, rank: i + 1 }))
-
-        const sorted = [...rankByScore].sort((a, b) => {
-          let cmp = 0
-          if (sortBy === "valoracion") cmp = a.valoracion - b.valoracion
-          else if (sortBy === "ventas") cmp = a.ventas - b.ventas
-          else if (sortBy === "titulo") cmp = a.titulo.localeCompare(b.titulo)
-          else cmp = a.score - b.score
-          return sortDir === "asc" ? cmp : -cmp
-        })
-
-        return NextResponse.json(sorted.slice(0, limit))
-      }
-    }
-
     // ── date range (dynamic from base table eci.sos) ────
     if (action === "dates") {
       const p: unknown[] = []
@@ -1412,7 +1214,7 @@ export async function GET(req: Request) {
     // ── ranking — from mv_sos_product_latest ────────────
     if (action === "ranking") {
       const pageFilter = searchParams.get("page_filter") || "all"
-      const limit = Math.min(200, parseInt(searchParams.get("limit") || "50", 10))
+      const limit = parseLimit(searchParams, 50, 200)
       const p: unknown[] = []
       const w = buildWhere(p)
       const pageClause = pageFilter === "p1" ? "AND appearances_p1 > 0" : ""
@@ -1456,7 +1258,7 @@ export async function GET(req: Request) {
     // ── bestsellers — from mv_sos_product_latest ─────────
     if (action === "bestsellers") {
       const pageFilter = searchParams.get("page_filter") || "p1"
-      const limit = Math.min(100, parseInt(searchParams.get("limit") || "20", 10))
+      const limit = parseLimit(searchParams, 20, 100)
       const dateParam = searchParams.get("date") || endDate || new Date().toISOString().split("T")[0]
       const p: unknown[] = [dateParam]
       let w = `fecha = $1::date`
@@ -1528,7 +1330,7 @@ export async function GET(req: Request) {
 
     // ── inventory (products_master matched in sos by day) ─
     if (action === "inventory") {
-      const limit      = Math.min(1000, parseInt(searchParams.get("limit") || "200", 10))
+      const limit      = parseLimit(searchParams, 200, 1000)
       const dateParam  = searchParams.get("date") || endDate || new Date().toISOString().split("T")[0]
       const show       = searchParams.get("show") || "all"
       const p: unknown[] = [dateParam]
@@ -1648,7 +1450,7 @@ export async function GET(req: Request) {
 
     // ── catalog content (MX: Amazon + Mercado Libre) ─────
     if (action === "catalog_content") {
-      const limit      = Math.min(5000, parseInt(searchParams.get("limit") || "500", 10))
+      const limit      = parseLimit(searchParams, 500, 5000)
       const dateParam  = searchParams.get("date") || endDate || new Date().toISOString().split("T")[0]
       const sortBy     = (searchParams.get("sortBy") || "score").toLowerCase()
       const sortDir    = (searchParams.get("sortDir") || "desc").toLowerCase() === "asc" ? "asc" : "desc"
@@ -1770,7 +1572,7 @@ export async function GET(req: Request) {
 
     // ── assortment ────────────────────────────────────────
     if (action === "assortment") {
-      const limit    = Math.min(1000, parseInt(searchParams.get("limit") || "500", 10))
+      const limit    = parseLimit(searchParams, 500, 1000)
       const dateParam = searchParams.get("date") || endDate || new Date().toISOString().split("T")[0]
       const show     = searchParams.get("show") || "all"
       const p: unknown[] = [dateParam]
@@ -1844,7 +1646,7 @@ export async function GET(req: Request) {
 
     // ── buybox ────────────────────────────────────────────
     if (action === "buybox") {
-      const limit = Math.min(500, parseInt(searchParams.get("limit") || "100", 10))
+      const limit = parseLimit(searchParams, 100, 500)
       const dateParam = searchParams.get("date") || endDate || new Date().toISOString().split("T")[0]
       const show = searchParams.get("show") || "all"
       const p: unknown[] = [dateParam]
@@ -1941,7 +1743,7 @@ export async function GET(req: Request) {
 
     // ── buybox_lost ───────────────────────────────────────
     if (action === "buybox_lost") {
-      const limit = Math.min(500, parseInt(searchParams.get("limit") || "200", 10))
+      const limit = parseLimit(searchParams, 200, 500)
       const p: unknown[] = [limit]
       let channelSql  = ""
       let categorySql = ""
@@ -2052,7 +1854,7 @@ export async function GET(req: Request) {
 
     // ── price index ───────────────────────────────────────
     if (action === "price_index") {
-      const limit    = Math.min(500, parseInt(searchParams.get("limit") || "200", 10))
+      const limit    = parseLimit(searchParams, 200, 500)
       const dateParam = searchParams.get("date") || endDate || new Date().toISOString().split("T")[0]
       const show     = searchParams.get("show") || "newsan"
       const p: unknown[] = [dateParam]
@@ -2120,37 +1922,6 @@ export async function GET(req: Request) {
     }
 
     // ── pricing live ──────────────────────────────────────
-    // ── debug: inspect pricing DB state ─────────────────
-    if (action === "debug_pricing") {
-      const dateParam = searchParams.get("date") || new Date().toISOString().split("T")[0]
-      const info: Record<string, unknown> = { date_queried: dateParam }
-
-      // Real eci.sos columns and stats
-      const sosCols = await prisma.$queryRawUnsafe<{ column_name: string }[]>(
-        `SELECT column_name FROM information_schema.columns
-         WHERE table_schema='eci' AND table_name='sos' ORDER BY ordinal_position`
-      )
-      info.sos_columns = sosCols.map(c => c.column_name)
-      const sosStats = await prisma.$queryRawUnsafe<{ total: number; date_match: number; with_price: number }[]>(
-        `SELECT COUNT(*)::int AS total,
-           COUNT(*) FILTER (WHERE fecha::date = $1::date)::int AS date_match,
-           COUNT(*) FILTER (WHERE fecha::date = $1::date
-             AND COALESCE(precio_venta::numeric,0) > 0)::int AS with_price
-         FROM eci.sos`,
-        dateParam
-      )
-      info.sos_stats = sosStats[0]
-      const sosDates = await prisma.$queryRawUnsafe<{ min_f: string; max_f: string }[]>(
-        `SELECT MIN(fecha)::text AS min_f, MAX(fecha)::text AS max_f FROM eci.sos`
-      )
-      info.sos_date_range = sosDates[0]
-      const sample = await prisma.$queryRawUnsafe<Record<string, unknown>[]>(
-        `SELECT * FROM eci.sos WHERE fecha::date = $1::date LIMIT 1`, dateParam
-      )
-      info.sos_sample = sample[0] ?? null
-      return NextResponse.json(info)
-    }
-
     // Amazon México trae seller vacío en eci.sos: se completa con el Excel de
     // base_prov/amz de ese día (cruce por fecha + id), igual que la regla 1P/3P de SOS.
     const amazonExcelSeller = (date: string, retail: unknown, pais: unknown, id: unknown): string | null => {
@@ -2198,7 +1969,7 @@ export async function GET(req: Request) {
     }
 
     if (action === "pricing") {
-      const limit = Math.min(500, parseInt(searchParams.get("limit") || "100", 10))
+      const limit = parseLimit(searchParams, 100, 500)
       const dateParam = searchParams.get("date") || endDate || new Date().toISOString().split("T")[0]
       const vendors = searchParams.getAll("vendor").map(v => v.trim()).filter(Boolean)
 
@@ -2345,6 +2116,7 @@ export async function GET(req: Request) {
       return NextResponse.json([], { status: 503, headers: isTimeout ? { "Retry-After": "60" } : {} })
     }
 
-    return NextResponse.json({ error: isTimeout ? "Database unavailable - retry in 60 seconds" : message }, { status: isTimeout ? 503 : 500 })
+    // El detalle (SQL, parámetros) queda en el log del servidor, no en la respuesta.
+    return NextResponse.json({ error: isTimeout ? "Database unavailable - retry in 60 seconds" : "Internal error" }, { status: isTimeout ? 503 : 500 })
   }
 }

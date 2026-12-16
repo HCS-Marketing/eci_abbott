@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { parseLimit } from "@/lib/api-shared"
 import { prisma } from "@/lib/prisma"
 
 export const dynamic = "force-dynamic"
@@ -81,7 +82,7 @@ export async function GET(req: Request) {
   const source = searchParams.get("source") || "all"
   const startDate = searchParams.get("startDate") || searchParams.get("date") || ""
   const endDate = searchParams.get("endDate") || searchParams.get("date") || ""
-  const limit = Math.min(5000, Number.parseInt(searchParams.get("limit") || "500", 10))
+  const limit = parseLimit(searchParams, 500, 5000)
 
   if (String(country).trim().toUpperCase() !== "CO") {
     return NextResponse.json(action === "rows" ? [] : { rows: [], totals: {} })
@@ -287,7 +288,7 @@ export async function GET(req: Request) {
       competitors: competitorRows,
     })
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Internal error"
-    return NextResponse.json({ error: message }, { status: 500 })
+    console.error("[api/retail-media] Error:", error)
+    return NextResponse.json({ error: "Internal error" }, { status: 500 })
   }
 }

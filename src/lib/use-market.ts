@@ -24,14 +24,11 @@ export function useMarket(): MarketContext {
     let cancelled = false
     async function load() {
       try {
-        const sRes = await fetch("/api/sos?action=sellers_list")
-        const s = await sRes.json()
-        const catRes = await fetch("/api/sos?action=categories")
-        const cats = await catRes.json()
-        const chanRes = await fetch("/api/sos?action=channels")
-        const chans = await chanRes.json()
-        const sellersDataRes = await fetch("/api/sos?action=sellers")
-        const sellersData = await sellersDataRes.json()
+        const [s, cats, chans, sellersData] = await Promise.all(
+          ["sellers_list", "categories", "channels", "sellers"].map(action =>
+            fetch(`/api/sos?action=${action}`).then(r => r.json())
+          )
+        )
         if (cancelled) return
         setSellers(s as string[])
         setCategories(cats as string[])

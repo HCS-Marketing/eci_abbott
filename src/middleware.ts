@@ -1,41 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
+import { getCountryLockForUsername, SESSION_MAX_AGE_MS } from "@/lib/country-lock"
 
 const PUBLIC_PATHS = ["/login", "/api/auth", "/api/admin/refresh-mvs"]
-
-// Slot-based country lock. Keep aligned with /api/auth/me.
-const COUNTRY_LOCK_BY_SLOT: Record<number, string[]> = {
-  2: ["MX"],
-  3: ["MX"],
-  4: ["MX"],
-  5: ["MX"],
-  6: ["MX"],
-  7: ["CO"],
-  9: ["PE"],
-  10: ["PE"],
-  11: ["PE"],
-  12: ["CO"],
-  13: ["CO"],
-  14: ["CO"],
-  15: ["CO"],
-  16: ["PE"],
-}
-
-const COUNTRY_LOCK_BY_USER: Record<string, string[]> = {
-  "laura.jimenez1@abbott.com": ["MX", "CO"],
-}
-
-function getCountryLockForUsername(username: string): string[] | null {
-  const normalized = username.trim().toLowerCase()
-  const userLock = COUNTRY_LOCK_BY_USER[normalized]
-  if (userLock && userLock.length > 0) return userLock
-
-  for (const [slotRaw, countries] of Object.entries(COUNTRY_LOCK_BY_SLOT)) {
-    const slot = Number(slotRaw)
-    const slotUser = process.env[`USER_APP${slot}`]?.trim().toLowerCase()
-    if (slotUser && slotUser === normalized) return countries
-  }
-  return null
-}
 
 async function verifyToken(token: string): Promise<{ valid: boolean; username: string | null }> {
   // AUTH_SECRET es una variable plain-text en Vercel, accesible en Edge Runtime.
@@ -58,7 +24,7 @@ async function verifyToken(token: string): Promise<{ valid: boolean; username: s
 
   // Reject tokens older than 7 days
   const age = Date.now() - timestamp
-  if (age > 7 * 24 * 60 * 60 * 1000 || age < 0) return { valid: false, username: null }
+  if (age > SESSION_MAX_AGE_MS || age < 0) return { valid: false, username: null }
 
   try {
     const key = await crypto.subtle.importKey(
@@ -108,7 +74,8 @@ export async function middleware(req: NextRequest) {
 
   // Enforce country lock server-side for data APIs, even if query params are tampered.
   const countryLock = auth.username ? getCountryLockForUsername(auth.username) : null
-  if (countryLock && countryLock.length > 0 && (pathname.startsWith("/api/sos") || pathname.startsWith("/api/search"))) {
+  // Aplica a todas las APIs de datos (sos, search, provider, retail-media, ...).
+  if (countryLock && countryLock.length > 0 && pathname.startsWith("/api/")) {
     const rewritten = req.nextUrl.clone()
     const requestedCountry = (req.nextUrl.searchParams.get("country") || "").trim().toUpperCase()
     const allowedCountries = countryLock.map(c => c.trim().toUpperCase())

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { parseLimit } from "@/lib/api-shared"
 import { loadMxProviderRows, maxMxProviderDate, minMxProviderDate, toProviderSkuid } from "@/lib/mx-provider-data"
 import { buildProviderInventoryRows } from "@/lib/provider-inventory"
 
@@ -34,7 +35,7 @@ export async function GET(req: Request) {
       .filter(Boolean)
     const sortBy = (searchParams.get("sortBy") || "score").toLowerCase()
     const sortDir = (searchParams.get("sortDir") || "desc").toLowerCase() === "asc" ? "asc" : "desc"
-    const limit = Math.min(5000, Number.parseInt(searchParams.get("limit") || "500", 10))
+    const limit = parseLimit(searchParams, 500, 5000)
 
     const rows = loadMxProviderRows(country)
     const channelNorm = normalizeChannel(channel)
@@ -239,7 +240,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ error: "Unknown action" }, { status: 400 })
   } catch (e: unknown) {
-    const message = e instanceof Error ? e.message : "Internal error"
-    return NextResponse.json({ error: message }, { status: 500 })
+    console.error("[api/provider] Error:", e)
+    return NextResponse.json({ error: "Internal error" }, { status: 500 })
   }
 }

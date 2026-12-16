@@ -1,22 +1,10 @@
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { PALETTE, fabricanteNotMarcaLocalSql, retailColor, uniqueNonEmpty } from "@/lib/api-shared"
 import { classifySearch } from "@/lib/search-classification"
 import { fabricanteBaseSql, sosFabricanteSql } from "@/lib/abbott-seller-split"
 
 export const dynamic = 'force-dynamic'
-
-// ── Palette & Colors ─────────────────────────────────────
-const PALETTE = ["#003DA5","#00A3E0","#ef4444","#f59e0b","#06b6d4","#84cc16","#ec4899","#14b8a6","#f97316","#8b5cf6"]
-const RETAIL_COLORS: Record<string, string> = {
-  AMAZON: "#FF9900", FDA: "#00A650", FSP: "#E31837", WALMART: "#0071CE",
-  SAMS: "#0060A9", ML: "#FFE600", BENAVIDES: "#E30613", HEB: "#EE2E24",
-  INKAFARMA: "#00A651", MIFARMA: "#E4002B", TOTTUS: "#008C45",
-  "CRUZ VERDE": "#00963F", FARMATODO: "#0072BC", RAPPI: "#FF441F",
-  "DROGUERIA VIRTUAL": "#4A90D9", "REBAJA VIRTUAL": "#FF6B00",
-}
-function retailColor(name: string, fallbackIdx: number): string {
-  return RETAIL_COLORS[name?.toUpperCase()] || PALETTE[fallbackIdx % PALETTE.length]
-}
 
 // Fuentes diarias de Share of Search. fabSql etiqueta el fabricante: Abbott México
 // en Mercado Libre se separa en "ABBOTT" (1P, tiendas oficiales) y "ABBOTT 3P" según el seller.
@@ -53,10 +41,6 @@ const searchDailyMarcaSource = (fabSql: string) => `(
   GROUP BY fecha::date, pais, retail, search, marca, ${fabSql}
 )`
 
-function fabricanteNotMarcaLocalSql(columnSql = "fabricante"): string {
-  return ` AND COALESCE(UPPER(TRIM(${columnSql})), '') <> 'MARCA LOCAL'`
-}
-
 // Retail name normalization — maps search table names to canonical SOS names
 const RETAIL_NORMALIZE: Record<string, string> = {
   "FARMACIAS BENAVIDES": "BENAVIDES",
@@ -68,15 +52,6 @@ const RETAIL_ALIASES: Record<string, string[]> = {
   "DROGUERIA VIRTUAL": ["DROGUERIA VIRTUAL", "TU DROGUERIA VIRTUAL"],
 }
 
-function uniqueNonEmpty(values: Array<string | null | undefined>): string[] {
-  return Array.from(
-    new Set(
-      values
-        .map(v => String(v ?? "").trim())
-        .filter(v => v.length > 0)
-    )
-  ).sort((a, b) => a.localeCompare(b, "es"))
-}
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
